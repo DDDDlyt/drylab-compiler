@@ -1,0 +1,202 @@
+{
+  "assay": "RNA-seq",
+  "cohort_id": "synthetic_clean_pass",
+  "design": [
+    {
+      "batch": "batch_1",
+      "condition": "control",
+      "replicate": 1,
+      "sample_id": "SYN_CTRL_01"
+    },
+    {
+      "batch": "batch_1",
+      "condition": "control",
+      "replicate": 2,
+      "sample_id": "SYN_CTRL_02"
+    },
+    {
+      "batch": "batch_1",
+      "condition": "control",
+      "replicate": 3,
+      "sample_id": "SYN_CTRL_03"
+    },
+    {
+      "batch": "batch_2",
+      "condition": "control",
+      "replicate": 4,
+      "sample_id": "SYN_CTRL_04"
+    },
+    {
+      "batch": "batch_2",
+      "condition": "control",
+      "replicate": 5,
+      "sample_id": "SYN_CTRL_05"
+    },
+    {
+      "batch": "batch_2",
+      "condition": "control",
+      "replicate": 6,
+      "sample_id": "SYN_CTRL_06"
+    },
+    {
+      "batch": "batch_1",
+      "condition": "treated",
+      "replicate": 1,
+      "sample_id": "SYN_TRT_01"
+    },
+    {
+      "batch": "batch_1",
+      "condition": "treated",
+      "replicate": 2,
+      "sample_id": "SYN_TRT_02"
+    },
+    {
+      "batch": "batch_1",
+      "condition": "treated",
+      "replicate": 3,
+      "sample_id": "SYN_TRT_03"
+    },
+    {
+      "batch": "batch_2",
+      "condition": "treated",
+      "replicate": 4,
+      "sample_id": "SYN_TRT_04"
+    },
+    {
+      "batch": "batch_2",
+      "condition": "treated",
+      "replicate": 5,
+      "sample_id": "SYN_TRT_05"
+    },
+    {
+      "batch": "batch_2",
+      "condition": "treated",
+      "replicate": 6,
+      "sample_id": "SYN_TRT_06"
+    }
+  ],
+  "organism": "human",
+  "samples": [
+    {
+      "duplication_pct": 20,
+      "mapping_rate_pct": 90,
+      "q30_pct": 95,
+      "rin": 8.5,
+      "rrna_pct": 4,
+      "sample_id": "SYN_CTRL_01",
+      "strandedness": "reverse",
+      "total_reads": 30000000
+    },
+    {
+      "duplication_pct": 20,
+      "mapping_rate_pct": 90,
+      "q30_pct": 95,
+      "rin": 8.5,
+      "rrna_pct": 4,
+      "sample_id": "SYN_CTRL_02",
+      "strandedness": "reverse",
+      "total_reads": 30000000
+    },
+    {
+      "duplication_pct": 20,
+      "mapping_rate_pct": 90,
+      "q30_pct": 95,
+      "rin": 8.5,
+      "rrna_pct": 4,
+      "sample_id": "SYN_CTRL_03",
+      "strandedness": "reverse",
+      "total_reads": 30000000
+    },
+    {
+      "duplication_pct": 20,
+      "mapping_rate_pct": 90,
+      "q30_pct": 95,
+      "rin": 8.5,
+      "rrna_pct": 4,
+      "sample_id": "SYN_CTRL_04",
+      "strandedness": "reverse",
+      "total_reads": 30000000
+    },
+    {
+      "duplication_pct": 20,
+      "mapping_rate_pct": 90,
+      "q30_pct": 95,
+      "rin": 8.5,
+      "rrna_pct": 4,
+      "sample_id": "SYN_CTRL_05",
+      "strandedness": "reverse",
+      "total_reads": 30000000
+    },
+    {
+      "duplication_pct": 20,
+      "mapping_rate_pct": 90,
+      "q30_pct": 95,
+      "rin": 8.5,
+      "rrna_pct": 4,
+      "sample_id": "SYN_CTRL_06",
+      "strandedness": "reverse",
+      "total_reads": 30000000
+    },
+    {
+      "duplication_pct": 20,
+      "mapping_rate_pct": 90,
+      "q30_pct": 95,
+      "rin": 8.5,
+      "rrna_pct": 4,
+      "sample_id": "SYN_TRT_01",
+      "strandedness": "reverse",
+      "total_reads": 30000000
+    },
+    {
+      "duplication_pct": 20,
+      "mapping_rate_pct": 90,
+      "q30_pct": 95,
+      "rin": 8.5,
+      "rrna_pct": 4,
+      "sample_id": "SYN_TRT_02",
+      "strandedness": "reverse",
+      "total_reads": 30000000
+    },
+    {
+      "duplication_pct": 20,
+      "mapping_rate_pct": 90,
+      "q30_pct": 95,
+      "rin": 8.5,
+      "rrna_pct": 4,
+      "sample_id": "SYN_TRT_03",
+      "strandedness": "reverse",
+      "total_reads": 30000000
+    },
+    {
+      "duplication_pct": 20,
+      "mapping_rate_pct": 90,
+      "q30_pct": 95,
+      "rin": 8.5,
+      "rrna_pct": 4,
+      "sample_id": "SYN_TRT_04",
+      "strandedness": "reverse",
+      "total_reads": 30000000
+    },
+    {
+      "duplication_pct": 20,
+      "mapping_rate_pct": 90,
+      "q30_pct": 95,
+      "rin": 8.5,
+      "rrna_pct": 4,
+      "sample_id": "SYN_TRT_05",
+      "strandedness": "reverse",
+      "total_reads": 30000000
+    },
+    {
+      "duplication_pct": 20,
+      "mapping_rate_pct": 90,
+      "q30_pct": 95,
+      "rin": 8.5,
+      "rrna_pct": 4,
+      "sample_id": "SYN_TRT_06",
+      "strandedness": "reverse",
+      "total_reads": 30000000
+    }
+  ],
+  "synthetic": true
+}
