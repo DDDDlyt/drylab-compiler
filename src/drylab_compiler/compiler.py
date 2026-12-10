@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from . import precheck, privacy_lint, schema, triage
+from .html_report import render_html_report
 
 
 def _json(value):
@@ -21,7 +22,7 @@ def _cell(value):
 
 
 def compile_manifest(manifest: dict, out_dir: str | Path, kb_client=None,
-                     fixed_timestamp: str | None = None) -> dict:
+                     fixed_timestamp: str | None = None, emit_html: bool = False) -> dict:
     """Write five bundle files and return bundle metadata.
 
     Fixed timestamps produce identical bytes for identical manifest and KB
@@ -62,6 +63,9 @@ def compile_manifest(manifest: dict, out_dir: str | Path, kb_client=None,
     contents = {"precheck.json": _json(report),
                 "triage.json": _json(assessment),
                 "report.md": "\n".join(lines) + "\n"}
+    if emit_html:
+        html_input = dict(report, samples=manifest["samples"], design=manifest["design"])
+        contents["report.html"] = render_html_report(html_input, assessment, timestamp)
     hashes = {name: hashlib.sha256(body.encode("utf-8")).hexdigest()
               for name, body in contents.items()}
     bundle = {"cohort_id": cohort, "status": report["status"],

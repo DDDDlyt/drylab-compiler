@@ -1,0 +1,9 @@
+Sample	rin	FastQC_mqc-generalstats-fastqc-total_sequences	q30_pct	STAR_mqc-generalstats-star-uniquely_mapped_percent	rrna_pct	FastQC_mqc-generalstats-fastqc-percent_duplicates
+SYN_CTRL_01	8	25000000	92	90	5	20
+SYN_CTRL_02	8	26000000	93	91	4	21
+SYN_CTRL_03	9	27000000	94	92	3	22
+SYN_CTRL_04	8	28000000	95	93	5	23
+SYN_TREAT_01	8	25000000	92	90	5	20
+SYN_TREAT_02	8	26000000	93	91	4	21
+SYN_TREAT_03	9	27000000	94	92	3	22
+SYN_TREAT_04	8	28000000	95	93	5	23

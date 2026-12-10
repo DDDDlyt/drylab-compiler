@@ -1,0 +1,9 @@
+sample,condition,batch,replicate,strandedness
+SYN_CTRL_01,control,batch_1,1,reverse
+SYN_CTRL_02,control,batch_2,2,reverse
+SYN_CTRL_03,control,batch_1,3,reverse
+SYN_CTRL_04,control,batch_2,4,reverse
+SYN_TREAT_01,treated,batch_1,1,reverse
+SYN_TREAT_02,treated,batch_2,2,reverse
+SYN_TREAT_03,treated,batch_1,3,reverse
+SYN_TREAT_04,treated,batch_2,4,reverse

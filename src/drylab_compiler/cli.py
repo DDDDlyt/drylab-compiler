@@ -2,10 +2,13 @@
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from . import privacy_lint, schema
 from .compiler import compile_manifest
+from .adapters import import_nfcore_multiqc
+from .diff import diff_bundles, render_diff_markdown
 from .triage import KBClient
 
 
@@ -48,6 +51,8 @@ def _demo_manifests():
 
 def main(argv=None):
     """Return 0 for valid/PASS/WARN, 1 for QC FAIL, or 2 for input errors."""
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
     parser = argparse.ArgumentParser(prog="drylab-compiler")
     commands = parser.add_subparsers(dest="command", required=True)
     validate = commands.add_parser("validate", help="Validate a manifest")
@@ -60,8 +65,48 @@ def main(argv=None):
         command.add_argument("--out", required=True)
         command.add_argument("--no-kb", action="store_true")
         command.add_argument("--fixed-timestamp")
+        command.add_argument("--html", action="store_true")
+    command = commands.add_parser("import-csv", help="Import synthetic nf-core/MultiQC tables")
+    for name in ("samplesheet", "multiqc", "cohort-id", "out"):
+        command.add_argument("--" + name, required=True)
+    command.add_argument("--organism", default="Homo sapiens (synthetic)")
+    command.add_argument("--assay", default="RNA-seq")
+    command.add_argument("--compile-out")
+    command.add_argument("--no-kb", action="store_true")
+    command.add_argument("--fixed-timestamp")
+    command.add_argument("--html", action="store_true")
+    command = commands.add_parser("diff", help="Compare two compiled bundles")
+    command.add_argument("bundle_dir_a")
+    command.add_argument("bundle_dir_b")
+    command.add_argument("--format", choices=("json", "md"), default="json")
+    command.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.command == "diff":
+            difference = diff_bundles(args.bundle_dir_a, args.bundle_dir_b)
+            body = (render_diff_markdown(difference) if args.format == "md" else
+                    json.dumps(difference, sort_keys=True, indent=2, ensure_ascii=False) + "\n")
+            if args.out:
+                with args.out.open("x", encoding="utf-8", newline="\n") as stream:
+                    stream.write(body)
+            else:
+                print(body, end="")
+            return 0
+        if args.command == "import-csv":
+            manifest = import_nfcore_multiqc(args.samplesheet, args.multiqc,
+                                             args.cohort_id, args.organism, args.assay)
+            destination = Path(args.out)
+            destination.mkdir(parents=True, exist_ok=True)
+            with (destination / "manifest.json").open("x", encoding="utf-8", newline="\n") as stream:
+                stream.write(json.dumps(manifest, sort_keys=True, indent=2, ensure_ascii=False) + "\n")
+            if not args.compile_out:
+                _print({"manifest": str(destination / "manifest.json"), "valid": True})
+                return 0
+            bundle = compile_manifest(manifest, args.compile_out,
+                                      kb_client=None if args.no_kb else KBClient(),
+                                      fixed_timestamp=args.fixed_timestamp, emit_html=args.html)
+            _print(bundle)
+            return 1 if bundle["status"] == "FAIL" else 0
         if args.command == "demo":
             manifests = _demo_manifests()
         else:
@@ -81,6 +126,7 @@ def main(argv=None):
             bundles.append(compile_manifest(
                 manifest, destination, kb_client=kb,
                 fixed_timestamp=args.fixed_timestamp,
+                emit_html=args.html,
             ))
         _print(bundles[0] if len(bundles) == 1 else {"bundles": bundles})
         return 1 if any(b["status"] == "FAIL" for b in bundles) else 0
