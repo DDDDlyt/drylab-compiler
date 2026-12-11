@@ -1,0 +1,106 @@
+{
+  "assay": "RNA-seq",
+  "cohort_id": "synthetic_clean_s42",
+  "design": [
+    {
+      "batch": "batch_1",
+      "condition": "control",
+      "replicate": 1,
+      "sample_id": "control_1"
+    },
+    {
+      "batch": "batch_2",
+      "condition": "control",
+      "replicate": 2,
+      "sample_id": "control_2"
+    },
+    {
+      "batch": "batch_1",
+      "condition": "control",
+      "replicate": 3,
+      "sample_id": "control_3"
+    },
+    {
+      "batch": "batch_2",
+      "condition": "treated",
+      "replicate": 1,
+      "sample_id": "treated_1"
+    },
+    {
+      "batch": "batch_1",
+      "condition": "treated",
+      "replicate": 2,
+      "sample_id": "treated_2"
+    },
+    {
+      "batch": "batch_2",
+      "condition": "treated",
+      "replicate": 3,
+      "sample_id": "treated_3"
+    }
+  ],
+  "organism": "Homo sapiens (synthetic)",
+  "samples": [
+    {
+      "duplication_pct": 16.51,
+      "mapping_rate_pct": 88.86,
+      "q30_pct": 92.85,
+      "rin": 8.35,
+      "rrna_pct": 3.98,
+      "sample_id": "control_1",
+      "strandedness": "reverse",
+      "total_reads": 24604902
+    },
+    {
+      "duplication_pct": 17.09,
+      "mapping_rate_pct": 89.48,
+      "q30_pct": 91.22,
+      "rin": 8.42,
+      "rrna_pct": 3.76,
+      "sample_id": "control_2",
+      "strandedness": "reverse",
+      "total_reads": 26787433
+    },
+    {
+      "duplication_pct": 18.1,
+      "mapping_rate_pct": 90.51,
+      "q30_pct": 92.4,
+      "rin": 8.25,
+      "rrna_pct": 5.1,
+      "sample_id": "control_3",
+      "strandedness": "reverse",
+      "total_reads": 24611299
+    },
+    {
+      "duplication_pct": 19.49,
+      "mapping_rate_pct": 88.02,
+      "q30_pct": 93.02,
+      "rin": 8.21,
+      "rrna_pct": 5.31,
+      "sample_id": "treated_1",
+      "strandedness": "reverse",
+      "total_reads": 25666816
+    },
+    {
+      "duplication_pct": 17.9,
+      "mapping_rate_pct": 90.67,
+      "q30_pct": 91.54,
+      "rin": 8.14,
+      "rrna_pct": 3.9,
+      "sample_id": "treated_2",
+      "strandedness": "reverse",
+      "total_reads": 25152128
+    },
+    {
+      "duplication_pct": 18.68,
+      "mapping_rate_pct": 90.82,
+      "q30_pct": 92.51,
+      "rin": 8.15,
+      "rrna_pct": 5.16,
+      "sample_id": "treated_3",
+      "strandedness": "reverse",
+      "total_reads": 25942654
+    }
+  ],
+  "synthetic": true
+}

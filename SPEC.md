@@ -14,3 +14,10 @@
 - `compile_manifest(..., emit_html=False)` 默认不改变五文件合同。启用时增加 UTF-8/LF `report.html`，纳入 `bundle.json.files` 及 `checksums.sha256`；CLI `run`、`demo`、`import-csv --compile-out` 使用 `--html`。
 - `html_report.render_html_report(precheck_report, triage_report, generated_at)` 返回确定性的 HTML5 单文件，内嵌 CSS/SVG，无脚本、外部依赖；所有动态文本经 `html.escape(..., quote=True)`。四列证据表合并 fact/evidence_id，其余为 inference、risk、action_recommendation。
 - HTML 渲染输入可扩展 `samples` 和 `design`，由编译器从已验证 manifest 提供，不写入原有 precheck JSON。用于四项 QC 水平条形图与 WARN/FAIL 阈值参考、批次×条件列联表；chi2/dof/p_value 来自 precheck。单独传入旧 precheck 报告时明确显示原始数值/设计行不可用。
+
+## v0.3 扩展（保持默认五文件合同兼容）
+
+- `count_matrix.audit_count_matrix` / CLI `audit-counts`：解析基因 × 样本计数矩阵（CSV/TSV，`gene_id` + 样本列，强制通过 `privacy_lint` 与 `schema` 校验），计算各样本 `library_size`、`detected_genes`、`expressed_genes_ge10`、`zero_inflation_pct`、`top10_gene_pct` 与同组 `log2(CPM+1)` 留一平均皮尔逊相关 `within_condition_corr`，输出 `MATRIX_LOW_LIBRARY_SIZE`、`MATRIX_HIGH_ZERO_INFLATION`、`MATRIX_TOP_GENE_DOMINANCE`、`MATRIX_OUTLIER_CORR` 判定（`PASS|WARN|FAIL`）。
+- `adapters.import_star_fastqc_dir` / CLI `import-star`：读取样本表与每样本 STAR `<sample_id>.Log.final.out` 及可选 `<sample_id>.qc.json`，生成经 `schema`/`privacy_lint` 校验的 `InputManifest`（可选 `--compile-out`）。
+- `fixtures.generate_synthetic_fixture` / CLI `generate-fixture`：基于 `random.Random(seed)` 确定性生成 `clean`/`degraded`/`confounded`/`outlier` 预设的 `manifest.json` 与 `counts.tsv`（100% 合成数据）。
+- `batch.compile_batch` / CLI `batch`：批量编译多个合成队列至 `<out>/<cohort_id>/`（拒绝重复 `cohort_id`），按严重度（`FAIL` > `WARN` > `PASS`）汇总生成确定性 `batch_summary.json`、`batch_summary.md` 及可选离线无脚本 `batch_summary.html`。

@@ -6,9 +6,12 @@ import sys
 from pathlib import Path
 
 from . import privacy_lint, schema
+from .adapters import import_nfcore_multiqc, import_star_fastqc_dir
+from .batch import compile_batch
 from .compiler import compile_manifest
-from .adapters import import_nfcore_multiqc
+from .count_matrix import audit_count_matrix, render_count_audit_markdown
 from .diff import diff_bundles, render_diff_markdown
+from .fixtures import PRESETS, generate_synthetic_fixture
 from .triage import KBClient
 
 
@@ -80,6 +83,33 @@ def main(argv=None):
     command.add_argument("bundle_dir_b")
     command.add_argument("--format", choices=("json", "md"), default="json")
     command.add_argument("--out", type=Path)
+    command = commands.add_parser("audit-counts", help="Audit a synthetic gene count matrix")
+    command.add_argument("manifest", type=Path)
+    command.add_argument("--matrix", type=Path, required=True)
+    command.add_argument("--format", choices=("json", "md"), default="json")
+    command.add_argument("--out", type=Path)
+    command = commands.add_parser("import-star", help="Import synthetic STAR Log.final.out directory")
+    for name in ("samplesheet", "metrics-dir", "cohort-id", "out"):
+        command.add_argument("--" + name, required=True)
+    command.add_argument("--organism", default="Homo sapiens (synthetic)")
+    command.add_argument("--assay", default="RNA-seq")
+    command.add_argument("--compile-out")
+    command.add_argument("--kb-url", default="http://127.0.0.1:8781")
+    command.add_argument("--no-kb", action="store_true")
+    command.add_argument("--fixed-timestamp")
+    command.add_argument("--html", action="store_true")
+    command = commands.add_parser("generate-fixture", help="Generate deterministic synthetic fixture")
+    command.add_argument("--preset", choices=PRESETS, required=True)
+    command.add_argument("--seed", type=int, required=True)
+    command.add_argument("--out", required=True)
+    command.add_argument("--num-genes", type=int, default=120)
+    command = commands.add_parser("batch", help="Compile all synthetic manifests in a directory")
+    command.add_argument("--in-dir", required=True)
+    command.add_argument("--out", required=True)
+    command.add_argument("--kb-url", default="http://127.0.0.1:8781")
+    command.add_argument("--no-kb", action="store_true")
+    command.add_argument("--fixed-timestamp")
+    command.add_argument("--html", action="store_true")
     args = parser.parse_args(argv)
     try:
         if args.command == "diff":
@@ -92,6 +122,64 @@ def main(argv=None):
             else:
                 print(body, end="")
             return 0
+        if args.command == "audit-counts":
+            manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+            report = audit_count_matrix(manifest, args.matrix)
+            body = (
+                render_count_audit_markdown(report)
+                if args.format == "md"
+                else json.dumps(report, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
+            )
+            if args.out:
+                with args.out.open("w", encoding="utf-8", newline="\n") as stream:
+                    stream.write(body)
+            else:
+                print(body, end="")
+            return 1 if report["status"] == "FAIL" else 0
+        if args.command == "import-star":
+            manifest = import_star_fastqc_dir(
+                args.samplesheet, args.metrics_dir, args.cohort_id, args.organism, args.assay
+            )
+            destination = Path(args.out)
+            destination.mkdir(parents=True, exist_ok=True)
+            with (destination / "manifest.json").open("w", encoding="utf-8", newline="\n") as stream:
+                stream.write(json.dumps(manifest, sort_keys=True, indent=2, ensure_ascii=False) + "\n")
+            if not args.compile_out:
+                _print({"manifest": str(destination / "manifest.json"), "valid": True})
+                return 0
+            kb = None if args.no_kb else KBClient(args.kb_url)
+            bundle = compile_manifest(
+                manifest,
+                args.compile_out,
+                kb_client=kb,
+                fixed_timestamp=args.fixed_timestamp,
+                emit_html=args.html,
+            )
+            _print(bundle)
+            return 1 if bundle["status"] == "FAIL" else 0
+        if args.command == "generate-fixture":
+            result = generate_synthetic_fixture(
+                args.preset, args.seed, args.out, num_genes=args.num_genes
+            )
+            _print(result)
+            return 0
+        if args.command == "batch":
+            in_dir = Path(args.in_dir)
+            if not in_dir.is_dir():
+                raise ValueError("in-dir must be an existing directory")
+            paths = sorted(p for p in in_dir.glob("*.json") if p.is_file() and not p.is_symlink())
+            if not paths:
+                raise ValueError("no manifest *.json files found in in-dir")
+            kb = None if args.no_kb else KBClient(args.kb_url)
+            summary = compile_batch(
+                paths,
+                args.out,
+                kb_client=kb,
+                fixed_timestamp=args.fixed_timestamp,
+                emit_html=args.html,
+            )
+            _print(summary)
+            return 1 if summary["overall_status"] == "FAIL" else 0
         if args.command == "import-csv":
             manifest = import_nfcore_multiqc(args.samplesheet, args.multiqc,
                                              args.cohort_id, args.organism, args.assay)
