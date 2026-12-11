@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "drylab-compiler"
-version = "0.3.0"
+version = "0.4.0"
 description = "Deterministic, zero-dependency Python stdlib RNA-seq QC precheck and evidence-contract triage compiler for synthetic cohorts."
 readme = "README.md"
 requires-python = ">=3.10"

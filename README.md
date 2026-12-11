@@ -45,9 +45,10 @@ drylab-compiler --help
 - `demo --out <dir> [--no-kb] [--fixed-timestamp ISO8601] [--html]`: Compile the built-in clean synthetic demo cohort.
 - `import-csv --samplesheet <csv> --multiqc <csv|tsv> --cohort-id <id> --out <dir> [--compile-out <dir>] [--no-kb] [--fixed-timestamp ISO8601] [--html]`: Import synthetic nf-core samplesheet and MultiQC stats (supports FastQC/STAR/RSeQC column aliases).
 - `diff <bundle_a> <bundle_b> [--format json|md] [--out <file>]`: Compare statuses, reason codes, per-sample findings, and SHA-256 digests between two bundles.
-- `audit-counts <manifest> --matrix <tsv|csv> [--format json|md] [--out <file>]`: Audit a synthetic gene × sample count matrix for library size, zero inflation, top-10 gene dominance, and within-condition `log2(CPM+1)` Pearson correlation outliers.
+- `audit-counts <manifest> --matrix <tsv|csv> [--format json|md|html] [--out <file>]`: Audit a synthetic gene × sample count matrix for library size, zero inflation, top-10 gene dominance, and within-condition `log2(CPM+1)` Pearson correlation outliers (with optional offline SVG HTML report).
+- `audit-de <manifest> --de-table <tsv|csv> [--lfc 1.0] [--padj 0.05] [--format json|md|html] [--out <file>]`: Audit a synthetic DESeq2 or edgeR differential-expression table (`NA padj` rate, extreme LFC outliers, directional skew, 10-bin p-value histogram) and optionally render an offline zero-JS SVG Volcano Plot (`--format html`).
 - `import-star --samplesheet <csv> --metrics-dir <dir> --cohort-id <id> --out <dir> [--compile-out <dir>] [--no-kb] [--fixed-timestamp ISO8601] [--html]`: Import per-sample STAR `Log.final.out` and optional `.qc.json` metrics into a validated manifest.
-- `generate-fixture --preset <clean|degraded|confounded|outlier> --seed <int> --out <dir> [--num-genes 120]`: Deterministically generate synthetic `manifest.json` and `counts.tsv` fixtures.
+- `generate-fixture --preset <clean|degraded|confounded|outlier> --seed <int> --out <dir> [--num-genes 120]`: Deterministically generate synthetic `manifest.json`, `counts.tsv`, and `de_results.tsv` fixtures.
 - `batch --in-dir <dir> --out <dir> [--no-kb] [--fixed-timestamp ISO8601] [--html]`: Compile all `*.json` synthetic cohorts in a directory and emit `batch_summary.json`, `batch_summary.md`, and optional `batch_summary.html`.
 
 ### Exit Codes

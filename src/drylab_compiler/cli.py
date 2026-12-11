@@ -9,7 +9,8 @@ from . import privacy_lint, schema
 from .adapters import import_nfcore_multiqc, import_star_fastqc_dir
 from .batch import compile_batch
 from .compiler import compile_manifest
-from .count_matrix import audit_count_matrix, render_count_audit_markdown
+from .count_matrix import audit_count_matrix, render_count_audit_html, render_count_audit_markdown
+from .de_audit import audit_de_table, render_de_audit_html, render_de_audit_markdown
 from .diff import diff_bundles, render_diff_markdown
 from .fixtures import PRESETS, generate_synthetic_fixture
 from .triage import KBClient
@@ -86,7 +87,14 @@ def main(argv=None):
     command = commands.add_parser("audit-counts", help="Audit a synthetic gene count matrix")
     command.add_argument("manifest", type=Path)
     command.add_argument("--matrix", type=Path, required=True)
-    command.add_argument("--format", choices=("json", "md"), default="json")
+    command.add_argument("--format", choices=("json", "md", "html"), default="json")
+    command.add_argument("--out", type=Path)
+    command = commands.add_parser("audit-de", help="Audit a DESeq2/edgeR differential expression table")
+    command.add_argument("manifest", type=Path)
+    command.add_argument("--de-table", type=Path, required=True)
+    command.add_argument("--lfc", type=float, default=1.0)
+    command.add_argument("--padj", type=float, default=0.05)
+    command.add_argument("--format", choices=("json", "md", "html"), default="json")
     command.add_argument("--out", type=Path)
     command = commands.add_parser("import-star", help="Import synthetic STAR Log.final.out directory")
     for name in ("samplesheet", "metrics-dir", "cohort-id", "out"):
@@ -125,11 +133,29 @@ def main(argv=None):
         if args.command == "audit-counts":
             manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
             report = audit_count_matrix(manifest, args.matrix)
-            body = (
-                render_count_audit_markdown(report)
-                if args.format == "md"
-                else json.dumps(report, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
+            if args.format == "md":
+                body = render_count_audit_markdown(report)
+            elif args.format == "html":
+                body = render_count_audit_html(report)
+            else:
+                body = json.dumps(report, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
+            if args.out:
+                with args.out.open("w", encoding="utf-8", newline="\n") as stream:
+                    stream.write(body)
+            else:
+                print(body, end="")
+            return 1 if report["status"] == "FAIL" else 0
+        if args.command == "audit-de":
+            manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+            report = audit_de_table(
+                manifest, args.de_table, lfc_threshold=args.lfc, padj_threshold=args.padj
             )
+            if args.format == "md":
+                body = render_de_audit_markdown(report)
+            elif args.format == "html":
+                body = render_de_audit_html(report)
+            else:
+                body = json.dumps(report, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
             if args.out:
                 with args.out.open("w", encoding="utf-8", newline="\n") as stream:
                     stream.write(body)

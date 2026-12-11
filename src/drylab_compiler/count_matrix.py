@@ -1,6 +1,7 @@
 """Deterministic gene count-matrix QC audit using only the Python stdlib."""
 
 import csv
+from html import escape
 import math
 from pathlib import Path
 
@@ -273,3 +274,79 @@ def render_count_audit_markdown(report: dict) -> str:
                 f"({', '.join(map(_cell, item['reason_codes']))})"
             )
     return "\n".join(lines) + "\n"
+
+
+def render_count_audit_html(report: dict) -> str:
+    """Render offline zero-JS HTML5 + inline SVG report for a count matrix audit."""
+    e = lambda v: escape(str(v), quote=True)
+    status = report["status"]
+    css = status if status in ("PASS", "WARN", "FAIL") else ""
+    metrics = report.get("per_sample_metrics", [])
+    cfg = report.get("thresholds", {})
+
+    max_lib = max([1.0, float(cfg.get("min_library_size_warn", 10000.0)) * 1.2] + [float(m["library_size"]) for m in metrics])
+    svg_h = 40 + 36 * max(1, len(metrics))
+    lib_svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 {svg_h}" role="img" aria-label="Library size">']
+    for t_key, cls in (("min_library_size_warn", "#976600"), ("min_library_size_fail", "#ad2020")):
+        tx = 220 + (float(cfg.get(t_key, 0.0)) / max_lib) * 480
+        lib_svg.append(f'<line x1="{tx:.1f}" x2="{tx:.1f}" y1="10" y2="{svg_h - 10}" stroke="{cls}" stroke-dasharray="4 3"/>')
+    for idx, m in enumerate(metrics):
+        y = 28 + idx * 36
+        w = (float(m["library_size"]) / max_lib) * 480
+        lib_svg.append(
+            f'<text x="8" y="{y}" font-size="13" fill="#172b40">{e(m["sample_id"])} ({e(m["condition"])})</text>'
+            f'<rect x="220" y="{y - 14}" width="{w:.1f}" height="18" fill="#376fa3"/>'
+            f'<text x="710" y="{y}" font-size="13" fill="#172b40">{e(int(m["library_size"]))}</text>'
+        )
+    lib_svg.append("</svg>")
+
+    corr_svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 {svg_h}" role="img" aria-label="Within-condition correlation">']
+    for t_key, cls in (("min_within_corr_warn", "#976600"), ("min_within_corr_fail", "#ad2020")):
+        val = max(0.0, min(1.0, float(cfg.get(t_key, 0.0))))
+        tx = 220 + val * 480
+        corr_svg.append(f'<line x1="{tx:.1f}" x2="{tx:.1f}" y1="10" y2="{svg_h - 10}" stroke="{cls}" stroke-dasharray="4 3"/>')
+    for idx, m in enumerate(metrics):
+        y = 28 + idx * 36
+        corr = m["within_condition_corr"]
+        w = (max(0.0, float(corr)) * 480) if corr is not None else 0.0
+        lbl = "n/a" if corr is None else f"{corr:.4f}"
+        bar_col = "#ad2020" if (corr is not None and corr < float(cfg.get("min_within_corr_fail", 0.65))) else "#2f7d4d"
+        corr_svg.append(
+            f'<text x="8" y="{y}" font-size="13" fill="#172b40">{e(m["sample_id"])}</text>'
+            f'<rect x="220" y="{y - 14}" width="{w:.1f}" height="18" fill="{bar_col}"/>'
+            f'<text x="710" y="{y}" font-size="13" fill="#172b40">{e(lbl)}</text>'
+        )
+    corr_svg.append("</svg>")
+
+    parts = [
+        "<!DOCTYPE html>",
+        '<html lang="en"><head><meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        "<title>Drylab Count Matrix QC Report</title><style>",
+        "body{font:16px system-ui,sans-serif;margin:2rem;color:#172b40;background:#f4f7fa}",
+        "section{background:white;padding:1rem;margin:1rem 0;border:1px solid #ccd6e0}",
+        "table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccd6e0;padding:.45rem;text-align:left}",
+        ".badge{font-weight:bold;padding:.2rem .4rem;border:2px solid currentColor}",
+        ".PASS{color:#176536}.WARN{color:#805500}.FAIL{color:#ad2020}",
+        "svg{width:100%;max-width:860px;height:auto;display:block}",
+        "</style></head><body><header><h1>Count Matrix QC Audit</h1>",
+        f"<section><h2>Cohort: {e(report['cohort_id'])}</h2>",
+        f'<p>Status: <span class="badge {e(css)}">{e(status)}</span> | Genes: {e(report["num_genes"])}</p>',
+        "<p>Reason codes: " + (", ".join(e(c) for c in report["reason_codes"]) or "none") + "</p>",
+        "</section></header><main>",
+        "<section><h2>Library Size (counts)</h2>" + "\n".join(lib_svg) + "</section>",
+        "<section><h2>Within-Condition log2(CPM+1) Correlation</h2>" + "\n".join(corr_svg) + "</section>",
+        "<section><h2>Per-Sample Metrics</h2><table><thead><tr>"
+        "<th>Sample</th><th>Condition</th><th>Library Size</th><th>Detected</th>"
+        "<th>Expressed (&ge;10)</th><th>Zero Inflation (%)</th><th>Top-10 (%)</th><th>Within-Cond Corr</th>"
+        "</tr></thead><tbody>",
+    ]
+    for m in metrics:
+        corr_str = "n/a" if m["within_condition_corr"] is None else f"{m['within_condition_corr']:.4f}"
+        parts.append(
+            f"<tr><td>{e(m['sample_id'])}</td><td>{e(m['condition'])}</td><td>{e(m['library_size'])}</td>"
+            f"<td>{e(m['detected_genes'])}</td><td>{e(m['expressed_genes_ge10'])}</td>"
+            f"<td>{e(m['zero_inflation_pct'])}</td><td>{e(m['top10_gene_pct'])}</td><td>{e(corr_str)}</td></tr>"
+        )
+    parts.append("</tbody></table></section></main></body></html>")
+    return "\n".join(parts) + "\n"

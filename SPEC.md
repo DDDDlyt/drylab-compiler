@@ -21,3 +21,9 @@
 - `adapters.import_star_fastqc_dir` / CLI `import-star`：读取样本表与每样本 STAR `<sample_id>.Log.final.out` 及可选 `<sample_id>.qc.json`，生成经 `schema`/`privacy_lint` 校验的 `InputManifest`（可选 `--compile-out`）。
 - `fixtures.generate_synthetic_fixture` / CLI `generate-fixture`：基于 `random.Random(seed)` 确定性生成 `clean`/`degraded`/`confounded`/`outlier` 预设的 `manifest.json` 与 `counts.tsv`（100% 合成数据）。
 - `batch.compile_batch` / CLI `batch`：批量编译多个合成队列至 `<out>/<cohort_id>/`（拒绝重复 `cohort_id`），按严重度（`FAIL` > `WARN` > `PASS`）汇总生成确定性 `batch_summary.json`、`batch_summary.md` 及可选离线无脚本 `batch_summary.html`。
+
+## v0.4 扩展（保持默认五文件合同兼容）
+
+- `de_audit.audit_de_table` / CLI `audit-de`：支持 DESeq2（`gene_id`/`log2FoldChange`/`pvalue`/`padj`）与 edgeR（`gene`/`logFC`/`PValue`/`FDR`）列别名，统计 `NA padj` 比例、上下调基因数与方向偏斜、极端 `|LFC|>15`、10 区间原始 p 值直方图及 `DE_*` 告警（`DE_HIGH_NA_PADJ`、`DE_EXTREME_LFC_OUTLIERS`、`DE_SEVERE_DIRECTION_SKEW`、`DE_EXCESSIVE_SIGNIFICANT_FRACTION`）；提供确定性 Markdown 与离线零脚本 SVG 火山图 + p 值直方图 HTML 报告（`--format html`）。
+- `count_matrix.render_count_audit_html` / `audit-counts --format html`：新增离线零脚本 SVG 条形图与样本质控 HTML 报告。
+- `fixtures.generate_synthetic_fixture`：使用独立随机流同步生成合成 `de_results.tsv`，不改变既有 `manifest.json` 与 `counts.tsv` 字节确定性。
