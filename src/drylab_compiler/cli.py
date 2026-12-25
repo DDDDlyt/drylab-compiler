@@ -13,6 +13,7 @@ from .count_matrix import audit_count_matrix, render_count_audit_html, render_co
 from .de_audit import audit_de_table, render_de_audit_html, render_de_audit_markdown
 from .diff import diff_bundles, render_diff_markdown
 from .fixtures import PRESETS, generate_synthetic_fixture
+from .geo_adapter import import_geo_cohort
 from .triage import KBClient
 
 
@@ -96,6 +97,20 @@ def main(argv=None):
     command.add_argument("--padj", type=float, default=0.05)
     command.add_argument("--format", choices=("json", "md", "html"), default="json")
     command.add_argument("--out", type=Path)
+    command = commands.add_parser(
+        "import-geo",
+        help="Import a public non-human GEO Series Matrix and count matrix",
+    )
+    for name in ("series-matrix", "counts", "out"):
+        command.add_argument("--" + name, required=True)
+    command.add_argument("--cohort-id")
+    command.add_argument("--condition-key")
+    command.add_argument("--qc-tsv")
+    command.add_argument("--compile-out")
+    command.add_argument("--kb-url", default="http://127.0.0.1:8781")
+    command.add_argument("--no-kb", action="store_true")
+    command.add_argument("--fixed-timestamp")
+    command.add_argument("--html", action="store_true")
     command = commands.add_parser("import-star", help="Import synthetic STAR Log.final.out directory")
     for name in ("samplesheet", "metrics-dir", "cohort-id", "out"):
         command.add_argument("--" + name, required=True)
@@ -162,6 +177,34 @@ def main(argv=None):
             else:
                 print(body, end="")
             return 1 if report["status"] == "FAIL" else 0
+        if args.command == "import-geo":
+            manifest, clean_counts_path = import_geo_cohort(
+                args.series_matrix,
+                args.counts,
+                args.out,
+                cohort_id=args.cohort_id,
+                condition_key=args.condition_key,
+                qc_tsv=args.qc_tsv,
+            )
+            destination = Path(args.out)
+            manifest_path = destination / "manifest.json"
+            if not args.compile_out:
+                _print({
+                    "manifest": str(manifest_path),
+                    "counts": str(clean_counts_path),
+                    "valid": True,
+                })
+                return 0
+            kb = None if args.no_kb else KBClient(args.kb_url)
+            bundle = compile_manifest(
+                manifest,
+                args.compile_out,
+                kb_client=kb,
+                fixed_timestamp=args.fixed_timestamp,
+                emit_html=args.html,
+            )
+            _print(bundle)
+            return 1 if bundle["status"] == "FAIL" else 0
         if args.command == "import-star":
             manifest = import_star_fastqc_dir(
                 args.samplesheet, args.metrics_dir, args.cohort_id, args.organism, args.assay

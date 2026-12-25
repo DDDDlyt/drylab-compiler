@@ -1,14 +1,14 @@
 # drylab-compiler
 
-Deterministic, zero-dependency Python 3 standard-library compiler for synthetic RNA-seq cohort prechecks, design-confounding audits, and evidence-contract triage bundles.
+Deterministic, zero-dependency Python 3 standard-library compiler for synthetic and public non-human GEO RNA-seq cohort prechecks, design-confounding audits, and evidence-contract triage bundles.
 
-> **Safety & Privacy First**: Only manifests with `"synthetic": true` are accepted. A dedicated privacy linter blocks real patient/PII fields, and all bundled examples are 100% synthetic.
+> **Safety & Privacy First**: Synthetic manifests require `"synthetic": true`. Public non-human GEO imports must use `"synthetic": false` with `"governance": "public_non_human_geo"`, a valid `GSE` accession, and an organism from the fixed non-human model-organism allowlist. A dedicated privacy linter blocks patient/PII fields and human/clinical markers, and all bundled examples are 100% synthetic.
 
 ## Pipeline Architecture
 
 ```text
-InputManifest / nf-core + MultiQC tables
-  └─▶ schema & privacy_lint   (synthetic-only & PII gate)
+InputManifest / nf-core + MultiQC tables / GEO public non-human imports
+  └─▶ schema & privacy_lint   (synthetic / public_non_human_geo & PII/human gate)
   └─▶ precheck                (QC thresholds, replicate balance, batch × condition chi-square)
   └─▶ triage                  (Fact/Inference/Risk/Recommendation contract + optional HTTP KB)
   └─▶ compiler                (deterministic dist bundle + SHA-256 manifest + optional HTML/SVG)
@@ -44,9 +44,10 @@ drylab-compiler --help
 - `run <manifest> --out <dir> [--kb-url URL | --no-kb] [--fixed-timestamp ISO8601] [--html]`: Run the 4-stage pipeline and emit a reproducible bundle (`precheck.json`, `triage.json`, `report.md`, `bundle.json`, `checksums.sha256`, plus `report.html` when `--html` is set).
 - `demo --out <dir> [--no-kb] [--fixed-timestamp ISO8601] [--html]`: Compile the built-in clean synthetic demo cohort.
 - `import-csv --samplesheet <csv> --multiqc <csv|tsv> --cohort-id <id> --out <dir> [--compile-out <dir>] [--no-kb] [--fixed-timestamp ISO8601] [--html]`: Import synthetic nf-core samplesheet and MultiQC stats (supports FastQC/STAR/RSeQC column aliases).
+- `import-geo --series-matrix <txt|txt.gz> --counts <tsv|csv|.gz> --out <dir> [--cohort-id <id>] [--condition-key <key>] [--qc-tsv <tsv|csv>] [--compile-out <dir>] [--kb-url URL | --no-kb] [--fixed-timestamp ISO8601] [--html]`: Import a public non-human GEO Series Matrix plus raw integer count matrix. Infers conditions from `treatment`/`condition`/`strain`/`genotype` or sample titles, normalizes batches, strips annotation columns, rejects non-integer counts (`NON_INTEGER_COUNTS`), and emits a validated `public_non_human_geo` manifest with `counts.clean.tsv`.
 - `diff <bundle_a> <bundle_b> [--format json|md] [--out <file>]`: Compare statuses, reason codes, per-sample findings, and SHA-256 digests between two bundles.
-- `audit-counts <manifest> --matrix <tsv|csv> [--format json|md|html] [--out <file>]`: Audit a synthetic gene × sample count matrix for library size, zero inflation, top-10 gene dominance, and within-condition `log2(CPM+1)` Pearson correlation outliers (with optional offline SVG HTML report).
-- `audit-de <manifest> --de-table <tsv|csv> [--lfc 1.0] [--padj 0.05] [--format json|md|html] [--out <file>]`: Audit a synthetic DESeq2 or edgeR differential-expression table (`NA padj` rate, extreme LFC outliers, directional skew, 10-bin p-value histogram) and optionally render an offline zero-JS SVG Volcano Plot (`--format html`).
+- `audit-counts <manifest> --matrix <tsv|csv[.gz]> [--format json|md|html] [--out <file>]`: Audit a synthetic or public non-human GEO gene × sample count matrix for library size, zero inflation, top-10 gene dominance, and within-condition `log2(CPM+1)` Pearson correlation outliers (with optional offline SVG HTML report).
+- `audit-de <manifest> --de-table <tsv|csv[.gz]> [--lfc 1.0] [--padj 0.05] [--format json|md|html] [--out <file>]`: Audit a synthetic or public non-human GEO DESeq2 or edgeR differential-expression table (`NA padj` rate, extreme LFC outliers, directional skew, 10-bin p-value histogram) and optionally render an offline zero-JS SVG Volcano Plot (`--format html`).
 - `import-star --samplesheet <csv> --metrics-dir <dir> --cohort-id <id> --out <dir> [--compile-out <dir>] [--no-kb] [--fixed-timestamp ISO8601] [--html]`: Import per-sample STAR `Log.final.out` and optional `.qc.json` metrics into a validated manifest.
 - `generate-fixture --preset <clean|degraded|confounded|outlier> --seed <int> --out <dir> [--num-genes 120]`: Deterministically generate synthetic `manifest.json`, `counts.tsv`, and `de_results.tsv` fixtures.
 - `batch --in-dir <dir> --out <dir> [--no-kb] [--fixed-timestamp ISO8601] [--html]`: Compile all `*.json` synthetic cohorts in a directory and emit `batch_summary.json`, `batch_summary.md`, and optional `batch_summary.html`.

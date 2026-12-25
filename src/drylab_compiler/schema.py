@@ -1,6 +1,22 @@
-"""Validate synthetic sequencing manifests without coercing input types."""
+"""Validate synthetic and public non-human GEO sequencing manifests."""
 
 import math
+import re
+
+
+ALLOWED_NON_HUMAN_ORGANISMS = frozenset({
+    "Bombyx mori",
+    "Drosophila melanogaster",
+    "Arabidopsis thaliana",
+    "Mus musculus",
+    "Rattus norvegicus",
+    "Danio rerio",
+    "Caenorhabditis elegans",
+    "Saccharomyces cerevisiae",
+    "Escherichia coli",
+})
+
+GEO_ACCESSION_RE = re.compile(r"^GSE[0-9]{3,10}$")
 
 
 def validate(m):
@@ -22,8 +38,16 @@ def validate(m):
             ".." in cohort or any(c in cohort for c in "/\\:\0")
             or cohort.startswith(".") or cohort.endswith(".")):
         errors.append("cohort_id must not contain path traversal or edge dots")
-    if m.get("synthetic") is not True:
-        errors.append("synthetic must be true")
+    synthetic = m.get("synthetic")
+    if synthetic is not True:
+        if synthetic is False and m.get("governance") == "public_non_human_geo":
+            geo_accession = m.get("geo_accession")
+            if not isinstance(geo_accession, str) or not GEO_ACCESSION_RE.fullmatch(geo_accession):
+                errors.append("geo_accession must match ^GSE[0-9]{3,10}$")
+            if m.get("organism") not in ALLOWED_NON_HUMAN_ORGANISMS:
+                errors.append("organism must be an allowed non-human model organism")
+        else:
+            errors.append("synthetic must be true")
     identifiers = {}
     for section in ("design", "samples"):
         rows = m.get(section)

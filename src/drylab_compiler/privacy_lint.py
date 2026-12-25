@@ -3,6 +3,8 @@
 import re
 import unicodedata
 
+from .schema import ALLOWED_NON_HUMAN_ORGANISMS, GEO_ACCESSION_RE
+
 
 PATTERNS = (
     (r"patient[_ -]?name|patient[_ -]?id|姓名|患者|病人", "PII patient label"),
@@ -11,6 +13,11 @@ PATTERNS = (
      r"|\+\d{1,3}[\s-]\d{6,}(?!\d)", "PII phone"),
     (r"\b\d{15,18}[0-9Xx]?\b", "PII ID number"),
     (r"医院|hospital|clinic|medical center", "PII hospital marker"),
+)
+
+HUMAN_PATTERNS = (
+    (r"\b(?:homo\s+sapiens|human|patient|clinical|hospital|9606)\b",
+     "human or clinical marker"),
 )
 
 
@@ -29,16 +36,32 @@ def _strings(value):
 
 
 def lint(m):
-    """Return deterministic privacy errors for a synthetic manifest."""
+    """Return deterministic privacy errors for synthetic or public GEO manifests."""
     if not isinstance(m, dict):
         return ["PRIVACY_INVALID_MANIFEST: manifest must be object"]
     errors = set()
-    if m.get("synthetic") is not True:
-        errors.add("PRIVACY_SYNTHETIC_REQUIRED: synthetic must be true")
+    synthetic = m.get("synthetic")
+    public_geo = (
+        synthetic is False
+        and m.get("governance") == "public_non_human_geo"
+    )
+    if synthetic is not True:
+        if public_geo:
+            geo_accession = m.get("geo_accession")
+            if not isinstance(geo_accession, str) or not GEO_ACCESSION_RE.fullmatch(geo_accession):
+                errors.add("PRIVACY_GOVERNANCE_ERROR: geo_accession must match ^GSE[0-9]{3,10}$")
+            if m.get("organism") not in ALLOWED_NON_HUMAN_ORGANISMS:
+                errors.add("PRIVACY_GOVERNANCE_ERROR: organism must be an allowed non-human model organism")
+        else:
+            errors.add("PRIVACY_SYNTHETIC_REQUIRED: synthetic must be true")
     for value in _strings(m):
         value = unicodedata.normalize("NFKC", value)
         value = "".join(c for c in value if unicodedata.category(c) != "Cf")
         for pattern, message in PATTERNS:
             if re.search(pattern, value, re.I):
                 errors.add("PRIVACY_BLOCKED: " + message)
+        if public_geo:
+            for pattern, message in HUMAN_PATTERNS:
+                if re.search(pattern, value, re.I):
+                    errors.add("PRIVACY_BLOCKED: " + message)
     return sorted(errors)

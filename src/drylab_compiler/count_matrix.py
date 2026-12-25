@@ -1,6 +1,7 @@
 """Deterministic gene count-matrix QC audit using only the Python stdlib."""
 
 import csv
+import gzip
 from html import escape
 import math
 from pathlib import Path
@@ -62,7 +63,12 @@ def _read_matrix(matrix_path: str | Path, expected_ids: set[str]) -> tuple[list[
     if path.is_symlink() or not path.is_file():
         raise ValueError(f"count matrix must be an existing regular file: {path.name}")
     try:
-        with path.open(encoding="utf-8-sig", newline="") as stream:
+        opener = (
+            gzip.open(path, "rt", encoding="utf-8-sig", newline="")
+            if path.name.lower().endswith(".gz")
+            else path.open(encoding="utf-8-sig", newline="")
+        )
+        with opener as stream:
             header_line = stream.readline()
             if not header_line:
                 raise ValueError("count matrix is empty")
