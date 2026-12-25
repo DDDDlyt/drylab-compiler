@@ -299,8 +299,10 @@ def render_count_audit_html(report: dict) -> str:
     for idx, m in enumerate(metrics):
         y = 28 + idx * 36
         w = (float(m["library_size"]) / max_lib) * 480
+        full_lbl = f'{m["sample_id"]} ({m["condition"]})'
+        short_lbl = full_lbl if len(full_lbl) <= 25 else full_lbl[:24] + "…"
         lib_svg.append(
-            f'<text x="8" y="{y}" font-size="13" fill="#172b40">{e(m["sample_id"])} ({e(m["condition"])})</text>'
+            f'<text x="8" y="{y}" font-size="13" fill="#172b40"><title>{e(full_lbl)}</title>{e(short_lbl)}</text>'
             f'<rect x="220" y="{y - 14}" width="{w:.1f}" height="18" fill="#376fa3"/>'
             f'<text x="710" y="{y}" font-size="13" fill="#172b40">{e(int(m["library_size"]))}</text>'
         )
