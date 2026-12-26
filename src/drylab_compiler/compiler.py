@@ -75,6 +75,9 @@ def compile_manifest(manifest: dict, out_dir: str | Path, kb_client=None,
         contents["bundle.json"].encode("utf-8")).hexdigest()
     contents["checksums.sha256"] = "".join(
         f"{digest}  {name}\n" for name, digest in sorted(hashes.items()))
+    optional = destination / "report.html"
+    if not emit_html and (optional.exists() or optional.is_symlink()):
+        raise ValueError("report.html already exists. Use a fresh output directory or request HTML.")
     for name in contents:
         target = destination / name
         if target.is_symlink() or (target.exists() and not target.is_file()):
