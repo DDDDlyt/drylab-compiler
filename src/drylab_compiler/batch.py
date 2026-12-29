@@ -115,6 +115,12 @@ def compile_batch(
         loaded.append((cohort_id, manifest))
 
     root = Path(out_dir).expanduser().resolve()
+    if root.is_symlink() or (root.exists() and not root.is_dir()):
+        raise ValueError("batch output directory must be a regular directory")
+    if root.exists() and any(root.iterdir()):
+        raise ValueError(
+            "batch output directory must be empty; use a fresh output directory to preserve existing reports"
+        )
     root.mkdir(parents=True, exist_ok=True)
 
     status_counts = {"PASS": 0, "WARN": 0, "FAIL": 0}

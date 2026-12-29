@@ -8,6 +8,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from drylab_compiler import cli
+from drylab_compiler.batch import compile_batch
 from drylab_compiler.count_matrix import audit_count_matrix, render_count_audit_html
 from drylab_compiler.de_audit import audit_de_table, render_de_audit_html, render_de_audit_markdown
 from drylab_compiler.fixtures import generate_synthetic_fixture
@@ -148,6 +149,67 @@ class TestCountHtmlAndCliV04(unittest.TestCase):
             ])
             self.assertEqual(rc_de_fail, 1)
             self.assertIn("Volcano Plot", (root / "de_fail.html").read_text(encoding="utf-8"))
+
+
+class TestBatchOutputDirIsolationV04(unittest.TestCase):
+    def test_rejects_reusing_non_empty_batch_output_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            examples = Path(__file__).resolve().parents[1] / "examples" / "synthetic_rnaseq_cohort"
+            clean = examples / "clean_pass.json"
+            degraded = examples / "degraded_rin_warn.json"
+
+            dir_a = root / "dir_a"
+            summary_a = compile_batch(
+                [clean],
+                dir_a,
+                kb_client=None,
+                fixed_timestamp="2026-01-01T00:00:00Z",
+                emit_html=True,
+            )
+            self.assertEqual(summary_a["overall_status"], "PASS")
+            self.assertIn("PASS", (dir_a / "batch_summary.html").read_text(encoding="utf-8"))
+            snapshot_a = {
+                p.relative_to(dir_a).as_posix(): p.read_bytes()
+                for p in sorted(dir_a.rglob("*"))
+                if p.is_file()
+            }
+            self.assertTrue(any(name.startswith("synthetic_clean_pass/") for name in snapshot_a))
+            self.assertIn("batch_summary.html", snapshot_a)
+
+            with self.assertRaises(ValueError) as ctx:
+                compile_batch(
+                    [degraded],
+                    dir_a,
+                    kb_client=None,
+                    fixed_timestamp="2026-01-01T00:00:00Z",
+                    emit_html=False,
+                )
+            self.assertIn("empty", str(ctx.exception))
+            self.assertIn("fresh output directory", str(ctx.exception))
+
+            snapshot_after = {
+                p.relative_to(dir_a).as_posix(): p.read_bytes()
+                for p in sorted(dir_a.rglob("*"))
+                if p.is_file()
+            }
+            self.assertEqual(snapshot_after, snapshot_a)
+
+            dir_b = root / "dir_b"
+            summary_b = compile_batch(
+                [degraded],
+                dir_b,
+                kb_client=None,
+                fixed_timestamp="2026-01-01T00:00:00Z",
+                emit_html=False,
+            )
+            self.assertEqual(summary_b["overall_status"], "WARN")
+            self.assertIn("WARN", (dir_b / "batch_summary.json").read_text(encoding="utf-8"))
+            self.assertIn("Overall Status: WARN", (dir_b / "batch_summary.md").read_text(encoding="utf-8"))
+            self.assertFalse((dir_b / "batch_summary.html").exists())
+            self.assertFalse((dir_b / "synthetic_clean_pass").exists())
+            names_b = {p.relative_to(dir_b).as_posix() for p in dir_b.rglob("*") if p.is_file()}
+            self.assertTrue(any(name.startswith("synthetic_degraded_rin_warn/") for name in names_b))
 
 
 if __name__ == "__main__":

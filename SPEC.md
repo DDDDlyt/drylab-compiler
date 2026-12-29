@@ -2,7 +2,7 @@
 
 四阶段 JSON 交接均使用 UTF-8、稳定排序键。
 
-1. **InputManifest**（输入拥有者）：`{cohort_id:string, synthetic:true, organism:string, assay:string, design:[{sample_id,condition,batch,replicate}], samples:[{sample_id,rin,total_reads,q30_pct,mapping_rate_pct,rrna_pct,duplication_pct,strandedness}]}`。sample_id 在 design/samples 中唯一且对应。
+1. **InputManifest**（输入拥有者）：`{cohort_id:string, organism:string, assay:string, design:[{sample_id,condition,batch,replicate}], samples:[{sample_id,rin,total_reads,q30_pct,mapping_rate_pct,rrna_pct,duplication_pct,strandedness}]}`，支持两类输入范围：`synthetic: true` 的合成输入；以及 `synthetic: false` + `governance: "public_non_human_geo"` + 合法 `GSE` 编号（`geo_accession`）+ 固定非人模式生物白名单内 `organism` 的公开非人 GEO 输入。sample_id 在 design/samples 中唯一且对应；专用隐私 linter 拦截患者/PII 字段与人源/临床标记。
 2. **PrecheckReport**（`precheck.py` 拥有）：`{cohort_id,status,reason_codes,checks,per_sample_findings}`。checks 包含 schema/integrity、replicate_balance、batch_condition_confounding（chi2,dof,p_value,status），状态仅 `PASS|WARN|FAIL`。
 3. **TriageReport**（`triage.py` 拥有）：`{cohort_id,status,findings:[{fact,inference,risk,evidence_id,action_recommendation}],kb}`。`KBClient` 仅 HTTP GET `/search?q=...&k=...`，离线时返回 degraded。
 4. **CompiledBundle**（`compiler.py` 拥有）：输出 `precheck.json`、`triage.json`、`report.md`、`bundle.json`、`checksums.sha256`。bundle 记录 fixed_timestamp（若提供）和各文件校验；固定时间戳下所有字节确定。
