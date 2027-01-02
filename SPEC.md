@@ -33,3 +33,4 @@
 - `precheck._chi`：保留既有 `status`/`chi2`/`dof`/`p_value` 字段，新增 `min_expected`、`small_expected_warning`（`< 5` 时为 `True`）及 2×2 纯标准库 `fisher_exact_p_value`（其他维度为 `None`）。
 - `privacy_lint.HUMAN_PATTERNS`：补充 `hg19`/`hg38`/`grch37`/`grch38` 与中文“人类”标记拦截。
 - `count_matrix` & `de_audit`：隐私扫描透传 manifest 的治理元数据（`synthetic`/`governance`/`geo_accession`/`organism`）；`count_matrix` 新增 `between_condition_corr` 与 `MATRIX_POSSIBLE_SAMPLE_SWAP`（组间相关高出组内相关 `> 0.15` 时 WARN）；`de_audit` 对阈值校验 `math.isfinite`，支持真实 DESeq2 `NA` `pvalue`/`log2FoldChange`（记录 `na_pvalue_count`/`na_lfc_count`）并新增 `DE_PVALUE_RIGHT_SKEW` 诊断。
+- **v0.7.0 新增纯标准库诊断图**：`count_matrix` 新增 `pca`（top-500 高变异 `log2(CPM+1)` 基因、Gram 矩阵 + Jacobi 对称特征分解、固定符号规范化确保逐字节确定性）与 `correlation_matrix`（对称 `N×N` Pearson 相关系数矩阵），`render_count_audit_html` 渲染内联 SVG **PCA 散点图**与**样本相关性热图**；`de_audit` 在输入含 `baseMean`/`logCPM` 时新增 `ma_points`，`render_de_audit_html` 渲染内联 SVG **MA 图**。

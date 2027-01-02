@@ -247,6 +247,21 @@ def audit_de_table(
         }
 
     volcano_points = sorted((_point(r) for r in (volcano_sig + volcano_bg)), key=lambda p: p["gene_id"])
+    ma_points = sorted(
+        (
+            {
+                "gene_id": r["gene_id"],
+                "base_mean": round(r["base"], 4),
+                "log10_base_mean": round(math.log10(max(0.0, r["base"]) + 1.0), 4),
+                "lfc": round(r["lfc"], 4) if r["lfc"] is not None else 0.0,
+                "padj": r["padj"],
+                "direction": r["direction"],
+            }
+            for r in (volcano_sig + volcano_bg)
+            if r.get("base") is not None
+        ),
+        key=lambda p: p["gene_id"],
+    )
     top_significant = [_point(r) for r in sig_sorted[:15]]
 
     histogram = [
@@ -278,6 +293,7 @@ def audit_de_table(
         "pvalue_histogram": histogram,
         "top_significant": top_significant,
         "volcano_points": volcano_points,
+        "ma_points": ma_points,
     }
 
 
@@ -386,6 +402,52 @@ def render_de_audit_html(report: dict) -> str:
     )
     volcano_svg.append("</svg>")
 
+    # Optional MA-plot SVG when baseMean / logCPM values are present.
+    ma_pts = report.get("ma_points") or []
+    ma_section = ""
+    if ma_pts:
+        mxs = [p["log10_base_mean"] for p in ma_pts]
+        mys = [max(-20.0, min(20.0, p["lfc"])) for p in ma_pts]
+        ma_xmax = max([1.0] + mxs)
+        ma_ymax = max([4.0] + [abs(y) for y in mys])
+
+        def mx(val: float) -> float:
+            return pad_l + (max(0.0, min(ma_xmax, val)) / ma_xmax) * plot_w
+
+        def my(val: float) -> float:
+            return pad_t + plot_h - (max(-ma_ymax, min(ma_ymax, val)) + ma_ymax) / (2.0 * ma_ymax) * plot_h
+
+        ma_svg = [
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {vw} {vh}" role="img" aria-label="MA plot">',
+            f'<rect x="{pad_l}" y="{pad_t}" width="{plot_w}" height="{plot_h}" fill="#fbfcfe" stroke="#ccd6e0"/>',
+            f'<line x1="{pad_l}" x2="{pad_l + plot_w}" y1="{my(0.0):.1f}" y2="{my(0.0):.1f}" stroke="#475569" stroke-width="1"/>',
+        ]
+        for y_thresh in (-lfc_t, lfc_t):
+            if abs(y_thresh) <= ma_ymax:
+                ma_svg.append(
+                    f'<line x1="{pad_l}" x2="{pad_l + plot_w}" y1="{my(y_thresh):.1f}" y2="{my(y_thresh):.1f}" '
+                    f'stroke="#64748b" stroke-dasharray="5 4"/>'
+                )
+        for pt in ma_pts:
+            cx = mx(pt["log10_base_mean"])
+            cy = my(pt["lfc"])
+            col = color_map.get(pt["direction"], "#94a3b8")
+            r_px = "3.4" if pt["direction"] != "NS" else "2.2"
+            ma_svg.append(
+                f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r_px}" fill="{col}" fill-opacity="0.82">'
+                f'<title>{e(pt["gene_id"])}: baseMean={e(pt["base_mean"])}, LFC={e(pt["lfc"])}, padj={e(pt["padj"])}</title></circle>'
+            )
+        ma_svg.append(
+            f'<text x="{pad_l + plot_w / 2:.1f}" y="{vh - 10}" text-anchor="middle" font-size="13" fill="#172b40">'
+            f'log10(baseMean + 1)</text>'
+        )
+        ma_svg.append(
+            f'<text x="16" y="{pad_t + plot_h / 2:.1f}" transform="rotate(-90 16 {pad_t + plot_h / 2:.1f})" '
+            f'text-anchor="middle" font-size="13" fill="#172b40">log2FoldChange</text>'
+        )
+        ma_svg.append("</svg>")
+        ma_section = "<section><h2>MA Plot (UP=red, DOWN=blue, NS=gray)</h2>" + "\n".join(ma_svg) + "</section>"
+
     hist = report.get("pvalue_histogram", [])
     max_bin = max([1] + [b["count"] for b in hist])
     hw, hh = 720, 220
@@ -428,6 +490,7 @@ def render_de_audit_html(report: dict) -> str:
         "<p>Reason codes: " + (", ".join(e(c) for c in report["reason_codes"]) or "none") + "</p>",
         "</section></header><main>",
         "<section><h2>Volcano Plot (UP=red, DOWN=blue, NS=gray)</h2>" + "\n".join(volcano_svg) + "</section>",
+        ma_section,
         "<section><h2>Raw P-value Distribution (10 bins)</h2>" + "\n".join(hist_svg) + "</section>",
         "<section><h2>Top Significant Genes</h2>",
     ]
