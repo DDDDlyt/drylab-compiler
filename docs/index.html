@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drylab-compiler — Deterministic RNA-seq QC &amp; DE Audit Showcase</title>
+<style>
+  :root {
+    --ink: #172b40;
+    --muted: #4b5d70;
+    --bg: #f4f7fa;
+    --card: #ffffff;
+    --line: #d4dde6;
+    --accent: #0f766e;
+    --accent-soft: #e6f4f1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  main { max-width: 920px; margin: 0 auto; padding: 2.5rem 1.25rem 3.5rem; }
+  header {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+    padding: 1.75rem 1.75rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  h1 { margin: 0 0 .4rem; font-size: 1.85rem; letter-spacing: -.01em; }
+  .tag {
+    display: inline-block;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: .15rem .55rem;
+    border: 1px solid #99d5cc;
+    margin-bottom: .6rem;
+  }
+  .lead { margin: .4rem 0 1rem; color: var(--muted); max-width: 68ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .9rem; color: var(--muted); }
+  .meta strong { color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card h2 { margin: 0 0 .4rem; font-size: 1.15rem; }
+  .card p { margin: 0 0 1rem; color: var(--muted); font-size: .94rem; }
+  .btn {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .9rem;
+    padding: .45rem .85rem;
+  }
+  .btn:hover { background: #0d5e58; }
+  section.panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 1.25rem 1.5rem;
+    margin-top: 1.25rem;
+  }
+  section.panel h2 { margin: 0 0 .6rem; font-size: 1.15rem; }
+  ul { margin: .4rem 0 0; padding-left: 1.25rem; color: var(--muted); }
+  li { margin-bottom: .35rem; }
+  code { background: #edf2f7; color: var(--ink); padding: .1rem .3rem; font-size: .9em; }
+  footer { margin-top: 2rem; font-size: .85rem; color: var(--muted); }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="tag">v0.8.0 · Zero Dependencies · 100% Synthetic Demo</span>
+    <h1>drylab-compiler</h1>
+    <p class="lead">
+      Deterministic, pure Python 3 standard-library compiler for RNA-seq cohort prechecks,
+      batch-confounding audits, PCA/heatmap/volcano/MA-plot SVG diagnostics, and
+      empirical-Bayes differential expression. Zero JavaScript, zero external runtime packages,
+      bit-for-bit reproducible SHA-256 bundles.
+    </p>
+    <div class="meta">
+      <span><strong>Privacy:</strong> 100% synthetic fixture (zero human/PII data)</span>
+      <span><strong>Verified:</strong> 153+ unit tests · Ubuntu/Windows CI</span>
+      <span><strong>Source:</strong> <a href="https://github.com/DDDDlyt/drylab-compiler" style="color:#0f766e">github.com/DDDDlyt/drylab-compiler</a></span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <article class="card">
+      <div>
+        <h2>1. Cohort Precheck &amp; Evidence Bundle</h2>
+        <p>QC thresholds, replicate balance, 2×2 batch × condition chi-square / exact Fisher check, and 4-column Fact / Inference / Risk / Recommendation evidence table.</p>
+      </div>
+      <a class="btn" href="cohort_report.html">Open cohort_report.html &rarr;</a>
+    </article>
+
+    <article class="card">
+      <div>
+        <h2>2. Count Matrix QC · PCA &amp; Heatmap</h2>
+        <p>Library size, within-condition correlation, pure-stdlib Jacobi 2D PCA scatter plot (collision-free labels), and symmetric sample correlation heatmap SVG.</p>
+      </div>
+      <a class="btn" href="counts_qc.html">Open counts_qc.html &rarr;</a>
+    </article>
+
+    <article class="card">
+      <div>
+        <h2>3. DE Engine · Volcano, MA &amp; Histogram</h2>
+        <p>Generated directly by <code>drylab-compiler run-de --html</code>: median-of-ratios normalization, EB moderated t-test, BH FDR, inline Volcano, MA-plot, and 10-bin p-value histogram.</p>
+      </div>
+      <a class="btn" href="de_report.html">Open de_report.html &rarr;</a>
+    </article>
+  </div>
+
+  <section class="panel">
+    <h2>Real Public Non-Human Validation (Summary)</h2>
+    <ul>
+      <li><strong><code>GSE278402</code> (<em>Bombyx mori</em>, 18,050 genes × 6 samples):</strong> <code>run-de</code> reproduces genome-wide differential testing with <code>12,607</code> genes passing independent filtering (<code>baseMean &gt;= 5</code>), <code>6</code> up / <code>0</code> down significant genes, and <code>log2FoldChange</code> Pearson <code>r = 0.9904</code> across the 527 shared rows of the published table.</li>
+      <li><strong><code>GSE317076</code> (<em>Bombyx mori</em>, 17,583 genes × 12 samples, 2 batches):</strong> Balanced design (<code>χ² = 0.0</code>, Fisher <code>p = 1.0</code>), yet PCA <code>PC1</code> (<code>60.92%</code> variance) cleanly separates Batch 1 from Batch 2—demonstrating why design balance alone never replaces PCA auditing.</li>
+      <li><strong><code>GSE239380</code> (negative control):</strong> Blocked at ingress with exit code <code>2</code> (<code>NON_INTEGER_COUNTS</code>) on float expression value <code>'0.22'</code>.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Built offline by <code>drylab-compiler v0.8.0</code> ·
+    <a href="https://github.com/DDDDlyt/drylab-compiler/releases/tag/v0.8.0">Release v0.8.0</a> ·
+    <a href="https://github.com/DDDDlyt/drylab-compiler">Repository</a>
+  </footer>
+</main>
+</body>
+</html>

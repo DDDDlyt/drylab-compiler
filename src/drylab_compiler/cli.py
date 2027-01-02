@@ -11,6 +11,7 @@ from .batch import compile_batch
 from .compiler import compile_manifest
 from .count_matrix import audit_count_matrix, render_count_audit_html, render_count_audit_markdown
 from .de_audit import audit_de_table, render_de_audit_html, render_de_audit_markdown
+from .de_engine import run_differential_expression, write_de_tsv
 from .diff import diff_bundles, render_diff_markdown
 from .fixtures import PRESETS, generate_synthetic_fixture
 from .geo_adapter import import_geo_cohort
@@ -98,6 +99,19 @@ def main(argv=None):
     command.add_argument("--format", choices=("json", "md", "html"), default="json")
     command.add_argument("--out", type=Path)
     command = commands.add_parser(
+        "run-de",
+        help="Run pure-stdlib EB moderated t-test differential expression on raw counts",
+    )
+    command.add_argument("manifest", type=Path)
+    command.add_argument("--matrix", type=Path, required=True)
+    command.add_argument("--out", type=Path, required=True)
+    command.add_argument("--control")
+    command.add_argument("--treated")
+    command.add_argument("--lfc", type=float, default=1.0)
+    command.add_argument("--padj", type=float, default=0.05)
+    command.add_argument("--min-basemean", type=float, default=5.0)
+    command.add_argument("--html", action="store_true")
+    command = commands.add_parser(
         "import-geo",
         help="Import a public non-human GEO Series Matrix and count matrix",
     )
@@ -177,6 +191,35 @@ def main(argv=None):
             else:
                 print(body, end="")
             return 1 if report["status"] == "FAIL" else 0
+        if args.command == "run-de":
+            manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+            res = run_differential_expression(
+                manifest,
+                args.matrix,
+                control_condition=args.control,
+                treated_condition=args.treated,
+                min_basemean=args.min_basemean,
+                lfc_threshold=args.lfc,
+                padj_threshold=args.padj,
+            )
+            out_dir = Path(args.out)
+            out_dir.mkdir(parents=True, exist_ok=True)
+            de_tsv = write_de_tsv(res, out_dir / "de_results.tsv")
+            summary = {k: v for k, v in res.items() if k != "rows"}
+            summary["de_tsv"] = str(de_tsv)
+            with (out_dir / "de_summary.json").open("w", encoding="utf-8", newline="\n") as stream:
+                stream.write(json.dumps(summary, sort_keys=True, indent=2, ensure_ascii=False) + "\n")
+            if args.html:
+                audit_rep = audit_de_table(
+                    manifest, de_tsv, lfc_threshold=args.lfc, padj_threshold=args.padj
+                )
+                de_html = out_dir / "de_report.html"
+                with de_html.open("w", encoding="utf-8", newline="\n") as stream:
+                    stream.write(render_de_audit_html(audit_rep))
+                summary["de_html"] = str(de_html)
+                summary["audit_status"] = audit_rep["status"]
+            _print(summary)
+            return 0
         if args.command == "import-geo":
             manifest, clean_counts_path = import_geo_cohort(
                 args.series_matrix,

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drylab Count Matrix QC Report</title><style>
+body{font:16px system-ui,sans-serif;margin:2rem;color:#172b40;background:#f4f7fa}
+section{background:white;padding:1rem;margin:1rem 0;border:1px solid #ccd6e0}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccd6e0;padding:.45rem;text-align:left}
+.badge{font-weight:bold;padding:.2rem .4rem;border:2px solid currentColor}
+.PASS{color:#176536}.WARN{color:#805500}.FAIL{color:#ad2020}
+svg{width:100%;max-width:860px;height:auto;display:block}
+</style></head><body><header><h1>Count Matrix QC Audit</h1>
+<section><h2>Cohort: synthetic_rnaseq_demo</h2>
+<p>Status: <span class="badge PASS">PASS</span> | Genes: 260</p>
+<p>Reason codes: none</p>
+</section></header><main>
+<section><h2>Library Size (counts)</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 256" role="img" aria-label="Library size">
+<line x1="280.7" x2="280.7" y1="10" y2="246" stroke="#976600" stroke-dasharray="4 3"/>
+<line x1="258.5" x2="258.5" y1="10" y2="246" stroke="#ad2020" stroke-dasharray="4 3"/>
+<text x="8" y="28" font-size="13" fill="#172b40"><title>control_1 (control)</title>control_1 (control)</text><rect x="256" y="14" width="443.4" height="18" fill="#376fa3"/><text x="710" y="28" font-size="13" fill="#172b40">179296</text>
+<text x="8" y="64" font-size="13" fill="#172b40"><title>control_2 (control)</title>control_2 (control)</text><rect x="256" y="50" width="444.0" height="18" fill="#376fa3"/><text x="710" y="64" font-size="13" fill="#172b40">179552</text>
+<text x="8" y="100" font-size="13" fill="#172b40"><title>control_3 (control)</title>control_3 (control)</text><rect x="256" y="86" width="440.2" height="18" fill="#376fa3"/><text x="710" y="100" font-size="13" fill="#172b40">178017</text>
+<text x="8" y="136" font-size="13" fill="#172b40"><title>treated_1 (treated)</title>treated_1 (treated)</text><rect x="256" y="122" width="412.6" height="18" fill="#376fa3"/><text x="710" y="136" font-size="13" fill="#172b40">166871</text>
+<text x="8" y="172" font-size="13" fill="#172b40"><title>treated_2 (treated)</title>treated_2 (treated)</text><rect x="256" y="158" width="407.5" height="18" fill="#376fa3"/><text x="710" y="172" font-size="13" fill="#172b40">164810</text>
+<text x="8" y="208" font-size="13" fill="#172b40"><title>treated_3 (treated)</title>treated_3 (treated)</text><rect x="256" y="194" width="414.9" height="18" fill="#376fa3"/><text x="710" y="208" font-size="13" fill="#172b40">167780</text>
+</svg></section>
+<section><h2>Within-Condition log2(CPM+1) Correlation</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 256" role="img" aria-label="Within-condition correlation">
+<line x1="628.0" x2="628.0" y1="10" y2="246" stroke="#976600" stroke-dasharray="4 3"/>
+<line x1="532.0" x2="532.0" y1="10" y2="246" stroke="#ad2020" stroke-dasharray="4 3"/>
+<text x="8" y="28" font-size="13" fill="#172b40">control_1</text><rect x="220" y="14" width="467.6" height="18" fill="#2f7d4d"/><text x="710" y="28" font-size="13" fill="#172b40">0.9741</text>
+<text x="8" y="64" font-size="13" fill="#172b40">control_2</text><rect x="220" y="50" width="469.7" height="18" fill="#2f7d4d"/><text x="710" y="64" font-size="13" fill="#172b40">0.9786</text>
+<text x="8" y="100" font-size="13" fill="#172b40">control_3</text><rect x="220" y="86" width="470.0" height="18" fill="#2f7d4d"/><text x="710" y="100" font-size="13" fill="#172b40">0.9792</text>
+<text x="8" y="136" font-size="13" fill="#172b40">treated_1</text><rect x="220" y="122" width="470.2" height="18" fill="#2f7d4d"/><text x="710" y="136" font-size="13" fill="#172b40">0.9795</text>
+<text x="8" y="172" font-size="13" fill="#172b40">treated_2</text><rect x="220" y="158" width="467.2" height="18" fill="#2f7d4d"/><text x="710" y="172" font-size="13" fill="#172b40">0.9733</text>
+<text x="8" y="208" font-size="13" fill="#172b40">treated_3</text><rect x="220" y="194" width="467.4" height="18" fill="#2f7d4d"/><text x="710" y="208" font-size="13" fill="#172b40">0.9737</text>
+</svg></section>
+<section><h2>Sample PCA (top-260 variable genes, log2(CPM+1))</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" role="img" aria-label="Sample PCA plot">
+<rect x="72" y="28" width="608" height="320" fill="#fbfcfe" stroke="#ccd6e0"/>
+<line x1="379.7" x2="379.7" y1="28" y2="348" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+<line x1="72" x2="680" y1="172.2" y2="172.2" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+<circle cx="582.0" cy="70.6" r="5.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"><title>control_1 (control): PC1=6.6553, PC2=4.3582</title></circle>
+<circle cx="606.3" cy="219.7" r="5.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"><title>control_2 (control): PC1=7.4534, PC2=-2.0377</title></circle>
+<circle cx="580.1" cy="225.2" r="5.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"><title>control_3 (control): PC1=6.591, PC2=-2.2736</title></circle>
+<circle cx="145.7" cy="141.8" r="5.5" fill="#b45309" stroke="#ffffff" stroke-width="1.2"><title>treated_1 (treated): PC1=-7.6966, PC2=1.3057</title></circle>
+<circle cx="189.1" cy="66.8" r="5.5" fill="#b45309" stroke="#ffffff" stroke-width="1.2"><title>treated_2 (treated): PC1=-6.2683, PC2=4.5224</title></circle>
+<circle cx="174.9" cy="309.2" r="5.5" fill="#b45309" stroke="#ffffff" stroke-width="1.2"><title>treated_3 (treated): PC1=-6.7347, PC2=-5.875</title></circle>
+<text x="590.0" y="60.6" text-anchor="start" font-size="10.5" fill="#172b40">control_1</text>
+<text x="611.8" y="209.7" text-anchor="start" font-size="10.5" fill="#172b40">control_2</text>
+<text x="588.1" y="241.2" text-anchor="start" font-size="10.5" fill="#172b40">control_3</text>
+<text x="153.7" y="131.8" text-anchor="start" font-size="10.5" fill="#172b40">treated_1</text>
+<text x="197.1" y="56.8" text-anchor="start" font-size="10.5" fill="#172b40">treated_2</text>
+<text x="182.9" y="299.2" text-anchor="start" font-size="10.5" fill="#172b40">treated_3</text>
+<text x="698" y="42" font-size="12" font-weight="bold" fill="#172b40">Condition</text>
+<circle cx="704" cy="58" r="5" fill="#0f766e"/><text x="716" y="62" font-size="12" fill="#172b40"><title>control</title>control</text>
+<circle cx="704" cy="80" r="5" fill="#b45309"/><text x="716" y="84" font-size="12" fill="#172b40"><title>treated</title>treated</text>
+<text x="376.0" y="388" text-anchor="middle" font-size="13" fill="#172b40">PC1 (55.58% variance)</text>
+<text x="20" y="188.0" transform="rotate(-90 20 188.0)" text-anchor="middle" font-size="13" fill="#172b40">PC2 (16.45% variance)</text>
+</svg></section>
+<section><h2>Sample Correlation Heatmap (log2(CPM+1) Pearson r)</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 476 374" role="img" aria-label="Sample correlation heatmap">
+<text x="142.0" y="76" transform="rotate(-35 142.0 76)" text-anchor="start" font-size="11" fill="#172b40"><title>control_1</title>control_1</text>
+<text x="112" y="112.0" text-anchor="end" font-size="11" fill="#172b40"><title>control_1</title>control_1</text>
+<rect x="120" y="86" width="44" height="44" fill="#0f766e" stroke="#ffffff" stroke-width="1"><title>control_1 vs control_1: r=1.0000</title></rect>
+<text x="142.0" y="112.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="164" y="86" width="44" height="44" fill="#1b7d75" stroke="#ffffff" stroke-width="1"><title>control_1 vs control_2: r=0.9735</title></rect>
+<text x="186.0" y="112.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.97</text>
+<rect x="208" y="86" width="44" height="44" fill="#1a7c75" stroke="#ffffff" stroke-width="1"><title>control_1 vs control_3: r=0.9746</title></rect>
+<text x="230.0" y="112.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.97</text>
+<rect x="252" y="86" width="44" height="44" fill="#26837c" stroke="#ffffff" stroke-width="1"><title>control_1 vs treated_1: r=0.9481</title></rect>
+<text x="274.0" y="112.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.95</text>
+<rect x="296" y="86" width="44" height="44" fill="#27847d" stroke="#ffffff" stroke-width="1"><title>control_1 vs treated_2: r=0.9456</title></rect>
+<text x="318.0" y="112.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.95</text>
+<rect x="340" y="86" width="44" height="44" fill="#29857e" stroke="#ffffff" stroke-width="1"><title>control_1 vs treated_3: r=0.9407</title></rect>
+<text x="362.0" y="112.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.94</text>
+<text x="186.0" y="76" transform="rotate(-35 186.0 76)" text-anchor="start" font-size="11" fill="#172b40"><title>control_2</title>control_2</text>
+<text x="112" y="156.0" text-anchor="end" font-size="11" fill="#172b40"><title>control_2</title>control_2</text>
+<rect x="120" y="130" width="44" height="44" fill="#1b7d75" stroke="#ffffff" stroke-width="1"><title>control_2 vs control_1: r=0.9735</title></rect>
+<text x="142.0" y="156.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.97</text>
+<rect x="164" y="130" width="44" height="44" fill="#0f766e" stroke="#ffffff" stroke-width="1"><title>control_2 vs control_2: r=1.0000</title></rect>
+<text x="186.0" y="156.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="208" y="130" width="44" height="44" fill="#167a72" stroke="#ffffff" stroke-width="1"><title>control_2 vs control_3: r=0.9837</title></rect>
+<text x="230.0" y="156.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.98</text>
+<rect x="252" y="130" width="44" height="44" fill="#2a867f" stroke="#ffffff" stroke-width="1"><title>control_2 vs treated_1: r=0.9384</title></rect>
+<text x="274.0" y="156.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.94</text>
+<rect x="296" y="130" width="44" height="44" fill="#27847d" stroke="#ffffff" stroke-width="1"><title>control_2 vs treated_2: r=0.9458</title></rect>
+<text x="318.0" y="156.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.95</text>
+<rect x="340" y="130" width="44" height="44" fill="#28847d" stroke="#ffffff" stroke-width="1"><title>control_2 vs treated_3: r=0.9450</title></rect>
+<text x="362.0" y="156.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.94</text>
+<text x="230.0" y="76" transform="rotate(-35 230.0 76)" text-anchor="start" font-size="11" fill="#172b40"><title>control_3</title>control_3</text>
+<text x="112" y="200.0" text-anchor="end" font-size="11" fill="#172b40"><title>control_3</title>control_3</text>
+<rect x="120" y="174" width="44" height="44" fill="#1a7c75" stroke="#ffffff" stroke-width="1"><title>control_3 vs control_1: r=0.9746</title></rect>
+<text x="142.0" y="200.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.97</text>
+<rect x="164" y="174" width="44" height="44" fill="#167a72" stroke="#ffffff" stroke-width="1"><title>control_3 vs control_2: r=0.9837</title></rect>
+<text x="186.0" y="200.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.98</text>
+<rect x="208" y="174" width="44" height="44" fill="#0f766e" stroke="#ffffff" stroke-width="1"><title>control_3 vs control_3: r=1.0000</title></rect>
+<text x="230.0" y="200.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="252" y="174" width="44" height="44" fill="#26837c" stroke="#ffffff" stroke-width="1"><title>control_3 vs treated_1: r=0.9477</title></rect>
+<text x="274.0" y="200.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.95</text>
+<rect x="296" y="174" width="44" height="44" fill="#26837c" stroke="#ffffff" stroke-width="1"><title>control_3 vs treated_2: r=0.9484</title></rect>
+<text x="318.0" y="200.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.95</text>
+<rect x="340" y="174" width="44" height="44" fill="#25837c" stroke="#ffffff" stroke-width="1"><title>control_3 vs treated_3: r=0.9502</title></rect>
+<text x="362.0" y="200.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.95</text>
+<text x="274.0" y="76" transform="rotate(-35 274.0 76)" text-anchor="start" font-size="11" fill="#172b40"><title>treated_1</title>treated_1</text>
+<text x="112" y="244.0" text-anchor="end" font-size="11" fill="#172b40"><title>treated_1</title>treated_1</text>
+<rect x="120" y="218" width="44" height="44" fill="#26837c" stroke="#ffffff" stroke-width="1"><title>treated_1 vs control_1: r=0.9481</title></rect>
+<text x="142.0" y="244.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.95</text>
+<rect x="164" y="218" width="44" height="44" fill="#2a867f" stroke="#ffffff" stroke-width="1"><title>treated_1 vs control_2: r=0.9384</title></rect>
+<text x="186.0" y="244.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.94</text>
+<rect x="208" y="218" width="44" height="44" fill="#26837c" stroke="#ffffff" stroke-width="1"><title>treated_1 vs control_3: r=0.9477</title></rect>
+<text x="230.0" y="244.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.95</text>
+<rect x="252" y="218" width="44" height="44" fill="#0f766e" stroke="#ffffff" stroke-width="1"><title>treated_1 vs treated_1: r=1.0000</title></rect>
+<text x="274.0" y="244.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="296" y="218" width="44" height="44" fill="#187b74" stroke="#ffffff" stroke-width="1"><title>treated_1 vs treated_2: r=0.9790</title></rect>
+<text x="318.0" y="244.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.98</text>
+<rect x="340" y="218" width="44" height="44" fill="#187b74" stroke="#ffffff" stroke-width="1"><title>treated_1 vs treated_3: r=0.9799</title></rect>
+<text x="362.0" y="244.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.98</text>
+<text x="318.0" y="76" transform="rotate(-35 318.0 76)" text-anchor="start" font-size="11" fill="#172b40"><title>treated_2</title>treated_2</text>
+<text x="112" y="288.0" text-anchor="end" font-size="11" fill="#172b40"><title>treated_2</title>treated_2</text>
+<rect x="120" y="262" width="44" height="44" fill="#27847d" stroke="#ffffff" stroke-width="1"><title>treated_2 vs control_1: r=0.9456</title></rect>
+<text x="142.0" y="288.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.95</text>
+<rect x="164" y="262" width="44" height="44" fill="#27847d" stroke="#ffffff" stroke-width="1"><title>treated_2 vs control_2: r=0.9458</title></rect>
+<text x="186.0" y="288.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.95</text>
+<rect x="208" y="262" width="44" height="44" fill="#26837c" stroke="#ffffff" stroke-width="1"><title>treated_2 vs control_3: r=0.9484</title></rect>
+<text x="230.0" y="288.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.95</text>
+<rect x="252" y="262" width="44" height="44" fill="#187b74" stroke="#ffffff" stroke-width="1"><title>treated_2 vs treated_1: r=0.9790</title></rect>
+<text x="274.0" y="288.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.98</text>
+<rect x="296" y="262" width="44" height="44" fill="#0f766e" stroke="#ffffff" stroke-width="1"><title>treated_2 vs treated_2: r=1.0000</title></rect>
+<text x="318.0" y="288.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="340" y="262" width="44" height="44" fill="#1d7e77" stroke="#ffffff" stroke-width="1"><title>treated_2 vs treated_3: r=0.9676</title></rect>
+<text x="362.0" y="288.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.97</text>
+<text x="362.0" y="76" transform="rotate(-35 362.0 76)" text-anchor="start" font-size="11" fill="#172b40"><title>treated_3</title>treated_3</text>
+<text x="112" y="332.0" text-anchor="end" font-size="11" fill="#172b40"><title>treated_3</title>treated_3</text>
+<rect x="120" y="306" width="44" height="44" fill="#29857e" stroke="#ffffff" stroke-width="1"><title>treated_3 vs control_1: r=0.9407</title></rect>
+<text x="142.0" y="332.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.94</text>
+<rect x="164" y="306" width="44" height="44" fill="#28847d" stroke="#ffffff" stroke-width="1"><title>treated_3 vs control_2: r=0.9450</title></rect>
+<text x="186.0" y="332.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.94</text>
+<rect x="208" y="306" width="44" height="44" fill="#25837c" stroke="#ffffff" stroke-width="1"><title>treated_3 vs control_3: r=0.9502</title></rect>
+<text x="230.0" y="332.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.95</text>
+<rect x="252" y="306" width="44" height="44" fill="#187b74" stroke="#ffffff" stroke-width="1"><title>treated_3 vs treated_1: r=0.9799</title></rect>
+<text x="274.0" y="332.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.98</text>
+<rect x="296" y="306" width="44" height="44" fill="#1d7e77" stroke="#ffffff" stroke-width="1"><title>treated_3 vs treated_2: r=0.9676</title></rect>
+<text x="318.0" y="332.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.97</text>
+<rect x="340" y="306" width="44" height="44" fill="#0f766e" stroke="#ffffff" stroke-width="1"><title>treated_3 vs treated_3: r=1.0000</title></rect>
+<text x="362.0" y="332.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+</svg></section>
+<section><h2>Per-Sample Metrics</h2><table><thead><tr><th>Sample</th><th>Condition</th><th>Library Size</th><th>Detected</th><th>Expressed (&ge;10)</th><th>Zero Inflation (%)</th><th>Top-10 (%)</th><th>Within-Cond Corr</th></tr></thead><tbody>
+<tr><td>control_1</td><td>control</td><td>179296.0</td><td>254</td><td>243</td><td>2.3077</td><td>37.3143</td><td>0.9741</td></tr>
+<tr><td>control_2</td><td>control</td><td>179552.0</td><td>257</td><td>241</td><td>1.1538</td><td>35.9506</td><td>0.9786</td></tr>
+<tr><td>control_3</td><td>control</td><td>178017.0</td><td>255</td><td>242</td><td>1.9231</td><td>35.8921</td><td>0.9792</td></tr>
+<tr><td>treated_1</td><td>treated</td><td>166871.0</td><td>253</td><td>243</td><td>2.6923</td><td>29.0596</td><td>0.9795</td></tr>
+<tr><td>treated_2</td><td>treated</td><td>164810.0</td><td>253</td><td>241</td><td>2.6923</td><td>30.3768</td><td>0.9733</td></tr>
+<tr><td>treated_3</td><td>treated</td><td>167780.0</td><td>253</td><td>243</td><td>2.6923</td><td>30.4941</td><td>0.9737</td></tr>
+</tbody></table></section></main></body></html>

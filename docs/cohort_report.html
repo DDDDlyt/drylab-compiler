@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drylab QC report</title><style>
+body{font:16px system-ui,sans-serif;margin:2rem;color:#172b40;background:#f4f7fa}section{background:white;padding:1rem;margin:1rem 0;border:1px solid #ccd6e0}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccd6e0;padding:.5rem;text-align:left;overflow-wrap:anywhere}.badge{font-weight:bold;padding:.25rem;border:2px solid currentColor}.PASS{color:#176536}.WARN{color:#805500}.FAIL{color:#ad2020}svg{width:100%;min-width:650px}figure{overflow:auto;margin:1rem 0}.bar{fill:#376fa3}.warn{stroke:#976600;stroke-dasharray:5 4}.fail{stroke:#ad2020;stroke-dasharray:2 3}text{font:14px sans-serif}
+</style></head><body><header><h1>Drylab QC report</h1>
+<section><h2>Cohort: synthetic_rnaseq_demo</h2>
+<p>Status: <span class="badge PASS">PASS</span></p><p>Generated at: 2027-01-01T00:00:00Z</p>
+<p>Reason codes: </p></section></header><main><section><h2>Per-sample QC</h2>
+<figure><figcaption>rin — WARN threshold 7; FAIL threshold 5</figcaption><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="rin" viewBox="0 0 900 285">
+<line class="warn" x1="658.0" x2="658.0" y1="10" y2="285"/>
+<line class="fail" x1="570.0" x2="570.0" y1="10" y2="285"/>
+<text x="5" y="30">control_1 / control / batch_1</text><rect class="bar" x="350" y="14" width="370.03999999999996" height="20"/><text x="805" y="30">8.41</text>
+<text x="5" y="70">control_2 / control / batch_2</text><rect class="bar" x="350" y="54" width="363.0" height="20"/><text x="805" y="70">8.25</text>
+<text x="5" y="110">control_3 / control / batch_3</text><rect class="bar" x="350" y="94" width="364.76" height="20"/><text x="805" y="110">8.29</text>
+<text x="5" y="150">treated_1 / treated / batch_1</text><rect class="bar" x="350" y="134" width="395.12" height="20"/><text x="805" y="150">8.98</text>
+<text x="5" y="190">treated_2 / treated / batch_2</text><rect class="bar" x="350" y="174" width="382.36" height="20"/><text x="805" y="190">8.69</text>
+<text x="5" y="230">treated_3 / treated / batch_3</text><rect class="bar" x="350" y="214" width="392.92" height="20"/><text x="805" y="230">8.93</text>
+</svg></figure>
+<figure><figcaption>mapping_rate_pct — WARN threshold 75; FAIL threshold 50</figcaption><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="mapping_rate_pct" viewBox="0 0 900 285">
+<line class="warn" x1="680.0" x2="680.0" y1="10" y2="285"/>
+<line class="fail" x1="570.0" x2="570.0" y1="10" y2="285"/>
+<text x="5" y="30">control_1 / control / batch_1</text><rect class="bar" x="350" y="14" width="399.52" height="20"/><text x="805" y="30">90.8</text>
+<text x="5" y="70">control_2 / control / batch_2</text><rect class="bar" x="350" y="54" width="399.52" height="20"/><text x="805" y="70">90.8</text>
+<text x="5" y="110">control_3 / control / batch_3</text><rect class="bar" x="350" y="94" width="399.52" height="20"/><text x="805" y="110">90.8</text>
+<text x="5" y="150">treated_1 / treated / batch_1</text><rect class="bar" x="350" y="134" width="399.52" height="20"/><text x="805" y="150">90.8</text>
+<text x="5" y="190">treated_2 / treated / batch_2</text><rect class="bar" x="350" y="174" width="399.52" height="20"/><text x="805" y="190">90.8</text>
+<text x="5" y="230">treated_3 / treated / batch_3</text><rect class="bar" x="350" y="214" width="399.52" height="20"/><text x="805" y="230">90.8</text>
+</svg></figure>
+<figure><figcaption>rrna_pct — WARN threshold 15; FAIL threshold 30</figcaption><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="rrna_pct" viewBox="0 0 900 285">
+<line class="warn" x1="416.0" x2="416.0" y1="10" y2="285"/>
+<line class="fail" x1="482.0" x2="482.0" y1="10" y2="285"/>
+<text x="5" y="30">control_1 / control / batch_1</text><rect class="bar" x="350" y="14" width="14.08" height="20"/><text x="805" y="30">3.2</text>
+<text x="5" y="70">control_2 / control / batch_2</text><rect class="bar" x="350" y="54" width="14.08" height="20"/><text x="805" y="70">3.2</text>
+<text x="5" y="110">control_3 / control / batch_3</text><rect class="bar" x="350" y="94" width="14.08" height="20"/><text x="805" y="110">3.2</text>
+<text x="5" y="150">treated_1 / treated / batch_1</text><rect class="bar" x="350" y="134" width="14.08" height="20"/><text x="805" y="150">3.2</text>
+<text x="5" y="190">treated_2 / treated / batch_2</text><rect class="bar" x="350" y="174" width="14.08" height="20"/><text x="805" y="190">3.2</text>
+<text x="5" y="230">treated_3 / treated / batch_3</text><rect class="bar" x="350" y="214" width="14.08" height="20"/><text x="805" y="230">3.2</text>
+</svg></figure>
+<figure><figcaption>duplication_pct — WARN threshold 55; FAIL threshold 75</figcaption><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="duplication_pct" viewBox="0 0 900 285">
+<line class="warn" x1="592.0" x2="592.0" y1="10" y2="285"/>
+<line class="fail" x1="680.0" x2="680.0" y1="10" y2="285"/>
+<text x="5" y="30">control_1 / control / batch_1</text><rect class="bar" x="350" y="14" width="81.4" height="20"/><text x="805" y="30">18.5</text>
+<text x="5" y="70">control_2 / control / batch_2</text><rect class="bar" x="350" y="54" width="81.4" height="20"/><text x="805" y="70">18.5</text>
+<text x="5" y="110">control_3 / control / batch_3</text><rect class="bar" x="350" y="94" width="81.4" height="20"/><text x="805" y="110">18.5</text>
+<text x="5" y="150">treated_1 / treated / batch_1</text><rect class="bar" x="350" y="134" width="81.4" height="20"/><text x="805" y="150">18.5</text>
+<text x="5" y="190">treated_2 / treated / batch_2</text><rect class="bar" x="350" y="174" width="81.4" height="20"/><text x="805" y="190">18.5</text>
+<text x="5" y="230">treated_3 / treated / batch_3</text><rect class="bar" x="350" y="214" width="81.4" height="20"/><text x="805" y="230">18.5</text>
+</svg></figure>
+</section><section><h2>Batch × Condition</h2>
+<table><thead><tr><th>Batch / Condition</th><th>control</th><th>treated</th></tr></thead><tbody>
+<tr><th>batch_1</th><td>1</td><td>1</td></tr>
+<tr><th>batch_2</th><td>1</td><td>1</td></tr>
+<tr><th>batch_3</th><td>1</td><td>1</td></tr>
+</tbody></table>
+<p>chi2: 0.0; dof: 2; p_value: 1.0</p></section>
+<section><h2>Triage Evidence</h2><table><thead><tr><th>Fact / evidence_id</th><th>Inference</th><th>Risk</th><th>Action recommendation</th></tr></thead><tbody>
+<tr><td>PASS<br><small>precheck:summary</small></td><td>No precheck issues identified.</td><td>Precheck does not rule out downstream analytical risks.</td><td>Proceed with downstream review.</td></tr>
+</tbody></table></section></main></body></html>

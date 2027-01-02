@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drylab DE QC & Volcano Report</title><style>
+body{font:16px system-ui,sans-serif;margin:2rem;color:#172b40;background:#f4f7fa}
+section{background:white;padding:1rem;margin:1rem 0;border:1px solid #ccd6e0}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccd6e0;padding:.45rem;text-align:left}
+.badge{font-weight:bold;padding:.2rem .4rem;border:2px solid currentColor}
+.PASS{color:#176536}.WARN{color:#805500}.FAIL{color:#ad2020}
+svg{width:100%;max-width:760px;height:auto;display:block}
+</style></head><body><header><h1>Differential Expression QC Report</h1>
+<section><h2>Cohort: synthetic_rnaseq_demo</h2>
+<p>Status: <span class="badge PASS">PASS</span> | Total: 260 | Tested: 244 | UP: 14 | DOWN: 12 | NA padj: 6.1538%</p>
+<p>Reason codes: none</p>
+</section></header><main>
+<section><h2>Volcano Plot (UP=red, DOWN=blue, NS=gray)</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" aria-label="Volcano plot">
+<rect x="60" y="24" width="636" height="308" fill="#fbfcfe" stroke="#ccd6e0"/>
+<line x1="60" x2="696" y1="266.1" y2="266.1" stroke="#64748b" stroke-dasharray="5 4"/>
+<line x1="314.4" x2="314.4" y1="24" y2="332" stroke="#64748b" stroke-dasharray="5 4"/>
+<line x1="441.6" x2="441.6" y1="24" y2="332" stroke="#64748b" stroke-dasharray="5 4"/>
+<circle cx="367.8" cy="326.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_001: LFC=-0.1606, padj=0.7615758056</title></circle>
+<circle cx="403.5" cy="290.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_002: LFC=0.4014, padj=0.1524049969</title></circle>
+<circle cx="363.0" cy="319.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_003: LFC=-0.2352, padj=0.5610850077</title></circle>
+<circle cx="387.3" cy="325.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_005: LFC=0.1467, padj=0.7417990125</title></circle>
+<circle cx="380.0" cy="331.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_006: LFC=0.0318, padj=0.9579698749</title></circle>
+<circle cx="397.5" cy="312.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_007: LFC=0.3065, padj=0.4169531163</title></circle>
+<circle cx="375.0" cy="330.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_009: LFC=-0.0472, padj=0.9214040557</title></circle>
+<circle cx="373.5" cy="330.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_010: LFC=-0.0704, padj=0.9252838623</title></circle>
+<circle cx="375.5" cy="331.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_011: LFC=-0.04, padj=0.9824447854</title></circle>
+<circle cx="377.5" cy="331.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_013: LFC=-0.0084, padj=0.9824447854</title></circle>
+<circle cx="359.7" cy="319.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_014: LFC=-0.2871, padj=0.5543567029</title></circle>
+<circle cx="368.6" cy="327.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_015: LFC=-0.1473, padj=0.8315056405</title></circle>
+<circle cx="382.4" cy="329.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_017: LFC=0.0689, padj=0.8793240051</title></circle>
+<circle cx="384.0" cy="329.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_018: LFC=0.0951, padj=0.8793240051</title></circle>
+<circle cx="370.6" cy="326.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_019: LFC=-0.1168, padj=0.7925518222</title></circle>
+<circle cx="365.5" cy="325.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_021: LFC=-0.1973, padj=0.7417990125</title></circle>
+<circle cx="380.3" cy="331.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_022: LFC=0.0357, padj=0.9635426876</title></circle>
+<circle cx="401.7" cy="294.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_023: LFC=0.373, padj=0.1809622761</title></circle>
+<circle cx="385.6" cy="326.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_025: LFC=0.1188, padj=0.7925518222</title></circle>
+<circle cx="393.2" cy="320.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_026: LFC=0.2392, padj=0.5827704808</title></circle>
+<circle cx="385.4" cy="326.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_027: LFC=0.116, padj=0.7851442538</title></circle>
+<circle cx="386.3" cy="326.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_029: LFC=0.1306, padj=0.7808133183</title></circle>
+<circle cx="370.1" cy="326.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_030: LFC=-0.1243, padj=0.7925518222</title></circle>
+<circle cx="398.5" cy="301.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_031: LFC=0.3225, padj=0.2537282803</title></circle>
+<circle cx="384.0" cy="330.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_033: LFC=0.0944, padj=0.9214040557</title></circle>
+<circle cx="395.2" cy="315.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_034: LFC=0.2707, padj=0.4794415409</title></circle>
+<circle cx="368.3" cy="326.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_035: LFC=-0.1526, padj=0.7853238307</title></circle>
+<circle cx="386.9" cy="327.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_037: LFC=0.1399, padj=0.8053202832</title></circle>
+<circle cx="355.4" cy="297.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_038: LFC=-0.3556, padj=0.2092919752</title></circle>
+<circle cx="375.1" cy="330.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_040: LFC=-0.0453, padj=0.9214040557</title></circle>
+<circle cx="381.8" cy="330.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_041: LFC=0.059, padj=0.9214040557</title></circle>
+<circle cx="381.1" cy="331.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_042: LFC=0.048, padj=0.9635426876</title></circle>
+<circle cx="386.9" cy="325.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_044: LFC=0.1398, padj=0.7417990125</title></circle>
+<circle cx="386.2" cy="326.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_045: LFC=0.1293, padj=0.7606669905</title></circle>
+<circle cx="381.4" cy="331.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_046: LFC=0.0529, padj=0.9635426876</title></circle>
+<circle cx="370.7" cy="328.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_048: LFC=-0.1155, padj=0.8551959774</title></circle>
+<circle cx="382.4" cy="330.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_049: LFC=0.0696, padj=0.9214040557</title></circle>
+<circle cx="378.7" cy="331.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_050: LFC=0.0113, padj=0.9824447854</title></circle>
+<circle cx="364.3" cy="316.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_052: LFC=-0.2157, padj=0.4836942359</title></circle>
+<circle cx="379.7" cy="331.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_053: LFC=0.0261, padj=0.9635426876</title></circle>
+<circle cx="372.3" cy="329.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_054: LFC=-0.0894, padj=0.9089113052</title></circle>
+<circle cx="385.5" cy="326.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_056: LFC=0.1179, padj=0.7925518222</title></circle>
+<circle cx="392.9" cy="319.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_057: LFC=0.2344, padj=0.5610850077</title></circle>
+<circle cx="377.7" cy="331.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_058: LFC=-0.0051, padj=0.9657379417</title></circle>
+<circle cx="391.4" cy="324.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_060: LFC=0.2113, padj=0.7082428931</title></circle>
+<circle cx="389.7" cy="324.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_061: LFC=0.1845, padj=0.7082428931</title></circle>
+<circle cx="378.8" cy="331.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_062: LFC=0.0124, padj=0.9862031685</title></circle>
+<circle cx="390.9" cy="319.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_064: LFC=0.2024, padj=0.5543567029</title></circle>
+<circle cx="384.6" cy="328.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_065: LFC=0.1038, padj=0.8433621012</title></circle>
+<circle cx="393.9" cy="311.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_066: LFC=0.2499, padj=0.4017395757</title></circle>
+<circle cx="383.8" cy="326.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_068: LFC=0.0914, padj=0.7925518222</title></circle>
+<circle cx="386.0" cy="326.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_069: LFC=0.1256, padj=0.7851442538</title></circle>
+<circle cx="384.7" cy="327.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_070: LFC=0.1057, padj=0.8315056405</title></circle>
+<circle cx="383.9" cy="327.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_072: LFC=0.0933, padj=0.8315056405</title></circle>
+<circle cx="375.3" cy="330.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_073: LFC=-0.0423, padj=0.9243770948</title></circle>
+<circle cx="355.2" cy="288.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_074: LFC=-0.3584, padj=0.1395771762</title></circle>
+<circle cx="365.3" cy="325.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_076: LFC=-0.1994, padj=0.7417990125</title></circle>
+<circle cx="377.7" cy="331.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_077: LFC=-0.0044, padj=0.9824447854</title></circle>
+<circle cx="366.6" cy="324.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_079: LFC=-0.1789, padj=0.7082428931</title></circle>
+<circle cx="383.8" cy="326.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_080: LFC=0.0911, padj=0.7925518222</title></circle>
+<circle cx="371.7" cy="327.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_081: LFC=-0.0993, padj=0.8022978067</title></circle>
+<circle cx="372.9" cy="329.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_083: LFC=-0.0806, padj=0.8793240051</title></circle>
+<circle cx="400.4" cy="292.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_084: LFC=0.3526, padj=0.1648158213</title></circle>
+<circle cx="372.0" cy="328.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_085: LFC=-0.0936, padj=0.8355071167</title></circle>
+<circle cx="378.1" cy="331.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_087: LFC=0.002, padj=0.9955510908</title></circle>
+<circle cx="377.2" cy="331.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_088: LFC=-0.0119, padj=0.9635426876</title></circle>
+<circle cx="350.1" cy="282.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_089: LFC=-0.4384, padj=0.1063110248</title></circle>
+<circle cx="374.3" cy="329.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_091: LFC=-0.058, padj=0.882132199</title></circle>
+<circle cx="370.9" cy="326.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_092: LFC=-0.1112, padj=0.7925518222</title></circle>
+<circle cx="372.4" cy="329.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_093: LFC=-0.0873, padj=0.8793240051</title></circle>
+<circle cx="373.3" cy="329.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_095: LFC=-0.0743, padj=0.882132199</title></circle>
+<circle cx="380.2" cy="331.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_096: LFC=0.0345, padj=0.9635426876</title></circle>
+<circle cx="391.6" cy="320.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_097: LFC=0.2132, padj=0.5795279799</title></circle>
+<circle cx="369.1" cy="326.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_099: LFC=-0.1398, padj=0.7851442538</title></circle>
+<circle cx="376.0" cy="331.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_100: LFC=-0.0307, padj=0.9635426876</title></circle>
+<circle cx="400.6" cy="304.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_101: LFC=0.355, padj=0.2898083435</title></circle>
+<circle cx="390.2" cy="320.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_103: LFC=0.1911, padj=0.5795279799</title></circle>
+<circle cx="374.8" cy="330.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_104: LFC=-0.0503, padj=0.9504172598</title></circle>
+<circle cx="371.9" cy="330.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_105: LFC=-0.0958, padj=0.9480585693</title></circle>
+<circle cx="358.8" cy="311.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_107: LFC=-0.3026, padj=0.4017395757</title></circle>
+<circle cx="352.6" cy="292.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_108: LFC=-0.3986, padj=0.1674724291</title></circle>
+<circle cx="380.8" cy="331.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_109: LFC=0.0443, padj=0.9579698749</title></circle>
+<circle cx="372.3" cy="330.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_111: LFC=-0.0897, padj=0.9214040557</title></circle>
+<circle cx="378.5" cy="331.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_112: LFC=0.0077, padj=0.9941587653</title></circle>
+<circle cx="360.5" cy="312.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_113: LFC=-0.2757, padj=0.4020450556</title></circle>
+<circle cx="363.7" cy="319.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_115: LFC=-0.2243, padj=0.5714459514</title></circle>
+<circle cx="399.2" cy="313.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_116: LFC=0.3335, padj=0.4272278278</title></circle>
+<circle cx="376.2" cy="330.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_118: LFC=-0.0284, padj=0.9504172598</title></circle>
+<circle cx="368.1" cy="327.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_119: LFC=-0.1564, padj=0.8053202832</title></circle>
+<circle cx="393.6" cy="319.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_120: LFC=0.2449, padj=0.5610850077</title></circle>
+<circle cx="370.6" cy="326.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_122: LFC=-0.1156, padj=0.7851442538</title></circle>
+<circle cx="385.9" cy="326.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_123: LFC=0.1243, padj=0.783661235</title></circle>
+<circle cx="375.7" cy="331.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_124: LFC=-0.0358, padj=0.9615580422</title></circle>
+<circle cx="372.0" cy="329.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_126: LFC=-0.0936, padj=0.8936757023</title></circle>
+<circle cx="363.6" cy="315.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_127: LFC=-0.226, padj=0.460932846</title></circle>
+<circle cx="372.3" cy="330.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_128: LFC=-0.0891, padj=0.9214040557</title></circle>
+<circle cx="370.5" cy="327.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_130: LFC=-0.1173, padj=0.8298682179</title></circle>
+<circle cx="368.2" cy="325.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_131: LFC=-0.1546, padj=0.7417990125</title></circle>
+<circle cx="369.1" cy="325.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_132: LFC=-0.1393, padj=0.7328079768</title></circle>
+<circle cx="388.9" cy="325.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_134: LFC=0.1719, padj=0.7328079768</title></circle>
+<circle cx="349.4" cy="275.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_135: LFC=-0.4489, padj=0.07679438971</title></circle>
+<circle cx="392.0" cy="319.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_136: LFC=0.2204, padj=0.5543567029</title></circle>
+<circle cx="374.2" cy="330.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_138: LFC=-0.0592, padj=0.9214040557</title></circle>
+<circle cx="385.2" cy="326.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_139: LFC=0.1128, padj=0.7899852946</title></circle>
+<circle cx="357.0" cy="313.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_140: LFC=-0.3302, padj=0.4272278278</title></circle>
+<circle cx="382.2" cy="330.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_142: LFC=0.0654, padj=0.9214040557</title></circle>
+<circle cx="415.1" cy="241.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_143: LFC=0.5827, padj=0.0164852469</title></circle>
+<circle cx="371.0" cy="326.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_144: LFC=-0.1099, padj=0.7851442538</title></circle>
+<circle cx="380.4" cy="330.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_146: LFC=0.0372, padj=0.9431236488</title></circle>
+<circle cx="377.0" cy="331.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_147: LFC=-0.0165, padj=0.9824447854</title></circle>
+<circle cx="393.0" cy="315.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_148: LFC=0.2359, padj=0.4698394825</title></circle>
+<circle cx="368.3" cy="324.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_150: LFC=-0.1519, padj=0.7082428931</title></circle>
+<circle cx="409.5" cy="259.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_151: LFC=0.4952, padj=0.03709446764</title></circle>
+<circle cx="399.6" cy="300.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_152: LFC=0.3403, padj=0.2386242317</title></circle>
+<circle cx="378.0" cy="331.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_154: LFC=0.0003, padj=0.9635426876</title></circle>
+<circle cx="386.3" cy="328.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_155: LFC=0.1307, padj=0.8345333404</title></circle>
+<circle cx="383.7" cy="328.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_157: LFC=0.0896, padj=0.8345333404</title></circle>
+<circle cx="369.6" cy="326.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_158: LFC=-0.1321, padj=0.7851442538</title></circle>
+<circle cx="390.9" cy="318.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_159: LFC=0.203, padj=0.5352698091</title></circle>
+<circle cx="386.0" cy="326.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_161: LFC=0.1262, padj=0.7736065546</title></circle>
+<circle cx="381.1" cy="330.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_162: LFC=0.0495, padj=0.9214040557</title></circle>
+<circle cx="370.6" cy="326.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_163: LFC=-0.1168, padj=0.7867121715</title></circle>
+<circle cx="367.5" cy="321.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_165: LFC=-0.1658, padj=0.6069349256</title></circle>
+<circle cx="375.5" cy="331.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_166: LFC=-0.0394, padj=0.9657379417</title></circle>
+<circle cx="388.3" cy="324.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_167: LFC=0.1621, padj=0.7082428931</title></circle>
+<circle cx="377.8" cy="331.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_169: LFC=-0.0036, padj=0.9898201885</title></circle>
+<circle cx="389.5" cy="319.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_170: LFC=0.1807, padj=0.5610850077</title></circle>
+<circle cx="378.2" cy="331.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_171: LFC=0.0028, padj=0.9635426876</title></circle>
+<circle cx="393.8" cy="321.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_173: LFC=0.2485, padj=0.6069349256</title></circle>
+<circle cx="381.6" cy="330.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_174: LFC=0.0568, padj=0.9214040557</title></circle>
+<circle cx="374.4" cy="330.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_175: LFC=-0.0567, padj=0.9186397228</title></circle>
+<circle cx="385.7" cy="326.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_177: LFC=0.1209, padj=0.7925518222</title></circle>
+<circle cx="373.7" cy="330.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_178: LFC=-0.0678, padj=0.9214040557</title></circle>
+<circle cx="382.6" cy="330.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_179: LFC=0.073, padj=0.9431236488</title></circle>
+<circle cx="369.3" cy="326.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_181: LFC=-0.1372, padj=0.7851442538</title></circle>
+<circle cx="395.8" cy="313.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_182: LFC=0.2805, padj=0.4272278278</title></circle>
+<circle cx="395.5" cy="313.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_183: LFC=0.2751, padj=0.4360721847</title></circle>
+<circle cx="393.5" cy="325.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_185: LFC=0.2442, padj=0.7328079768</title></circle>
+<circle cx="394.0" cy="315.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_186: LFC=0.2522, padj=0.4645228602</title></circle>
+<circle cx="373.3" cy="329.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_187: LFC=-0.0742, padj=0.8793240051</title></circle>
+<circle cx="374.9" cy="330.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_189: LFC=-0.0492, padj=0.9504172598</title></circle>
+<circle cx="365.8" cy="324.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_190: LFC=-0.1915, padj=0.7082428931</title></circle>
+<circle cx="387.7" cy="324.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_191: LFC=0.1532, padj=0.7082428931</title></circle>
+<circle cx="399.7" cy="310.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_193: LFC=0.3417, padj=0.3670756435</title></circle>
+<circle cx="380.9" cy="330.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_194: LFC=0.046, padj=0.9214040557</title></circle>
+<circle cx="404.4" cy="297.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_196: LFC=0.4145, padj=0.2092919752</title></circle>
+<circle cx="369.1" cy="326.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_197: LFC=-0.1406, padj=0.7770868705</title></circle>
+<circle cx="394.3" cy="318.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_198: LFC=0.2563, padj=0.5352698091</title></circle>
+<circle cx="375.2" cy="331.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_200: LFC=-0.0434, padj=0.9579698749</title></circle>
+<circle cx="376.1" cy="331.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_201: LFC=-0.0301, padj=0.9824447854</title></circle>
+<circle cx="354.3" cy="292.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_202: LFC=-0.3732, padj=0.1648158213</title></circle>
+<circle cx="372.3" cy="328.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_204: LFC=-0.0904, padj=0.8486567448</title></circle>
+<circle cx="363.0" cy="319.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_205: LFC=-0.2359, padj=0.5779803898</title></circle>
+<circle cx="354.5" cy="290.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_206: LFC=-0.3702, padj=0.1493207083</title></circle>
+<circle cx="376.7" cy="331.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_208: LFC=-0.0207, padj=0.9579698749</title></circle>
+<circle cx="386.5" cy="327.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_209: LFC=0.1332, padj=0.8315056405</title></circle>
+<circle cx="378.6" cy="331.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_210: LFC=0.0093, padj=0.9955510908</title></circle>
+<circle cx="378.9" cy="331.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_212: LFC=0.0135, padj=0.9635426876</title></circle>
+<circle cx="378.9" cy="331.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_213: LFC=0.0146, padj=0.9824447854</title></circle>
+<circle cx="374.8" cy="331.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_214: LFC=-0.0499, padj=0.9579698749</title></circle>
+<circle cx="373.6" cy="330.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_216: LFC=-0.0689, padj=0.9383741298</title></circle>
+<circle cx="371.2" cy="326.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_217: LFC=-0.1063, padj=0.7853238307</title></circle>
+<circle cx="380.2" cy="331.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_218: LFC=0.0351, padj=0.9635426876</title></circle>
+<circle cx="224.8" cy="24.0" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_01: LFC=-2.4085, padj=8.277663294e-07</title></circle>
+<circle cx="209.9" cy="42.3" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_02: LFC=-2.6433, padj=1.903069965e-06</title></circle>
+<circle cx="238.1" cy="48.5" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_03: LFC=-2.1999, padj=2.516756875e-06</title></circle>
+<circle cx="210.7" cy="35.2" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_04: LFC=-2.6307, padj=1.376531065e-06</title></circle>
+<circle cx="246.1" cy="58.3" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_05: LFC=-2.0746, padj=3.934735165e-06</title></circle>
+<circle cx="246.9" cy="40.9" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_06: LFC=-2.0612, padj=1.785527607e-06</title></circle>
+<circle cx="277.5" cy="78.3" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_07: LFC=-1.5806, padj=9.794092625e-06</title></circle>
+<circle cx="213.2" cy="24.0" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_08: LFC=-2.5915, padj=8.277663294e-07</title></circle>
+<circle cx="240.6" cy="42.3" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_09: LFC=-2.1609, padj=1.903069965e-06</title></circle>
+<circle cx="250.2" cy="48.5" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_10: LFC=-2.0097, padj=2.516756875e-06</title></circle>
+<circle cx="202.2" cy="24.0" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_11: LFC=-2.7636, padj=8.277663294e-07</title></circle>
+<circle cx="214.9" cy="38.8" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_12: LFC=-2.5647, padj=1.624316192e-06</title></circle>
+<circle cx="347.1" cy="324.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_02: LFC=-0.4863, padj=None</title></circle>
+<circle cx="377.7" cy="323.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_03: LFC=-0.005, padj=None</title></circle>
+<circle cx="393.8" cy="326.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_04: LFC=0.2492, padj=None</title></circle>
+<circle cx="337.6" cy="309.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_06: LFC=-0.635, padj=None</title></circle>
+<circle cx="435.0" cy="263.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_07: LFC=0.8955, padj=None</title></circle>
+<circle cx="347.0" cy="324.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_08: LFC=-0.4878, padj=None</title></circle>
+<circle cx="392.9" cy="328.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_10: LFC=0.2346, padj=None</title></circle>
+<circle cx="437.5" cy="266.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_11: LFC=0.9349, padj=None</title></circle>
+<circle cx="403.0" cy="308.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_12: LFC=0.3928, padj=None</title></circle>
+<circle cx="297.7" cy="243.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_14: LFC=-1.2623, padj=None</title></circle>
+<circle cx="277.3" cy="219.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_15: LFC=-1.5829, padj=None</title></circle>
+<circle cx="469.8" cy="96.5" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_01: LFC=1.443, padj=2.236730243e-05</title></circle>
+<circle cx="537.3" cy="27.4" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_02: LFC=2.5053, padj=9.665967433e-07</title></circle>
+<circle cx="552.1" cy="24.0" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_03: LFC=2.7368, padj=8.277663294e-07</title></circle>
+<circle cx="550.5" cy="24.0" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_04: LFC=2.7127, padj=8.277663294e-07</title></circle>
+<circle cx="553.1" cy="24.0" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_05: LFC=2.7527, padj=8.277663294e-07</title></circle>
+<circle cx="511.2" cy="47.6" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_06: LFC=2.0941, padj=2.418822398e-06</title></circle>
+<circle cx="518.7" cy="42.3" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_07: LFC=2.212, padj=1.903069965e-06</title></circle>
+<circle cx="510.2" cy="47.6" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_08: LFC=2.0779, padj=2.418822398e-06</title></circle>
+<circle cx="564.5" cy="24.0" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_09: LFC=2.932, padj=8.277663294e-07</title></circle>
+<circle cx="525.4" cy="36.2" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_10: LFC=2.3183, padj=1.44328731e-06</title></circle>
+<circle cx="550.2" cy="36.2" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_11: LFC=2.7078, padj=1.44328731e-06</title></circle>
+<circle cx="551.1" cy="24.0" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_12: LFC=2.7222, padj=8.277663294e-07</title></circle>
+<circle cx="465.6" cy="102.6" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_13: LFC=1.3768, padj=2.956932182e-05</title></circle>
+<circle cx="537.5" cy="43.1" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_14: LFC=2.5075, padj=1.969833227e-06</title></circle>
+<text x="378.0" y="370" text-anchor="middle" font-size="13" fill="#172b40">log2FoldChange (range ±5.0)</text>
+<text x="16" y="178.0" transform="rotate(-90 16 178.0)" text-anchor="middle" font-size="13" fill="#172b40">-log10(padj)</text>
+</svg></section>
+<section><h2>MA Plot (UP=red, DOWN=blue, NS=gray)</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" aria-label="MA plot">
+<rect x="60" y="24" width="636" height="308" fill="#fbfcfe" stroke="#ccd6e0"/>
+<line x1="60" x2="696" y1="178.0" y2="178.0" stroke="#475569" stroke-width="1"/>
+<line x1="60" x2="696" y1="216.5" y2="216.5" stroke="#64748b" stroke-dasharray="5 4"/>
+<line x1="60" x2="696" y1="139.5" y2="139.5" stroke="#64748b" stroke-dasharray="5 4"/>
+<circle cx="390.3" cy="184.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_001: baseMean=108.1204, LFC=-0.1606, padj=0.7615758056</title></circle>
+<circle cx="609.8" cy="162.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_002: baseMean=2465.0641, LFC=0.4014, padj=0.1524049969</title></circle>
+<circle cx="545.7" cy="187.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_003: baseMean=990.7882, LFC=-0.2352, padj=0.5610850077</title></circle>
+<circle cx="225.1" cy="172.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_005: baseMean=9.4398, LFC=0.1467, padj=0.7417990125</title></circle>
+<circle cx="580.1" cy="176.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_006: baseMean=1617.1485, LFC=0.0318, padj=0.9579698749</title></circle>
+<circle cx="565.7" cy="166.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_007: baseMean=1316.6259, LFC=0.3065, padj=0.4169531163</title></circle>
+<circle cx="575.4" cy="179.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_009: baseMean=1512.1865, LFC=-0.0472, padj=0.9214040557</title></circle>
+<circle cx="243.6" cy="180.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_010: baseMean=12.5844, LFC=-0.0704, padj=0.9252838623</title></circle>
+<circle cx="485.0" cy="179.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_011: baseMean=417.7762, LFC=-0.04, padj=0.9824447854</title></circle>
+<circle cx="507.0" cy="178.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_013: baseMean=571.7897, LFC=-0.0084, padj=0.9824447854</title></circle>
+<circle cx="520.6" cy="189.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_014: baseMean=693.8172, LFC=-0.2871, padj=0.5543567029</title></circle>
+<circle cx="560.4" cy="183.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_015: baseMean=1222.4365, LFC=-0.1473, padj=0.8315056405</title></circle>
+<circle cx="278.7" cy="175.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_017: baseMean=21.3646, LFC=0.0689, padj=0.8793240051</title></circle>
+<circle cx="257.0" cy="174.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_018: baseMean=15.4142, LFC=0.0951, padj=0.8793240051</title></circle>
+<circle cx="583.3" cy="182.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_019: baseMean=1690.474, LFC=-0.1168, padj=0.7925518222</title></circle>
+<circle cx="350.5" cy="185.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_021: baseMean=60.9811, LFC=-0.1973, padj=0.7417990125</title></circle>
+<circle cx="382.6" cy="176.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_022: baseMean=96.839, LFC=0.0357, padj=0.9635426876</title></circle>
+<circle cx="634.0" cy="163.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_023: baseMean=3477.4482, LFC=0.373, padj=0.1809622761</title></circle>
+<circle cx="336.9" cy="173.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_025: baseMean=50.0609, LFC=0.1188, padj=0.7925518222</title></circle>
+<circle cx="524.7" cy="168.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_026: baseMean=735.1544, LFC=0.2392, padj=0.5827704808</title></circle>
+<circle cx="625.5" cy="173.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_027: baseMean=3082.9287, LFC=0.116, padj=0.7851442538</title></circle>
+<circle cx="292.0" cy="173.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_029: baseMean=26.0151, LFC=0.1306, padj=0.7808133183</title></circle>
+<circle cx="529.1" cy="182.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_030: baseMean=782.7993, LFC=-0.1243, padj=0.7925518222</title></circle>
+<circle cx="508.0" cy="165.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_031: baseMean=580.1414, LFC=0.3225, padj=0.2537282803</title></circle>
+<circle cx="326.6" cy="174.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_033: baseMean=43.1172, LFC=0.0944, padj=0.9214040557</title></circle>
+<circle cx="456.0" cy="167.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_034: baseMean=276.3767, LFC=0.2707, padj=0.4794415409</title></circle>
+<circle cx="557.1" cy="183.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_035: baseMean=1166.1592, LFC=-0.1526, padj=0.7853238307</title></circle>
+<circle cx="543.2" cy="172.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_037: baseMean=957.0532, LFC=0.1399, padj=0.8053202832</title></circle>
+<circle cx="520.0" cy="191.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_038: baseMean=687.2709, LFC=-0.3556, padj=0.2092919752</title></circle>
+<circle cx="427.4" cy="179.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_040: baseMean=183.7121, LFC=-0.0453, padj=0.9214040557</title></circle>
+<circle cx="260.4" cy="175.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_041: baseMean=16.2245, LFC=0.059, padj=0.9214040557</title></circle>
+<circle cx="349.3" cy="176.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_042: baseMean=59.9083, LFC=0.048, padj=0.9635426876</title></circle>
+<circle cx="409.5" cy="172.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_044: baseMean=142.2464, LFC=0.1398, padj=0.7417990125</title></circle>
+<circle cx="445.3" cy="173.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_045: baseMean=237.2926, LFC=0.1293, padj=0.7606669905</title></circle>
+<circle cx="268.1" cy="176.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_046: baseMean=18.2116, LFC=0.0529, padj=0.9635426876</title></circle>
+<circle cx="626.7" cy="182.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_048: baseMean=3135.3749, LFC=-0.1155, padj=0.8551959774</title></circle>
+<circle cx="436.9" cy="175.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_049: baseMean=210.5544, LFC=0.0696, padj=0.9214040557</title></circle>
+<circle cx="336.1" cy="177.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_050: baseMean=49.4992, LFC=0.0113, padj=0.9824447854</title></circle>
+<circle cx="465.1" cy="186.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_052: baseMean=314.6315, LFC=-0.2157, padj=0.4836942359</title></circle>
+<circle cx="323.8" cy="177.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_053: baseMean=41.4074, LFC=0.0261, padj=0.9635426876</title></circle>
+<circle cx="584.8" cy="181.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_054: baseMean=1728.0797, LFC=-0.0894, padj=0.9089113052</title></circle>
+<circle cx="434.8" cy="173.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_056: baseMean=204.2718, LFC=0.1179, padj=0.7925518222</title></circle>
+<circle cx="360.3" cy="169.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_057: baseMean=70.2648, LFC=0.2344, padj=0.5610850077</title></circle>
+<circle cx="351.8" cy="178.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_058: baseMean=62.0921, LFC=-0.0051, padj=0.9657379417</title></circle>
+<circle cx="613.4" cy="169.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_060: baseMean=2595.401, LFC=0.2113, padj=0.7082428931</title></circle>
+<circle cx="267.5" cy="170.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_061: baseMean=18.0598, LFC=0.1845, padj=0.7082428931</title></circle>
+<circle cx="329.3" cy="177.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_062: baseMean=44.8651, LFC=0.0124, padj=0.9862031685</title></circle>
+<circle cx="380.5" cy="170.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_064: baseMean=93.9694, LFC=0.2024, padj=0.5543567029</title></circle>
+<circle cx="430.2" cy="174.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_065: baseMean=191.1853, LFC=0.1038, padj=0.8433621012</title></circle>
+<circle cx="349.1" cy="168.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_066: baseMean=59.801, LFC=0.2499, padj=0.4017395757</title></circle>
+<circle cx="317.2" cy="174.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_068: baseMean=37.6067, LFC=0.0914, padj=0.7925518222</title></circle>
+<circle cx="414.8" cy="173.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_069: baseMean=153.6226, LFC=0.1256, padj=0.7851442538</title></circle>
+<circle cx="477.2" cy="173.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_070: baseMean=373.7303, LFC=0.1057, padj=0.8315056405</title></circle>
+<circle cx="564.2" cy="174.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_072: baseMean=1288.7264, LFC=0.0933, padj=0.8315056405</title></circle>
+<circle cx="229.4" cy="179.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_073: baseMean=10.1012, LFC=-0.0423, padj=0.9243770948</title></circle>
+<circle cx="404.9" cy="191.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_074: baseMean=133.3494, LFC=-0.3584, padj=0.1395771762</title></circle>
+<circle cx="542.5" cy="185.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_076: baseMean=947.2204, LFC=-0.1994, padj=0.7417990125</title></circle>
+<circle cx="443.0" cy="178.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_077: baseMean=229.6026, LFC=-0.0044, padj=0.9824447854</title></circle>
+<circle cx="629.5" cy="184.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_079: baseMean=3260.6234, LFC=-0.1789, padj=0.7082428931</title></circle>
+<circle cx="258.3" cy="174.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_080: baseMean=15.7331, LFC=0.0911, padj=0.7925518222</title></circle>
+<circle cx="371.5" cy="181.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_081: baseMean=82.5145, LFC=-0.0993, padj=0.8022978067</title></circle>
+<circle cx="429.7" cy="181.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_083: baseMean=189.9025, LFC=-0.0806, padj=0.8793240051</title></circle>
+<circle cx="487.6" cy="164.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_084: baseMean=433.6117, LFC=0.3526, padj=0.1648158213</title></circle>
+<circle cx="591.9" cy="181.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_085: baseMean=1911.9416, LFC=-0.0936, padj=0.8355071167</title></circle>
+<circle cx="270.4" cy="177.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_087: baseMean=18.8732, LFC=0.002, padj=0.9955510908</title></circle>
+<circle cx="594.7" cy="178.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_088: baseMean=1988.1266, LFC=-0.0119, padj=0.9635426876</title></circle>
+<circle cx="424.2" cy="194.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_089: baseMean=175.6, LFC=-0.4384, padj=0.1063110248</title></circle>
+<circle cx="302.8" cy="180.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_091: baseMean=30.4809, LFC=-0.058, padj=0.882132199</title></circle>
+<circle cx="261.7" cy="182.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_092: baseMean=16.5489, LFC=-0.1112, padj=0.7925518222</title></circle>
+<circle cx="504.1" cy="181.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_093: baseMean=548.6011, LFC=-0.0873, padj=0.8793240051</title></circle>
+<circle cx="401.8" cy="180.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_095: baseMean=127.3988, LFC=-0.0743, padj=0.882132199</title></circle>
+<circle cx="455.7" cy="176.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_096: baseMean=275.2712, LFC=0.0345, padj=0.9635426876</title></circle>
+<circle cx="332.8" cy="169.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_097: baseMean=47.2004, LFC=0.2132, padj=0.5795279799</title></circle>
+<circle cx="496.5" cy="183.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_099: baseMean=492.2616, LFC=-0.1398, padj=0.7851442538</title></circle>
+<circle cx="390.0" cy="179.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_100: baseMean=107.7034, LFC=-0.0307, padj=0.9635426876</title></circle>
+<circle cx="287.1" cy="164.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_101: baseMean=24.1991, LFC=0.355, padj=0.2898083435</title></circle>
+<circle cx="473.6" cy="170.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_103: baseMean=355.4441, LFC=0.1911, padj=0.5795279799</title></circle>
+<circle cx="500.6" cy="179.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_104: baseMean=521.6531, LFC=-0.0503, padj=0.9504172598</title></circle>
+<circle cx="455.1" cy="181.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_105: baseMean=272.8868, LFC=-0.0958, padj=0.9480585693</title></circle>
+<circle cx="431.5" cy="189.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_107: baseMean=194.9688, LFC=-0.3026, padj=0.4017395757</title></circle>
+<circle cx="515.6" cy="193.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_108: baseMean=645.5871, LFC=-0.3986, padj=0.1674724291</title></circle>
+<circle cx="624.9" cy="176.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_109: baseMean=3054.5393, LFC=0.0443, padj=0.9579698749</title></circle>
+<circle cx="460.1" cy="181.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_111: baseMean=293.0013, LFC=-0.0897, padj=0.9214040557</title></circle>
+<circle cx="560.3" cy="177.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_112: baseMean=1220.447, LFC=0.0077, padj=0.9941587653</title></circle>
+<circle cx="606.8" cy="188.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_113: baseMean=2360.9738, LFC=-0.2757, padj=0.4020450556</title></circle>
+<circle cx="638.5" cy="186.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_115: baseMean=3705.7736, LFC=-0.2243, padj=0.5714459514</title></circle>
+<circle cx="570.8" cy="165.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_116: baseMean=1416.4254, LFC=0.3335, padj=0.4272278278</title></circle>
+<circle cx="255.5" cy="179.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_118: baseMean=15.0674, LFC=-0.0284, padj=0.9504172598</title></circle>
+<circle cx="275.6" cy="184.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_119: baseMean=20.3773, LFC=-0.1564, padj=0.8053202832</title></circle>
+<circle cx="278.8" cy="168.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_120: baseMean=21.3734, LFC=0.2449, padj=0.5610850077</title></circle>
+<circle cx="457.4" cy="182.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_122: baseMean=282.1854, LFC=-0.1156, padj=0.7851442538</title></circle>
+<circle cx="399.2" cy="173.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_123: baseMean=122.7545, LFC=0.1243, padj=0.783661235</title></circle>
+<circle cx="288.9" cy="179.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_124: baseMean=24.8334, LFC=-0.0358, padj=0.9615580422</title></circle>
+<circle cx="566.1" cy="181.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_126: baseMean=1325.488, LFC=-0.0936, padj=0.8936757023</title></circle>
+<circle cx="629.7" cy="186.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_127: baseMean=3270.9764, LFC=-0.226, padj=0.460932846</title></circle>
+<circle cx="556.4" cy="181.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_128: baseMean=1153.7211, LFC=-0.0891, padj=0.9214040557</title></circle>
+<circle cx="461.8" cy="182.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_130: baseMean=300.0954, LFC=-0.1173, padj=0.8298682179</title></circle>
+<circle cx="492.0" cy="184.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_131: baseMean=461.3347, LFC=-0.1546, padj=0.7417990125</title></circle>
+<circle cx="484.1" cy="183.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_132: baseMean=412.5291, LFC=-0.1393, padj=0.7328079768</title></circle>
+<circle cx="325.7" cy="171.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_134: baseMean=42.5983, LFC=0.1719, padj=0.7328079768</title></circle>
+<circle cx="261.7" cy="195.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_135: baseMean=16.559, LFC=-0.4489, padj=0.07679438971</title></circle>
+<circle cx="447.4" cy="169.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_136: baseMean=244.6939, LFC=0.2204, padj=0.5543567029</title></circle>
+<circle cx="299.8" cy="180.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_138: baseMean=29.1698, LFC=-0.0592, padj=0.9214040557</title></circle>
+<circle cx="340.4" cy="173.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_139: baseMean=52.6988, LFC=0.1128, padj=0.7899852946</title></circle>
+<circle cx="397.2" cy="190.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_140: baseMean=119.3665, LFC=-0.3302, padj=0.4272278278</title></circle>
+<circle cx="490.7" cy="175.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_142: baseMean=453.3323, LFC=0.0654, padj=0.9214040557</title></circle>
+<circle cx="596.0" cy="155.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_143: baseMean=2027.8162, LFC=0.5827, padj=0.0164852469</title></circle>
+<circle cx="241.1" cy="182.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_144: baseMean=12.0937, LFC=-0.1099, padj=0.7851442538</title></circle>
+<circle cx="540.0" cy="176.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_146: baseMean=913.9922, LFC=0.0372, padj=0.9431236488</title></circle>
+<circle cx="292.8" cy="178.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_147: baseMean=26.3197, LFC=-0.0165, padj=0.9824447854</title></circle>
+<circle cx="392.2" cy="168.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_148: baseMean=111.0123, LFC=0.2359, padj=0.4698394825</title></circle>
+<circle cx="572.1" cy="183.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_150: baseMean=1442.1772, LFC=-0.1519, padj=0.7082428931</title></circle>
+<circle cx="307.8" cy="158.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_151: baseMean=32.789, LFC=0.4952, padj=0.03709446764</title></circle>
+<circle cx="320.4" cy="164.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_152: baseMean=39.425, LFC=0.3403, padj=0.2386242317</title></circle>
+<circle cx="480.1" cy="178.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_154: baseMean=389.828, LFC=0.0003, padj=0.9635426876</title></circle>
+<circle cx="376.3" cy="173.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_155: baseMean=88.4007, LFC=0.1307, padj=0.8345333404</title></circle>
+<circle cx="294.5" cy="174.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_157: baseMean=26.9897, LFC=0.0896, padj=0.8345333404</title></circle>
+<circle cx="263.7" cy="183.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_158: baseMean=17.0638, LFC=-0.1321, padj=0.7851442538</title></circle>
+<circle cx="542.9" cy="170.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_159: baseMean=952.374, LFC=0.203, padj=0.5352698091</title></circle>
+<circle cx="563.9" cy="173.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_161: baseMean=1283.6084, LFC=0.1262, padj=0.7736065546</title></circle>
+<circle cx="352.4" cy="176.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_162: baseMean=62.631, LFC=0.0495, padj=0.9214040557</title></circle>
+<circle cx="319.3" cy="182.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_163: baseMean=38.7779, LFC=-0.1168, padj=0.7867121715</title></circle>
+<circle cx="261.7" cy="184.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_165: baseMean=16.5574, LFC=-0.1658, padj=0.6069349256</title></circle>
+<circle cx="280.3" cy="179.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_166: baseMean=21.8615, LFC=-0.0394, padj=0.9657379417</title></circle>
+<circle cx="500.3" cy="171.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_167: baseMean=519.2355, LFC=0.1621, padj=0.7082428931</title></circle>
+<circle cx="636.9" cy="178.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_169: baseMean=3622.0366, LFC=-0.0036, padj=0.9898201885</title></circle>
+<circle cx="362.4" cy="171.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_170: baseMean=72.3868, LFC=0.1807, padj=0.5610850077</title></circle>
+<circle cx="240.1" cy="177.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_171: baseMean=11.9226, LFC=0.0028, padj=0.9635426876</title></circle>
+<circle cx="236.5" cy="168.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_173: baseMean=11.2696, LFC=0.2485, padj=0.6069349256</title></circle>
+<circle cx="403.9" cy="175.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_174: baseMean=131.2916, LFC=0.0568, padj=0.9214040557</title></circle>
+<circle cx="555.5" cy="180.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_175: baseMean=1139.268, LFC=-0.0567, padj=0.9186397228</title></circle>
+<circle cx="478.1" cy="173.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_177: baseMean=378.8871, LFC=0.1209, padj=0.7925518222</title></circle>
+<circle cx="518.7" cy="180.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_178: baseMean=675.0499, LFC=-0.0678, padj=0.9214040557</title></circle>
+<circle cx="275.6" cy="175.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_179: baseMean=20.3818, LFC=0.073, padj=0.9431236488</title></circle>
+<circle cx="445.3" cy="183.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_181: baseMean=237.1764, LFC=-0.1372, padj=0.7851442538</title></circle>
+<circle cx="457.0" cy="167.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_182: baseMean=280.3302, LFC=0.2805, padj=0.4272278278</title></circle>
+<circle cx="248.6" cy="167.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_183: baseMean=13.582, LFC=0.2751, padj=0.4360721847</title></circle>
+<circle cx="476.5" cy="168.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_185: baseMean=370.118, LFC=0.2442, padj=0.7328079768</title></circle>
+<circle cx="327.8" cy="168.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_186: baseMean=43.9083, LFC=0.2522, padj=0.4645228602</title></circle>
+<circle cx="267.5" cy="180.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_187: baseMean=18.0535, LFC=-0.0742, padj=0.8793240051</title></circle>
+<circle cx="263.1" cy="179.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_189: baseMean=16.9102, LFC=-0.0492, padj=0.9504172598</title></circle>
+<circle cx="371.0" cy="185.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_190: baseMean=81.8924, LFC=-0.1915, padj=0.7082428931</title></circle>
+<circle cx="408.6" cy="172.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_191: baseMean=140.4874, LFC=0.1532, padj=0.7082428931</title></circle>
+<circle cx="303.6" cy="164.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_193: baseMean=30.8248, LFC=0.3417, padj=0.3670756435</title></circle>
+<circle cx="377.4" cy="176.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_194: baseMean=89.7803, LFC=0.046, padj=0.9214040557</title></circle>
+<circle cx="500.6" cy="162.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_196: baseMean=521.5145, LFC=0.4145, padj=0.2092919752</title></circle>
+<circle cx="397.0" cy="183.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_197: baseMean=118.9348, LFC=-0.1406, padj=0.7770868705</title></circle>
+<circle cx="629.7" cy="168.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_198: baseMean=3269.0444, LFC=0.2563, padj=0.5352698091</title></circle>
+<circle cx="600.8" cy="179.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_200: baseMean=2168.599, LFC=-0.0434, padj=0.9579698749</title></circle>
+<circle cx="616.1" cy="179.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_201: baseMean=2697.2121, LFC=-0.0301, padj=0.9824447854</title></circle>
+<circle cx="603.0" cy="192.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_202: baseMean=2238.5175, LFC=-0.3732, padj=0.1648158213</title></circle>
+<circle cx="404.5" cy="181.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_204: baseMean=132.4986, LFC=-0.0904, padj=0.8486567448</title></circle>
+<circle cx="621.3" cy="187.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_205: baseMean=2903.674, LFC=-0.2359, padj=0.5779803898</title></circle>
+<circle cx="235.5" cy="192.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_206: baseMean=11.0944, LFC=-0.3702, padj=0.1493207083</title></circle>
+<circle cx="323.8" cy="178.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_208: baseMean=41.3914, LFC=-0.0207, padj=0.9579698749</title></circle>
+<circle cx="278.2" cy="172.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_209: baseMean=21.1864, LFC=0.1332, padj=0.8315056405</title></circle>
+<circle cx="585.1" cy="177.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_210: baseMean=1736.5779, LFC=0.0093, padj=0.9955510908</title></circle>
+<circle cx="331.3" cy="177.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_212: baseMean=46.2091, LFC=0.0135, padj=0.9635426876</title></circle>
+<circle cx="352.6" cy="177.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_213: baseMean=62.8566, LFC=0.0146, padj=0.9824447854</title></circle>
+<circle cx="341.7" cy="179.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_214: baseMean=53.6658, LFC=-0.0499, padj=0.9579698749</title></circle>
+<circle cx="355.5" cy="180.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_216: baseMean=65.5881, LFC=-0.0689, padj=0.9383741298</title></circle>
+<circle cx="568.3" cy="182.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_217: baseMean=1366.1766, LFC=-0.1063, padj=0.7853238307</title></circle>
+<circle cx="402.4" cy="176.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_BG_218: baseMean=128.6295, LFC=0.0351, padj=0.9635426876</title></circle>
+<circle cx="696.0" cy="270.7" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_01: baseMean=8391.298, LFC=-2.4085, padj=8.277663294e-07</title></circle>
+<circle cx="447.6" cy="279.8" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_02: baseMean=245.2615, LFC=-2.6433, padj=1.903069965e-06</title></circle>
+<circle cx="481.7" cy="262.7" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_03: baseMean=398.8701, LFC=-2.1999, padj=2.516756875e-06</title></circle>
+<circle cx="410.6" cy="279.3" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_04: baseMean=144.482, LFC=-2.6307, padj=1.376531065e-06</title></circle>
+<circle cx="521.1" cy="257.9" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_05: baseMean=698.55, LFC=-2.0746, padj=3.934735165e-06</title></circle>
+<circle cx="466.2" cy="257.4" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_06: baseMean=319.937, LFC=-2.0612, padj=1.785527607e-06</title></circle>
+<circle cx="341.4" cy="238.9" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_07: baseMean=53.478, LFC=-1.5806, padj=9.794092625e-06</title></circle>
+<circle cx="605.1" cy="277.8" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_08: baseMean=2306.5053, LFC=-2.5915, padj=8.277663294e-07</title></circle>
+<circle cx="434.4" cy="261.2" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_09: baseMean=203.2662, LFC=-2.1609, padj=1.903069965e-06</title></circle>
+<circle cx="672.5" cy="255.4" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_10: baseMean=6011.2859, LFC=-2.0097, padj=2.516756875e-06</title></circle>
+<circle cx="692.9" cy="284.4" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_11: baseMean=8024.4951, LFC=-2.7636, padj=8.277663294e-07</title></circle>
+<circle cx="368.7" cy="276.7" r="3.4" fill="#1d4ed8" fill-opacity="0.82"><title>SYN_DN_12: baseMean=79.2811, LFC=-2.5647, padj=1.624316192e-06</title></circle>
+<circle cx="88.3" cy="196.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_02: baseMean=0.4956, LFC=-0.4863, padj=None</title></circle>
+<circle cx="108.5" cy="178.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_03: baseMean=0.9907, LFC=-0.005, padj=None</title></circle>
+<circle cx="124.4" cy="168.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_04: baseMean=1.4966, LFC=0.2492, padj=None</title></circle>
+<circle cx="108.7" cy="202.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_06: baseMean=0.9983, LFC=-0.635, padj=None</title></circle>
+<circle cx="114.2" cy="143.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_07: baseMean=1.1614, LFC=0.8955, padj=None</title></circle>
+<circle cx="88.3" cy="196.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_08: baseMean=0.4957, LFC=-0.4878, padj=None</title></circle>
+<circle cx="124.1" cy="169.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_10: baseMean=1.4846, LFC=0.2346, padj=None</title></circle>
+<circle cx="140.9" cy="142.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_11: baseMean=2.1545, LFC=0.9349, padj=None</title></circle>
+<circle cx="137.1" cy="162.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_12: baseMean=1.9908, LFC=0.3928, padj=None</title></circle>
+<circle cx="124.3" cy="226.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_14: baseMean=1.4948, LFC=-1.2623, padj=None</title></circle>
+<circle cx="114.1" cy="238.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>SYN_LO_15: baseMean=1.157, LFC=-1.5829, padj=None</title></circle>
+<circle cx="390.7" cy="122.4" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_01: baseMean=108.7161, LFC=1.443, padj=2.236730243e-05</title></circle>
+<circle cx="506.8" cy="81.5" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_02: baseMean=570.1257, LFC=2.5053, padj=9.665967433e-07</title></circle>
+<circle cx="557.9" cy="72.6" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_03: baseMean=1179.6466, LFC=2.7368, padj=8.277663294e-07</title></circle>
+<circle cx="572.3" cy="73.6" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_04: baseMean=1447.6601, LFC=2.7127, padj=8.277663294e-07</title></circle>
+<circle cx="672.7" cy="72.0" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_05: baseMean=6029.9631, LFC=2.7527, padj=8.277663294e-07</title></circle>
+<circle cx="417.8" cy="97.4" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_06: baseMean=160.3684, LFC=2.0941, padj=2.418822398e-06</title></circle>
+<circle cx="452.2" cy="92.8" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_07: baseMean=261.8711, LFC=2.212, padj=1.903069965e-06</title></circle>
+<circle cx="537.2" cy="98.0" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_08: baseMean=878.5306, LFC=2.0779, padj=2.418822398e-06</title></circle>
+<circle cx="496.8" cy="65.1" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_09: baseMean=494.3064, LFC=2.932, padj=8.277663294e-07</title></circle>
+<circle cx="497.1" cy="88.7" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_10: baseMean=496.3064, LFC=2.3183, padj=1.44328731e-06</title></circle>
+<circle cx="489.6" cy="73.7" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_11: baseMean=446.3124, LFC=2.7078, padj=1.44328731e-06</title></circle>
+<circle cx="406.3" cy="73.2" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_12: baseMean=135.9139, LFC=2.7222, padj=8.277663294e-07</title></circle>
+<circle cx="683.4" cy="125.0" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_13: baseMean=7019.0792, LFC=1.3768, padj=2.956932182e-05</title></circle>
+<circle cx="547.8" cy="81.5" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>SYN_UP_14: baseMean=1021.1592, LFC=2.5075, padj=1.969833227e-06</title></circle>
+<text x="378.0" y="370" text-anchor="middle" font-size="13" fill="#172b40">log10(baseMean + 1)</text>
+<text x="16" y="178.0" transform="rotate(-90 16 178.0)" text-anchor="middle" font-size="13" fill="#172b40">log2FoldChange</text>
+</svg></section>
+<section><h2>Raw P-value Distribution (10 bins)</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" role="img" aria-label="P-value histogram">
+<rect x="54.0" y="18.0" width="56.0" height="164.0" fill="#376fa3"/>
+<text x="82.0" y="206" text-anchor="middle" font-size="11" fill="#172b40">0.0-0.1</text>
+<text x="82.0" y="14.0" text-anchor="middle" font-size="11" fill="#172b40">61</text>
+<rect x="118.0" y="106.7" width="56.0" height="75.3" fill="#376fa3"/>
+<text x="146.0" y="206" text-anchor="middle" font-size="11" fill="#172b40">0.1-0.2</text>
+<text x="146.0" y="102.7" text-anchor="middle" font-size="11" fill="#172b40">28</text>
+<rect x="182.0" y="133.6" width="56.0" height="48.4" fill="#376fa3"/>
+<text x="210.0" y="206" text-anchor="middle" font-size="11" fill="#172b40">0.2-0.3</text>
+<text x="210.0" y="129.6" text-anchor="middle" font-size="11" fill="#172b40">18</text>
+<rect x="246.0" y="112.1" width="56.0" height="69.9" fill="#376fa3"/>
+<text x="274.0" y="206" text-anchor="middle" font-size="11" fill="#172b40">0.3-0.4</text>
+<text x="274.0" y="108.1" text-anchor="middle" font-size="11" fill="#172b40">26</text>
+<rect x="310.0" y="109.4" width="56.0" height="72.6" fill="#376fa3"/>
+<text x="338.0" y="206" text-anchor="middle" font-size="11" fill="#172b40">0.4-0.5</text>
+<text x="338.0" y="105.4" text-anchor="middle" font-size="11" fill="#172b40">27</text>
+<rect x="374.0" y="136.3" width="56.0" height="45.7" fill="#376fa3"/>
+<text x="402.0" y="206" text-anchor="middle" font-size="11" fill="#172b40">0.5-0.6</text>
+<text x="402.0" y="132.3" text-anchor="middle" font-size="11" fill="#172b40">17</text>
+<rect x="438.0" y="136.3" width="56.0" height="45.7" fill="#376fa3"/>
+<text x="466.0" y="206" text-anchor="middle" font-size="11" fill="#172b40">0.6-0.7</text>
+<text x="466.0" y="132.3" text-anchor="middle" font-size="11" fill="#172b40">17</text>
+<rect x="502.0" y="114.8" width="56.0" height="67.2" fill="#376fa3"/>
+<text x="530.0" y="206" text-anchor="middle" font-size="11" fill="#172b40">0.7-0.8</text>
+<text x="530.0" y="110.8" text-anchor="middle" font-size="11" fill="#172b40">25</text>
+<rect x="566.0" y="120.2" width="56.0" height="61.8" fill="#376fa3"/>
+<text x="594.0" y="206" text-anchor="middle" font-size="11" fill="#172b40">0.8-0.9</text>
+<text x="594.0" y="116.2" text-anchor="middle" font-size="11" fill="#172b40">23</text>
+<rect x="630.0" y="133.6" width="56.0" height="48.4" fill="#376fa3"/>
+<text x="658.0" y="206" text-anchor="middle" font-size="11" fill="#172b40">0.9-1.0</text>
+<text x="658.0" y="129.6" text-anchor="middle" font-size="11" fill="#172b40">18</text>
+</svg></section>
+<section><h2>Top Significant Genes</h2>
+<table><thead><tr><th>Gene ID</th><th>Direction</th><th>log2FoldChange</th><th>padj</th><th>-log10(padj)</th></tr></thead><tbody>
+<tr><td>SYN_UP_09</td><td>UP</td><td>2.932</td><td>8.278e-07</td><td>6.0821</td></tr>
+<tr><td>SYN_DN_11</td><td>DOWN</td><td>-2.7636</td><td>8.278e-07</td><td>6.0821</td></tr>
+<tr><td>SYN_UP_05</td><td>UP</td><td>2.7527</td><td>8.278e-07</td><td>6.0821</td></tr>
+<tr><td>SYN_UP_03</td><td>UP</td><td>2.7368</td><td>8.278e-07</td><td>6.0821</td></tr>
+<tr><td>SYN_UP_12</td><td>UP</td><td>2.7222</td><td>8.278e-07</td><td>6.0821</td></tr>
+<tr><td>SYN_UP_04</td><td>UP</td><td>2.7127</td><td>8.278e-07</td><td>6.0821</td></tr>
+<tr><td>SYN_DN_08</td><td>DOWN</td><td>-2.5915</td><td>8.278e-07</td><td>6.0821</td></tr>
+<tr><td>SYN_DN_01</td><td>DOWN</td><td>-2.4085</td><td>8.278e-07</td><td>6.0821</td></tr>
+<tr><td>SYN_UP_02</td><td>UP</td><td>2.5053</td><td>9.666e-07</td><td>6.0148</td></tr>
+<tr><td>SYN_DN_04</td><td>DOWN</td><td>-2.6307</td><td>1.377e-06</td><td>5.8612</td></tr>
+<tr><td>SYN_UP_11</td><td>UP</td><td>2.7078</td><td>1.443e-06</td><td>5.8406</td></tr>
+<tr><td>SYN_UP_10</td><td>UP</td><td>2.3183</td><td>1.443e-06</td><td>5.8406</td></tr>
+<tr><td>SYN_DN_12</td><td>DOWN</td><td>-2.5647</td><td>1.624e-06</td><td>5.7893</td></tr>
+<tr><td>SYN_DN_06</td><td>DOWN</td><td>-2.0612</td><td>1.786e-06</td><td>5.7482</td></tr>
+<tr><td>SYN_DN_02</td><td>DOWN</td><td>-2.6433</td><td>1.903e-06</td><td>5.7205</td></tr>
+</tbody></table>
+</section></main></body></html>
