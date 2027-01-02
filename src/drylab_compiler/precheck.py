@@ -34,8 +34,31 @@ def _gammaincc(a, x):
     return math.exp(-x + a * math.log(x) - math.lgamma(a)) * result
 
 
+def _fisher_exact_2x2(a, b, c, d):
+    """Compute exact two-sided Fisher p-value for a 2x2 table using stdlib math.comb."""
+    row1 = a + b
+    row2 = c + d
+    col1 = a + c
+    total = row1 + row2
+    if total <= 0:
+        return 1.0
+    denom = math.comb(total, col1)
+    if denom == 0:
+        return 1.0
+
+    def hypergeom(x):
+        return (math.comb(row1, x) * math.comb(row2, col1 - x)) / denom
+
+    lo = max(0, col1 - row2)
+    hi = min(row1, col1)
+    p_obs = hypergeom(a)
+    # Include floating-point tolerance when comparing boundary probabilities.
+    p_val = sum(hypergeom(x) for x in range(lo, hi + 1) if hypergeom(x) <= p_obs + 1e-12)
+    return min(1.0, max(0.0, p_val))
+
+
 def _chi(rows):
-    """Return a Pearson chi-square check; degenerate tables pass."""
+    """Return a Pearson chi-square check plus Fisher metadata for 2x2 tables."""
     # Zero marginal categories carry no observations or degrees of freedom.
     rows = [row for row in rows if sum(row)]
     if rows:
@@ -50,15 +73,30 @@ def _chi(rows):
     columns = [sum(row[j] for row in rows) for j in range(column_count)]
     sums = [sum(row) for row in rows]
     chi = 0.0
+    min_expected = None
     for i in range(row_count):
         for j in range(column_count):
             expected = sums[i] * columns[j] / total
+            if min_expected is None or expected < min_expected:
+                min_expected = expected
             if expected:
                 chi += (rows[i][j] - expected) ** 2 / expected
     dof = (row_count - 1) * (column_count - 1)
     probability = _gammaincc(dof / 2, chi / 2)
-    return {"status": "FAIL" if probability < .05 else "PASS",
-            "chi2": chi, "dof": dof, "p_value": probability}
+    fisher_p = (
+        _fisher_exact_2x2(rows[0][0], rows[0][1], rows[1][0], rows[1][1])
+        if row_count == 2 and column_count == 2
+        else None
+    )
+    return {
+        "status": "FAIL" if probability < .05 else "PASS",
+        "chi2": chi,
+        "dof": dof,
+        "p_value": probability,
+        "min_expected": round(min_expected, 4) if min_expected is not None else None,
+        "small_expected_warning": bool(min_expected is not None and min_expected < 5.0),
+        "fisher_exact_p_value": fisher_p,
+    }
 
 
 def _status(statuses):

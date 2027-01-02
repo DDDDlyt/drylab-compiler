@@ -6,7 +6,7 @@ from .privacy_lint import lint
 from .schema import ALLOWED_NON_HUMAN_ORGANISMS, validate
 from .triage import KBClient
 
-__version__ = "0.5.0"
+__version__ = "0.6.0"
 __all__ = [
     "ALLOWED_NON_HUMAN_ORGANISMS",
     "KBClient",

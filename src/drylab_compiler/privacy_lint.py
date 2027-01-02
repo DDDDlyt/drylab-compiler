@@ -16,7 +16,7 @@ PATTERNS = (
 )
 
 HUMAN_PATTERNS = (
-    (r"\b(?:homo\s+sapiens|human|patient|clinical|hospital|9606)\b",
+    (r"\b(?:homo\s+sapiens|human|patient|clinical|hospital|9606)\b|(?<![A-Za-z0-9])(?:hg19|hg38|grch37|grch38)(?![A-Za-z0-9])|人类",
      "human or clinical marker"),
 )
 

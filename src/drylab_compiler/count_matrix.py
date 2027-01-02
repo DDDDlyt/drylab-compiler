@@ -58,7 +58,20 @@ def _pearson(vec_a: list[float], vec_b: list[float]) -> float | None:
     return max(-1.0, min(1.0, corr))
 
 
-def _read_matrix(matrix_path: str | Path, expected_ids: set[str]) -> tuple[list[str], dict[str, list[float]]]:
+def _governance_payload(manifest: dict, **extra) -> dict:
+    payload = {"synthetic": manifest.get("synthetic")}
+    for key in ("governance", "geo_accession", "organism"):
+        if key in manifest:
+            payload[key] = manifest[key]
+    payload.update(extra)
+    return payload
+
+
+def _read_matrix(
+    matrix_path: str | Path,
+    expected_ids: set[str],
+    manifest: dict | None = None,
+) -> tuple[list[str], dict[str, list[float]]]:
     path = Path(matrix_path)
     if path.is_symlink() or not path.is_file():
         raise ValueError(f"count matrix must be an existing regular file: {path.name}")
@@ -111,7 +124,12 @@ def _read_matrix(matrix_path: str | Path, expected_ids: set[str]) -> tuple[list[
         raise ValueError(f"invalid count matrix {path.name}: {error}") from error
     if not gene_ids:
         raise ValueError("count matrix must contain at least one gene row")
-    lint_errors = privacy_lint.lint({"synthetic": True, "headers": list(fields), "genes": gene_ids})
+    lint_target = (
+        _governance_payload(manifest, headers=list(fields), genes=gene_ids)
+        if manifest is not None
+        else {"synthetic": True, "headers": list(fields), "genes": gene_ids}
+    )
+    lint_errors = privacy_lint.lint(lint_target)
     if lint_errors:
         raise ValueError("; ".join(lint_errors))
     return gene_ids, vectors
@@ -128,7 +146,7 @@ def audit_count_matrix(
         raise ValueError("; ".join(sorted(set(errors))))
     cfg = _merge_thresholds(thresholds)
     expected_ids = {row["sample_id"] for row in manifest["samples"]}
-    gene_ids, vectors = _read_matrix(matrix_path, expected_ids)
+    gene_ids, vectors = _read_matrix(matrix_path, expected_ids, manifest=manifest)
     num_genes = len(gene_ids)
 
     condition_by_sample = {row["sample_id"]: row["condition"] for row in manifest["design"]}
@@ -163,12 +181,19 @@ def audit_count_matrix(
     for sid in sorted(expected_ids):
         cond = condition_by_sample[sid]
         peers = [other for other in sorted(expected_ids) if other != sid and condition_by_sample[other] == cond]
+        other_group = [other for other in sorted(expected_ids) if other != sid and condition_by_sample[other] != cond]
         corrs = []
         for peer in peers:
             r = _pearson(log_cpm[sid], log_cpm[peer])
             if r is not None:
                 corrs.append(r)
         mean_corr = round(sum(corrs) / len(corrs), 4) if corrs else None
+        between_corrs = []
+        for other in other_group:
+            r = _pearson(log_cpm[sid], log_cpm[other])
+            if r is not None:
+                between_corrs.append(r)
+        mean_between_corr = round(sum(between_corrs) / len(between_corrs), 4) if between_corrs else None
         st = raw_stats[sid]
         metric_row = {
             "sample_id": sid,
@@ -179,6 +204,7 @@ def audit_count_matrix(
             "zero_inflation_pct": st["zero_inflation_pct"],
             "top10_gene_pct": st["top10_gene_pct"],
             "within_condition_corr": mean_corr,
+            "between_condition_corr": mean_between_corr,
         }
         per_sample_metrics.append(metric_row)
 
@@ -221,6 +247,15 @@ def audit_count_matrix(
                 issues.append("within_condition_corr:WARN")
                 codes.append("MATRIX_OUTLIER_CORR")
                 all_statuses.append("WARN")
+
+        if (
+            mean_corr is not None
+            and mean_between_corr is not None
+            and (mean_between_corr - mean_corr) > 0.15
+        ):
+            issues.append("sample_swap:WARN")
+            codes.append("MATRIX_POSSIBLE_SAMPLE_SWAP")
+            all_statuses.append("WARN")
 
         if issues:
             all_reasons.update(codes)

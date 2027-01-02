@@ -27,3 +27,9 @@
 - `de_audit.audit_de_table` / CLI `audit-de`：支持 DESeq2（`gene_id`/`log2FoldChange`/`pvalue`/`padj`）与 edgeR（`gene`/`logFC`/`PValue`/`FDR`）列别名，统计 `NA padj` 比例、上下调基因数与方向偏斜、极端 `|LFC|>15`、10 区间原始 p 值直方图及 `DE_*` 告警（`DE_HIGH_NA_PADJ`、`DE_EXTREME_LFC_OUTLIERS`、`DE_SEVERE_DIRECTION_SKEW`、`DE_EXCESSIVE_SIGNIFICANT_FRACTION`）；提供确定性 Markdown 与离线零脚本 SVG 火山图 + p 值直方图 HTML 报告（`--format html`）。
 - `count_matrix.render_count_audit_html` / `audit-counts --format html`：新增离线零脚本 SVG 条形图与样本质控 HTML 报告。
 - `fixtures.generate_synthetic_fixture`：使用独立随机流同步生成合成 `de_results.tsv`，不改变既有 `manifest.json` 与 `counts.tsv` 字节确定性。
+
+## v0.6 扩展（保持默认五文件合同兼容）
+
+- `precheck._chi`：保留既有 `status`/`chi2`/`dof`/`p_value` 字段，新增 `min_expected`、`small_expected_warning`（`< 5` 时为 `True`）及 2×2 纯标准库 `fisher_exact_p_value`（其他维度为 `None`）。
+- `privacy_lint.HUMAN_PATTERNS`：补充 `hg19`/`hg38`/`grch37`/`grch38` 与中文“人类”标记拦截。
+- `count_matrix` & `de_audit`：隐私扫描透传 manifest 的治理元数据（`synthetic`/`governance`/`geo_accession`/`organism`）；`count_matrix` 新增 `between_condition_corr` 与 `MATRIX_POSSIBLE_SAMPLE_SWAP`（组间相关高出组内相关 `> 0.15` 时 WARN）；`de_audit` 对阈值校验 `math.isfinite`，支持真实 DESeq2 `NA` `pvalue`/`log2FoldChange`（记录 `na_pvalue_count`/`na_lfc_count`）并新增 `DE_PVALUE_RIGHT_SKEW` 诊断。

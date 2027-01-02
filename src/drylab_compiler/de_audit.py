@@ -51,14 +51,20 @@ def audit_de_table(
     errors = privacy_lint.lint(manifest) + schema.validate(manifest)
     if errors:
         raise ValueError("; ".join(sorted(set(errors))))
-    if isinstance(lfc_threshold, bool) or not isinstance(lfc_threshold, (int, float)) or lfc_threshold < 0:
-        raise ValueError("lfc_threshold must be >= 0")
+    if (
+        isinstance(lfc_threshold, bool)
+        or not isinstance(lfc_threshold, (int, float))
+        or not math.isfinite(float(lfc_threshold))
+        or float(lfc_threshold) < 0
+    ):
+        raise ValueError("lfc_threshold must be a finite number >= 0")
     if (
         isinstance(padj_threshold, bool)
         or not isinstance(padj_threshold, (int, float))
+        or not math.isfinite(float(padj_threshold))
         or not (0.0 < float(padj_threshold) <= 1.0)
     ):
-        raise ValueError("padj_threshold must be in (0, 1]")
+        raise ValueError("padj_threshold must be a finite number in (0, 1]")
 
     path = Path(de_table_path)
     if path.is_symlink() or not path.is_file():
@@ -99,15 +105,15 @@ def audit_de_table(
                 seen_genes.add(gid)
                 gene_ids.append(gid)
 
-                lfc = _parse_float(row[lfc_col], f"row {row_idx} {lfc_col}", allow_na=False)
-                pval = _parse_float(row[pval_col], f"row {row_idx} {pval_col}", allow_na=False)
+                lfc = _parse_float(row[lfc_col], f"row {row_idx} {lfc_col}", allow_na=True)
+                pval = _parse_float(row[pval_col], f"row {row_idx} {pval_col}", allow_na=True)
                 padj = _parse_float(row[padj_col], f"row {row_idx} {padj_col}", allow_na=True)
                 base_val = (
                     _parse_float(row[base_col], f"row {row_idx} {base_col}", allow_na=True)
                     if base_col
                     else None
                 )
-                if pval < 0.0 or pval > 1.0:
+                if pval is not None and (pval < 0.0 or pval > 1.0):
                     raise ValueError(f"row {row_idx} {pval_col}: must be in [0, 1]")
                 if padj is not None and (padj < 0.0 or padj > 1.0):
                     raise ValueError(f"row {row_idx} {padj_col}: must be in [0, 1]")
@@ -124,12 +130,18 @@ def audit_de_table(
 
     if not rows_parsed:
         raise ValueError("DE table must contain at least one gene row")
-    lint_errors = privacy_lint.lint({"synthetic": True, "headers": list(fields), "genes": gene_ids})
+    lint_payload = {"synthetic": manifest.get("synthetic"), "headers": list(fields), "genes": gene_ids}
+    for key in ("governance", "geo_accession", "organism"):
+        if key in manifest:
+            lint_payload[key] = manifest[key]
+    lint_errors = privacy_lint.lint(lint_payload)
     if lint_errors:
         raise ValueError("; ".join(lint_errors))
 
     total_genes = len(rows_parsed)
     na_padj_count = sum(1 for r in rows_parsed if r["padj"] is None)
+    na_pvalue_count = sum(1 for r in rows_parsed if r["pvalue"] is None)
+    na_lfc_count = sum(1 for r in rows_parsed if r["lfc"] is None)
     tested_genes = total_genes - na_padj_count
     na_padj_pct = round(na_padj_count / total_genes * 100.0, 4)
 
@@ -142,20 +154,21 @@ def audit_de_table(
     hist_counts = [0] * 10
 
     for row in rows_parsed:
-        if abs(row["lfc"]) > 15.0:
+        if row["lfc"] is not None and abs(row["lfc"]) > 15.0:
             extreme_lfc_count += 1
         pv = row["pvalue"]
-        if pv < 0.05:
-            pval_low += 1
-        if pv > 0.5:
-            pval_high += 1
-        bin_idx = min(9, int(pv * 10.0))
-        hist_counts[bin_idx] += 1
+        if pv is not None:
+            if pv < 0.05:
+                pval_low += 1
+            if pv > 0.5:
+                pval_high += 1
+            bin_idx = min(9, int(pv * 10.0))
+            hist_counts[bin_idx] += 1
 
         pa = row["padj"]
-        if pa is not None and pa < padj_threshold and row["lfc"] >= lfc_threshold:
+        if pa is not None and row["lfc"] is not None and pa < padj_threshold and row["lfc"] >= lfc_threshold:
             sig_up_rows.append(dict(row, direction="UP"))
-        elif pa is not None and pa < padj_threshold and row["lfc"] <= -lfc_threshold:
+        elif pa is not None and row["lfc"] is not None and pa < padj_threshold and row["lfc"] <= -lfc_threshold:
             sig_down_rows.append(dict(row, direction="DOWN"))
         else:
             bg_rows.append(dict(row, direction="NS"))
@@ -197,6 +210,13 @@ def audit_de_table(
         elif sig_fraction_pct > 50.0:
             _add_flag("DE_EXCESSIVE_SIGNIFICANT_FRACTION", "WARN", f"sig_fraction_pct={sig_fraction_pct:.2f}% (> 50%)")
 
+    if total_genes >= 100 and hist_counts[9] > 0 and hist_counts[9] > hist_counts[0] * 1.5:
+        _add_flag(
+            "DE_PVALUE_RIGHT_SKEW",
+            "WARN",
+            f"p_value_bin_0.9_1.0={hist_counts[9]} > 1.5 * bin_0.0_0.1={hist_counts[0]}",
+        )
+
     overall = "FAIL" if "FAIL" in statuses else ("WARN" if "WARN" in statuses else "PASS")
 
     sig_sorted = sorted(
@@ -216,10 +236,10 @@ def audit_de_table(
 
     def _point(r: dict) -> dict:
         p_for_log = r["padj"] if r["padj"] is not None else r["pvalue"]
-        neg_log10 = round(-math.log10(max(p_for_log, 1e-300)), 4)
+        neg_log10 = round(-math.log10(max(p_for_log, 1e-300)), 4) if p_for_log is not None else 0.0
         return {
             "gene_id": r["gene_id"],
-            "lfc": round(r["lfc"], 4),
+            "lfc": round(r["lfc"], 4) if r["lfc"] is not None else 0.0,
             "pvalue": r["pvalue"],
             "padj": r["padj"],
             "neg_log10_padj": neg_log10,
@@ -242,6 +262,8 @@ def audit_de_table(
         "total_genes": total_genes,
         "tested_genes": tested_genes,
         "na_padj_count": na_padj_count,
+        "na_pvalue_count": na_pvalue_count,
+        "na_lfc_count": na_lfc_count,
         "na_padj_pct": na_padj_pct,
         "sig_up": sig_up,
         "sig_down": sig_down,
