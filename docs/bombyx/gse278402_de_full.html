@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drylab DE QC & Volcano Report</title><style>
+body{font:16px system-ui,sans-serif;margin:2rem;color:#172b40;background:#f4f7fa}
+section{background:white;padding:1rem;margin:1rem 0;border:1px solid #ccd6e0}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccd6e0;padding:.45rem;text-align:left}
+.badge{font-weight:bold;padding:.2rem .4rem;border:2px solid currentColor}
+.PASS{color:#176536}.WARN{color:#805500}.FAIL{color:#ad2020}
+svg{width:100%;max-width:760px;height:auto;display:block}
+</style></head><body><header><h1>Differential Expression QC Report</h1>
+<section><h2>Cohort: GSE278402</h2>
+<p>Status: <span class="badge PASS">PASS</span> | Total: 18050 | Tested: 12607 | UP: 6 | DOWN: 0 | NA padj: 30.1551%</p>
+<p>Reason codes: none</p>
+</section></header><main>
+<section><h2>Volcano Plot (UP=red, DOWN=blue, NS=gray)</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" aria-label="Volcano plot">
+<rect x="60" y="24" width="636" height="308" fill="#fbfcfe" stroke="#ccd6e0"/>
+<line x1="60" x2="696" y1="231.8" y2="231.8" stroke="#64748b" stroke-dasharray="5 4"/>
+<line x1="314.4" x2="314.4" y1="24" y2="332" stroke="#64748b" stroke-dasharray="5 4"/>
+<line x1="441.6" x2="441.6" y1="24" y2="332" stroke="#64748b" stroke-dasharray="5 4"/>
+<circle cx="389.3" cy="330.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100033384: LFC=0.1782, padj=0.9432141586</title></circle>
+<circle cx="387.8" cy="330.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100101214: LFC=0.1539, padj=0.9630667206</title></circle>
+<circle cx="610.3" cy="118.4" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>100124425: LFC=3.6527, padj=0.001680204347</title></circle>
+<circle cx="377.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100127127: LFC=-0.0072, padj=0.9985525407</title></circle>
+<circle cx="375.2" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100145906: LFC=-0.0448, padj=0.9985525407</title></circle>
+<circle cx="450.4" cy="241.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100174937: LFC=1.1388, padj=None</title></circle>
+<circle cx="377.8" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100272001: LFC=-0.0035, padj=0.9985525407</title></circle>
+<circle cx="379.7" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100307010: LFC=0.0271, padj=0.9985525407</title></circle>
+<circle cx="449.1" cy="278.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100379365: LFC=1.1182, padj=None</title></circle>
+<circle cx="372.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100379468: LFC=-0.086, padj=0.9985525407</title></circle>
+<circle cx="353.0" cy="330.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100500753: LFC=-0.3925, padj=0.9665609833</title></circle>
+<circle cx="386.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100862755: LFC=0.1336, padj=0.9985525407</title></circle>
+<circle cx="392.7" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100884166: LFC=0.2306, padj=0.9985525407</title></circle>
+<circle cx="380.0" cy="325.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101735403: LFC=0.0311, padj=None</title></circle>
+<circle cx="377.4" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101735512: LFC=-0.0094, padj=0.9985525407</title></circle>
+<circle cx="371.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101735618: LFC=-0.1022, padj=0.9985525407</title></circle>
+<circle cx="391.5" cy="311.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101735720: LFC=0.2121, padj=None</title></circle>
+<circle cx="378.6" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101735828: LFC=0.0102, padj=0.9985525407</title></circle>
+<circle cx="384.8" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101735938: LFC=0.1063, padj=0.9985525407</title></circle>
+<circle cx="377.9" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101736043: LFC=-0.0011, padj=0.9985525407</title></circle>
+<circle cx="388.8" cy="329.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101736144: LFC=0.17, padj=0.9232569178</title></circle>
+<circle cx="524.3" cy="142.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101736255: LFC=2.3001, padj=None</title></circle>
+<circle cx="391.6" cy="330.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101736368: LFC=0.2136, padj=0.9432141586</title></circle>
+<circle cx="471.1" cy="215.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101736473: LFC=1.4637, padj=None</title></circle>
+<circle cx="370.0" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101736580: LFC=-0.1251, padj=0.9985525407</title></circle>
+<circle cx="393.1" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101736678: LFC=0.237, padj=0.9985525407</title></circle>
+<circle cx="423.5" cy="279.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101736783: LFC=0.715, padj=None</title></circle>
+<circle cx="371.7" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101736890: LFC=-0.0987, padj=0.9985525407</title></circle>
+<circle cx="384.2" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101736998: LFC=0.0975, padj=0.9985525407</title></circle>
+<circle cx="372.0" cy="326.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101737114: LFC=-0.095, padj=None</title></circle>
+<circle cx="390.9" cy="328.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101737226: LFC=0.2021, padj=0.9024997917</title></circle>
+<circle cx="359.2" cy="328.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101737333: LFC=-0.2952, padj=0.9098378241</title></circle>
+<circle cx="377.6" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101737437: LFC=-0.0068, padj=0.9986514073</title></circle>
+<circle cx="508.6" cy="228.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101737542: LFC=2.0536, padj=None</title></circle>
+<circle cx="370.2" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101737653: LFC=-0.1225, padj=0.9985525407</title></circle>
+<circle cx="376.7" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101737763: LFC=-0.0205, padj=0.9985525407</title></circle>
+<circle cx="386.2" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101737870: LFC=0.1283, padj=0.9985525407</title></circle>
+<circle cx="381.7" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101737979: LFC=0.0577, padj=0.9985525407</title></circle>
+<circle cx="375.3" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101738089: LFC=-0.0429, padj=0.9985525407</title></circle>
+<circle cx="369.7" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101738192: LFC=-0.1308, padj=0.9985525407</title></circle>
+<circle cx="385.7" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101738297: LFC=0.1207, padj=0.9985525407</title></circle>
+<circle cx="373.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101738406: LFC=-0.0702, padj=0.9985525407</title></circle>
+<circle cx="371.1" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101738511: LFC=-0.1086, padj=0.9985525407</title></circle>
+<circle cx="386.5" cy="330.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101738621: LFC=0.1344, padj=None</title></circle>
+<circle cx="364.0" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101738727: LFC=-0.2194, padj=0.9985525407</title></circle>
+<circle cx="377.3" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101738835: LFC=-0.0117, padj=0.9985525407</title></circle>
+<circle cx="373.0" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101738943: LFC=-0.0783, padj=0.9985525407</title></circle>
+<circle cx="382.3" cy="327.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101739051: LFC=0.0682, padj=None</title></circle>
+<circle cx="322.6" cy="279.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101739162: LFC=-0.8712, padj=None</title></circle>
+<circle cx="388.2" cy="331.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101739273: LFC=0.161, padj=0.9764055631</title></circle>
+<circle cx="474.8" cy="217.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101739377: LFC=1.5213, padj=None</title></circle>
+<circle cx="345.2" cy="330.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101739483: LFC=-0.5155, padj=0.9592261316</title></circle>
+<circle cx="352.5" cy="314.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101739591: LFC=-0.4014, padj=0.5879117065</title></circle>
+<circle cx="369.7" cy="331.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101739689: LFC=-0.1304, padj=0.9807480925</title></circle>
+<circle cx="376.9" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101739798: LFC=-0.0177, padj=0.9985525407</title></circle>
+<circle cx="376.9" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101739908: LFC=-0.0178, padj=0.9985525407</title></circle>
+<circle cx="422.3" cy="325.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101740012: LFC=0.6971, padj=0.820879781</title></circle>
+<circle cx="379.0" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101740113: LFC=0.0155, padj=0.9985525407</title></circle>
+<circle cx="360.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101740217: LFC=-0.2752, padj=0.9985525407</title></circle>
+<circle cx="478.4" cy="230.5" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>101740228: LFC=1.5782, padj=0.04802639032</title></circle>
+<circle cx="376.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101740322: LFC=-0.0234, padj=0.9985525407</title></circle>
+<circle cx="370.6" cy="311.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101740433: LFC=-0.1157, padj=None</title></circle>
+<circle cx="367.7" cy="330.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101740538: LFC=-0.1622, padj=0.9665609833</title></circle>
+<circle cx="489.9" cy="174.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101740646: LFC=1.7602, padj=None</title></circle>
+<circle cx="371.2" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101740753: LFC=-0.1069, padj=0.9985525407</title></circle>
+<circle cx="364.7" cy="326.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101740859: LFC=-0.2097, padj=0.85909007</title></circle>
+<circle cx="364.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101740966: LFC=-0.2129, padj=0.9985525407</title></circle>
+<circle cx="471.1" cy="215.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101741073: LFC=1.4637, padj=None</title></circle>
+<circle cx="429.5" cy="305.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101741180: LFC=0.8094, padj=0.4546366787</title></circle>
+<circle cx="368.0" cy="330.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101741287: LFC=-0.1567, padj=0.9592261316</title></circle>
+<circle cx="363.6" cy="325.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101741395: LFC=-0.2258, padj=0.8212084892</title></circle>
+<circle cx="387.7" cy="331.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101741504: LFC=0.1524, padj=0.9928069169</title></circle>
+<circle cx="378.0" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101741605: LFC=0.0, padj=None</title></circle>
+<circle cx="429.3" cy="304.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101741720: LFC=0.8069, padj=0.4356323698</title></circle>
+<circle cx="356.4" cy="330.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101741824: LFC=-0.3402, padj=0.9420116851</title></circle>
+<circle cx="348.6" cy="330.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101741934: LFC=-0.4626, padj=0.9665609833</title></circle>
+<circle cx="383.3" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101742044: LFC=0.0832, padj=0.9985525407</title></circle>
+<circle cx="394.9" cy="297.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101742153: LFC=0.2662, padj=None</title></circle>
+<circle cx="398.3" cy="325.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101742258: LFC=0.3198, padj=None</title></circle>
+<circle cx="377.9" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101742359: LFC=-0.0015, padj=0.9985525407</title></circle>
+<circle cx="396.5" cy="294.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101742463: LFC=0.2909, padj=None</title></circle>
+<circle cx="377.8" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101742564: LFC=-0.0025, padj=0.9985525407</title></circle>
+<circle cx="364.5" cy="330.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101742669: LFC=-0.2129, padj=0.9592261316</title></circle>
+<circle cx="380.0" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101742784: LFC=0.0319, padj=0.9985525407</title></circle>
+<circle cx="372.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101742897: LFC=-0.0868, padj=0.9985525407</title></circle>
+<circle cx="462.6" cy="224.7" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>101742927: LFC=1.3307, padj=0.04038302762</title></circle>
+<circle cx="380.4" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101743003: LFC=0.037, padj=0.9985525407</title></circle>
+<circle cx="380.6" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101743111: LFC=0.0403, padj=0.9985525407</title></circle>
+<circle cx="351.0" cy="330.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101743222: LFC=-0.4253, padj=0.9592261316</title></circle>
+<circle cx="374.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101743327: LFC=-0.0547, padj=0.9985525407</title></circle>
+<circle cx="402.4" cy="328.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101743429: LFC=0.383, padj=0.8977664546</title></circle>
+<circle cx="436.9" cy="291.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101743535: LFC=0.9259, padj=0.2972409048</title></circle>
+<circle cx="369.5" cy="331.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101743642: LFC=-0.1336, padj=0.9757930341</title></circle>
+<circle cx="391.5" cy="330.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101743748: LFC=0.2123, padj=0.9669889985</title></circle>
+<circle cx="471.0" cy="278.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101743859: LFC=1.4626, padj=None</title></circle>
+<circle cx="378.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101743970: LFC=0.0073, padj=0.9985525407</title></circle>
+<circle cx="403.5" cy="322.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101744083: LFC=0.4007, padj=None</title></circle>
+<circle cx="388.6" cy="330.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101744192: LFC=0.1673, padj=0.9592261316</title></circle>
+<circle cx="572.0" cy="125.6" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>101744252: LFC=3.0504, padj=0.00208721558</title></circle>
+<circle cx="369.7" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101744304: LFC=-0.1311, padj=0.9985525407</title></circle>
+<circle cx="378.1" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101744409: LFC=0.001, padj=0.9985525407</title></circle>
+<circle cx="377.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101744522: LFC=-0.008, padj=0.9985525407</title></circle>
+<circle cx="387.5" cy="331.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101744622: LFC=0.1501, padj=0.985621349</title></circle>
+<circle cx="378.6" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101744735: LFC=0.0099, padj=0.9985525407</title></circle>
+<circle cx="394.3" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101744837: LFC=0.2558, padj=0.9985525407</title></circle>
+<circle cx="393.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101744942: LFC=0.2438, padj=0.9985525407</title></circle>
+<circle cx="404.1" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101745053: LFC=0.4107, padj=0.9985525407</title></circle>
+<circle cx="369.0" cy="331.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101745160: LFC=-0.1417, padj=0.991118333</title></circle>
+<circle cx="375.9" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101745271: LFC=-0.0326, padj=0.9985525407</title></circle>
+<circle cx="373.8" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101745374: LFC=-0.0663, padj=0.9985525407</title></circle>
+<circle cx="382.0" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101745480: LFC=0.0631, padj=0.9985525407</title></circle>
+<circle cx="346.1" cy="331.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101745591: LFC=-0.5013, padj=0.9928069169</title></circle>
+<circle cx="376.3" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101745692: LFC=-0.0275, padj=0.9985525407</title></circle>
+<circle cx="375.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101745799: LFC=-0.0387, padj=0.9985525407</title></circle>
+<circle cx="405.7" cy="314.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101745915: LFC=0.4355, padj=0.5879117065</title></circle>
+<circle cx="366.0" cy="328.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101746025: LFC=-0.1886, padj=0.8977664546</title></circle>
+<circle cx="401.3" cy="327.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101746134: LFC=0.3663, padj=None</title></circle>
+<circle cx="379.0" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101746239: LFC=0.0156, padj=0.9985525407</title></circle>
+<circle cx="367.7" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101746347: LFC=-0.1622, padj=0.9985525407</title></circle>
+<circle cx="378.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101746460: LFC=0.0076, padj=0.9985525407</title></circle>
+<circle cx="376.3" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101746567: LFC=-0.0265, padj=0.9985525407</title></circle>
+<circle cx="383.7" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101746677: LFC=0.0895, padj=0.9985525407</title></circle>
+<circle cx="374.8" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101746784: LFC=-0.0499, padj=0.9985525407</title></circle>
+<circle cx="374.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101746890: LFC=-0.0543, padj=0.9985525407</title></circle>
+<circle cx="472.8" cy="175.9" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>101746937: LFC=1.4912, padj=0.009397010428</title></circle>
+<circle cx="417.7" cy="328.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101746993: LFC=0.6241, padj=0.8869265463</title></circle>
+<circle cx="361.3" cy="329.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101747096: LFC=-0.2626, padj=0.9281818057</title></circle>
+<circle cx="369.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101747206: LFC=-0.1336, padj=0.9985525407</title></circle>
+<circle cx="378.0" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>102464393: LFC=0.0, padj=None</title></circle>
+<circle cx="408.6" cy="319.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>102464529: LFC=0.4814, padj=None</title></circle>
+<circle cx="363.7" cy="331.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>102465923: LFC=-0.2251, padj=0.9772068038</title></circle>
+<circle cx="347.8" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>102466391: LFC=-0.4745, padj=0.9985525407</title></circle>
+<circle cx="360.8" cy="331.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105841273: LFC=-0.2711, padj=0.9897432685</title></circle>
+<circle cx="423.5" cy="279.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105841424: LFC=0.715, padj=None</title></circle>
+<circle cx="436.3" cy="172.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105841554: LFC=0.9171, padj=None</title></circle>
+<circle cx="370.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105841689: LFC=-0.1172, padj=0.9985525407</title></circle>
+<circle cx="453.7" cy="278.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105841826: LFC=1.191, padj=None</title></circle>
+<circle cx="394.9" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105841964: LFC=0.2662, padj=0.9985525407</title></circle>
+<circle cx="409.7" cy="331.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105842094: LFC=0.498, padj=0.991118333</title></circle>
+<circle cx="378.0" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105842236: LFC=0.0, padj=None</title></circle>
+<circle cx="434.9" cy="330.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105842370: LFC=0.894, padj=0.9592261316</title></circle>
+<circle cx="378.0" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105842504: LFC=0.0, padj=None</title></circle>
+<circle cx="369.2" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105842632: LFC=-0.1379, padj=0.9985525407</title></circle>
+<circle cx="306.4" cy="317.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105842763: LFC=-1.1263, padj=None</title></circle>
+<circle cx="345.5" cy="304.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105842883: LFC=-0.5114, padj=0.4337357361</title></circle>
+<circle cx="361.8" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105843011: LFC=-0.2546, padj=0.9985525407</title></circle>
+<circle cx="368.2" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110384783: LFC=-0.1539, padj=0.9985525407</title></circle>
+<circle cx="451.5" cy="210.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110384901: LFC=1.155, padj=None</title></circle>
+<circle cx="382.4" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110385009: LFC=0.069, padj=0.9985525407</title></circle>
+<circle cx="363.0" cy="330.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110385111: LFC=-0.2359, padj=0.9665609833</title></circle>
+<circle cx="371.1" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110385229: LFC=-0.1089, padj=0.9985525407</title></circle>
+<circle cx="449.3" cy="278.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110385337: LFC=1.1209, padj=None</title></circle>
+<circle cx="488.8" cy="207.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110385457: LFC=1.7422, padj=None</title></circle>
+<circle cx="446.2" cy="321.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110385552: LFC=1.0721, padj=None</title></circle>
+<circle cx="340.9" cy="292.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110385676: LFC=-0.5837, padj=None</title></circle>
+<circle cx="368.2" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110385793: LFC=-0.1539, padj=0.9985525407</title></circle>
+<circle cx="333.1" cy="279.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110385898: LFC=-0.7057, padj=None</title></circle>
+<circle cx="387.3" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110386014: LFC=0.1456, padj=0.9985525407</title></circle>
+<circle cx="375.4" cy="330.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110386133: LFC=-0.0409, padj=None</title></circle>
+<circle cx="287.7" cy="151.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110386238: LFC=-1.4204, padj=None</title></circle>
+<circle cx="420.4" cy="280.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110386368: LFC=0.6667, padj=None</title></circle>
+<circle cx="378.0" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110386518: LFC=0.0, padj=None</title></circle>
+<circle cx="262.4" cy="278.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110386638: LFC=-1.8171, padj=None</title></circle>
+<circle cx="378.0" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110386749: LFC=0.0, padj=None</title></circle>
+<circle cx="294.3" cy="278.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110386861: LFC=-1.3156, padj=None</title></circle>
+<circle cx="377.8" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>692386: LFC=-0.0034, padj=0.9985525407</title></circle>
+<circle cx="367.6" cy="330.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>692487: LFC=-0.1641, padj=0.9592261316</title></circle>
+<circle cx="375.4" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>692585: LFC=-0.0409, padj=0.9985525407</title></circle>
+<circle cx="456.7" cy="322.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>692685: LFC=1.2373, padj=0.7581050529</title></circle>
+<circle cx="378.6" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>692786: LFC=0.01, padj=0.9985525407</title></circle>
+<circle cx="377.2" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>692882: LFC=-0.0127, padj=0.9985525407</title></circle>
+<circle cx="378.7" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>692976: LFC=0.0117, padj=0.9985525407</title></circle>
+<circle cx="374.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>693080: LFC=-0.0543, padj=0.9985525407</title></circle>
+<circle cx="377.9" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>732910: LFC=-0.002, padj=0.9985525407</title></circle>
+<circle cx="383.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>733003: LFC=0.086, padj=0.9985525407</title></circle>
+<circle cx="374.8" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>733101: LFC=-0.0499, padj=0.9985525407</title></circle>
+<circle cx="333.1" cy="279.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>778491: LFC=-0.7057, padj=None</title></circle>
+<circle cx="392.5" cy="328.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1035: LFC=0.2278, padj=0.9110923742</title></circle>
+<circle cx="378.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1119: LFC=0.0075, padj=0.9985525407</title></circle>
+<circle cx="366.4" cy="331.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1202: LFC=-0.1817, padj=0.9897432685</title></circle>
+<circle cx="358.9" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1287: LFC=-0.3004, padj=0.9985525407</title></circle>
+<circle cx="375.8" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1370: LFC=-0.0347, padj=0.9985525407</title></circle>
+<circle cx="396.6" cy="330.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1454: LFC=0.2923, padj=0.9630667206</title></circle>
+<circle cx="395.1" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1538: LFC=0.2685, padj=0.9985525407</title></circle>
+<circle cx="401.5" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1621: LFC=0.3702, padj=0.9985525407</title></circle>
+<circle cx="342.9" cy="305.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1705: LFC=-0.5523, padj=0.4546366787</title></circle>
+<circle cx="356.9" cy="328.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.179: LFC=-0.332, padj=0.8869265463</title></circle>
+<circle cx="373.9" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1873: LFC=-0.0649, padj=0.9985525407</title></circle>
+<circle cx="383.9" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1957: LFC=0.0925, padj=0.9985525407</title></circle>
+<circle cx="375.6" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.204: LFC=-0.0385, padj=0.9985525407</title></circle>
+<circle cx="341.0" cy="330.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.265: LFC=-0.5814, padj=0.9665609833</title></circle>
+<circle cx="355.9" cy="330.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.349: LFC=-0.3467, padj=0.9592261316</title></circle>
+<circle cx="441.4" cy="305.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.432: LFC=0.9969, padj=0.4546366787</title></circle>
+<circle cx="377.3" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.516: LFC=-0.011, padj=0.9985525407</title></circle>
+<circle cx="364.4" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.60: LFC=-0.2144, padj=0.9985525407</title></circle>
+<circle cx="347.1" cy="327.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.684: LFC=-0.4866, padj=0.8734049805</title></circle>
+<circle cx="384.1" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.768: LFC=0.0953, padj=0.9985525407</title></circle>
+<circle cx="378.0" cy="332.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.851: LFC=0.0, padj=None</title></circle>
+<circle cx="401.6" cy="328.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.935: LFC=0.3708, padj=0.9077694787</title></circle>
+<circle cx="503.0" cy="166.7" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>rna26367: LFC=1.9653, padj=0.007139724776</title></circle>
+<text x="378.0" y="370" text-anchor="middle" font-size="13" fill="#172b40">log2FoldChange (range ±5.0)</text>
+<text x="16" y="178.0" transform="rotate(-90 16 178.0)" text-anchor="middle" font-size="13" fill="#172b40">-log10(padj)</text>
+</svg></section>
+<section><h2>MA Plot (UP=red, DOWN=blue, NS=gray)</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" aria-label="MA plot">
+<rect x="60" y="24" width="636" height="308" fill="#fbfcfe" stroke="#ccd6e0"/>
+<line x1="60" x2="696" y1="178.0" y2="178.0" stroke="#475569" stroke-width="1"/>
+<line x1="60" x2="696" y1="216.5" y2="216.5" stroke="#64748b" stroke-dasharray="5 4"/>
+<line x1="60" x2="696" y1="139.5" y2="139.5" stroke="#64748b" stroke-dasharray="5 4"/>
+<circle cx="459.6" cy="171.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100033384: baseMean=367.1123, LFC=0.1782, padj=0.9432141586</title></circle>
+<circle cx="461.4" cy="172.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100101214: baseMean=377.4508, LFC=0.1539, padj=0.9630667206</title></circle>
+<circle cx="684.6" cy="37.4" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>100124425: baseMean=10267.7892, LFC=3.6527, padj=0.001680204347</title></circle>
+<circle cx="696.0" cy="178.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100127127: baseMean=12143.7087, LFC=-0.0072, padj=0.9985525407</title></circle>
+<circle cx="514.6" cy="179.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100145906: baseMean=829.323, LFC=-0.0448, padj=0.9985525407</title></circle>
+<circle cx="165.2" cy="134.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100174937: baseMean=3.7392, LFC=1.1388, padj=None</title></circle>
+<circle cx="359.6" cy="178.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100272001: baseMean=82.9231, LFC=-0.0035, padj=0.9985525407</title></circle>
+<circle cx="506.9" cy="177.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100307010: baseMean=740.1206, LFC=0.0271, padj=0.9985525407</title></circle>
+<circle cx="77.4" cy="134.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100379365: baseMean=0.2927, LFC=1.1182, padj=None</title></circle>
+<circle cx="439.0" cy="181.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100379468: baseMean=270.4449, LFC=-0.086, padj=0.9985525407</title></circle>
+<circle cx="323.9" cy="193.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100500753: baseMean=48.4896, LFC=-0.3925, padj=0.9665609833</title></circle>
+<circle cx="522.2" cy="172.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100862755: baseMean=928.4512, LFC=0.1336, padj=0.9985525407</title></circle>
+<circle cx="254.6" cy="169.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>100884166: baseMean=16.7712, LFC=0.2306, padj=0.9985525407</title></circle>
+<circle cx="142.7" cy="176.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101735403: baseMean=2.3954, LFC=0.0311, padj=None</title></circle>
+<circle cx="636.0" cy="178.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101735512: baseMean=5001.1742, LFC=-0.0094, padj=0.9985525407</title></circle>
+<circle cx="608.2" cy="181.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101735618: baseMean=3313.1381, LFC=-0.1022, padj=0.9985525407</title></circle>
+<circle cx="125.4" cy="169.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101735720: baseMean=1.6309, LFC=0.2121, padj=None</title></circle>
+<circle cx="206.6" cy="177.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101735828: baseMean=7.7343, LFC=0.0102, padj=0.9985525407</title></circle>
+<circle cx="469.0" cy="173.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101735938: baseMean=422.2054, LFC=0.1063, padj=0.9985525407</title></circle>
+<circle cx="577.2" cy="178.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101736043: baseMean=2096.6339, LFC=-0.0011, padj=0.9985525407</title></circle>
+<circle cx="521.1" cy="171.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101736144: baseMean=912.9391, LFC=0.17, padj=0.9232569178</title></circle>
+<circle cx="151.2" cy="89.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101736255: baseMean=2.8505, LFC=2.3001, padj=None</title></circle>
+<circle cx="356.7" cy="169.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101736368: baseMean=79.491, LFC=0.2136, padj=0.9432141586</title></circle>
+<circle cx="84.6" cy="121.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101736473: baseMean=0.4395, LFC=1.4637, padj=None</title></circle>
+<circle cx="513.5" cy="182.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101736580: baseMean=816.6425, LFC=-0.1251, padj=0.9985525407</title></circle>
+<circle cx="329.2" cy="168.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101736678: baseMean=52.5181, LFC=0.237, padj=0.9985525407</title></circle>
+<circle cx="70.1" cy="150.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101736783: baseMean=0.1604, LFC=0.715, padj=None</title></circle>
+<circle cx="418.3" cy="181.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101736890: baseMean=198.8528, LFC=-0.0987, padj=0.9985525407</title></circle>
+<circle cx="513.8" cy="174.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101736998: baseMean=819.733, LFC=0.0975, padj=0.9985525407</title></circle>
+<circle cx="116.8" cy="181.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101737114: baseMean=1.3157, LFC=-0.095, padj=None</title></circle>
+<circle cx="468.2" cy="170.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101737226: baseMean=417.2455, LFC=0.2021, padj=0.9024997917</title></circle>
+<circle cx="260.8" cy="189.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101737333: baseMean=18.4714, LFC=-0.2952, padj=0.9098378241</title></circle>
+<circle cx="505.0" cy="178.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101737437: baseMean=719.2569, LFC=-0.0068, padj=0.9986514073</title></circle>
+<circle cx="99.3" cy="98.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101737542: baseMean=0.7879, LFC=2.0536, padj=None</title></circle>
+<circle cx="463.6" cy="182.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101737653: baseMean=389.8029, LFC=-0.1225, padj=0.9985525407</title></circle>
+<circle cx="605.4" cy="178.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101737763: baseMean=3180.1879, LFC=-0.0205, padj=0.9985525407</title></circle>
+<circle cx="310.6" cy="173.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101737870: baseMean=39.697, LFC=0.1283, padj=0.9985525407</title></circle>
+<circle cx="549.4" cy="175.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101737979: baseMean=1389.6482, LFC=0.0577, padj=0.9985525407</title></circle>
+<circle cx="527.1" cy="179.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101738089: baseMean=998.6604, LFC=-0.0429, padj=0.9985525407</title></circle>
+<circle cx="347.4" cy="183.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101738192: baseMean=69.1427, LFC=-0.1308, padj=0.9985525407</title></circle>
+<circle cx="402.9" cy="173.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101738297: baseMean=158.3587, LFC=0.1207, padj=0.9985525407</title></circle>
+<circle cx="205.2" cy="180.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101738406: baseMean=7.5624, LFC=-0.0702, padj=0.9985525407</title></circle>
+<circle cx="602.0" cy="182.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101738511: baseMean=3024.2716, LFC=-0.1086, padj=0.9985525407</title></circle>
+<circle cx="177.3" cy="172.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101738621: baseMean=4.668, LFC=0.1344, padj=None</title></circle>
+<circle cx="266.3" cy="186.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101738727: baseMean=20.1367, LFC=-0.2194, padj=0.9985525407</title></circle>
+<circle cx="522.1" cy="178.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101738835: baseMean=927.7125, LFC=-0.0117, padj=0.9985525407</title></circle>
+<circle cx="423.5" cy="181.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101738943: baseMean=214.8257, LFC=-0.0783, padj=0.9985525407</title></circle>
+<circle cx="173.6" cy="175.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101739051: baseMean=4.3685, LFC=0.0682, padj=None</title></circle>
+<circle cx="72.7" cy="211.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101739162: baseMean=0.2073, LFC=-0.8712, padj=None</title></circle>
+<circle cx="454.9" cy="171.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101739273: baseMean=342.5248, LFC=0.161, padj=0.9764055631</title></circle>
+<circle cx="85.9" cy="119.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101739377: baseMean=0.4676, LFC=1.5213, padj=None</title></circle>
+<circle cx="219.1" cy="197.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101739483: baseMean=9.5086, LFC=-0.5155, padj=0.9592261316</title></circle>
+<circle cx="313.4" cy="193.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101739591: baseMean=41.3823, LFC=-0.4014, padj=0.5879117065</title></circle>
+<circle cx="502.6" cy="183.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101739689: baseMean=694.5515, LFC=-0.1304, padj=0.9807480925</title></circle>
+<circle cx="548.5" cy="178.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101739798: baseMean=1370.0776, LFC=-0.0177, padj=0.9985525407</title></circle>
+<circle cx="672.1" cy="178.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101739908: baseMean=8532.1628, LFC=-0.0178, padj=0.9985525407</title></circle>
+<circle cx="225.6" cy="151.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101740012: baseMean=10.5759, LFC=0.6971, padj=0.820879781</title></circle>
+<circle cx="466.3" cy="177.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101740113: baseMean=405.6767, LFC=0.0155, padj=0.9985525407</title></circle>
+<circle cx="320.5" cy="188.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101740217: baseMean=46.1233, LFC=-0.2752, padj=0.9985525407</title></circle>
+<circle cx="513.6" cy="117.2" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>101740228: baseMean=816.9959, LFC=1.5782, padj=0.04802639032</title></circle>
+<circle cx="449.9" cy="178.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101740322: baseMean=318.2512, LFC=-0.0234, padj=0.9985525407</title></circle>
+<circle cx="171.0" cy="182.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101740433: baseMean=4.1654, LFC=-0.1157, padj=None</title></circle>
+<circle cx="410.1" cy="184.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101740538: baseMean=176.224, LFC=-0.1622, padj=0.9665609833</title></circle>
+<circle cx="119.6" cy="110.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101740646: baseMean=1.4135, LFC=1.7602, padj=None</title></circle>
+<circle cx="427.0" cy="182.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101740753: baseMean=226.3148, LFC=-0.1069, padj=0.9985525407</title></circle>
+<circle cx="518.3" cy="186.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101740859: baseMean=876.7914, LFC=-0.2097, padj=0.85909007</title></circle>
+<circle cx="463.6" cy="186.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101740966: baseMean=389.7457, LFC=-0.2129, padj=0.9985525407</title></circle>
+<circle cx="84.6" cy="121.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101741073: baseMean=0.4395, LFC=1.4637, padj=None</title></circle>
+<circle cx="187.1" cy="146.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101741180: baseMean=5.5493, LFC=0.8094, padj=0.4546366787</title></circle>
+<circle cx="621.8" cy="184.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101741287: baseMean=4052.079, LFC=-0.1567, padj=0.9592261316</title></circle>
+<circle cx="504.5" cy="186.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101741395: baseMean=714.5046, LFC=-0.2258, padj=0.8212084892</title></circle>
+<circle cx="465.0" cy="172.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101741504: baseMean=397.7062, LFC=0.1524, padj=0.9928069169</title></circle>
+<circle cx="60.0" cy="178.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101741605: baseMean=0.0, LFC=0.0, padj=None</title></circle>
+<circle cx="279.8" cy="146.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101741720: baseMean=24.8083, LFC=0.8069, padj=0.4356323698</title></circle>
+<circle cx="246.7" cy="191.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101741824: baseMean=14.8126, LFC=-0.3402, padj=0.9420116851</title></circle>
+<circle cx="273.0" cy="195.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101741934: baseMean=22.3314, LFC=-0.4626, padj=0.9665609833</title></circle>
+<circle cx="594.6" cy="174.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101742044: baseMean=2711.0773, LFC=0.0832, padj=0.9985525407</title></circle>
+<circle cx="179.9" cy="167.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101742153: baseMean=4.8907, LFC=0.2662, padj=None</title></circle>
+<circle cx="88.7" cy="165.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101742258: baseMean=0.528, LFC=0.3198, padj=None</title></circle>
+<circle cx="576.0" cy="178.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101742359: baseMean=2058.1285, LFC=-0.0015, padj=0.9985525407</title></circle>
+<circle cx="176.6" cy="166.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101742463: baseMean=4.6069, LFC=0.2909, padj=None</title></circle>
+<circle cx="194.8" cy="178.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101742564: baseMean=6.3348, LFC=-0.0025, padj=0.9985525407</title></circle>
+<circle cx="350.6" cy="186.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101742669: baseMean=72.489, LFC=-0.2129, padj=0.9592261316</title></circle>
+<circle cx="441.2" cy="176.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101742784: baseMean=279.5087, LFC=0.0319, padj=0.9985525407</title></circle>
+<circle cx="346.2" cy="181.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101742897: baseMean=67.8207, LFC=-0.0868, padj=0.9985525407</title></circle>
+<circle cx="317.7" cy="126.8" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>101742927: baseMean=44.1925, LFC=1.3307, padj=0.04038302762</title></circle>
+<circle cx="446.0" cy="176.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101743003: baseMean=300.143, LFC=0.037, padj=0.9985525407</title></circle>
+<circle cx="521.6" cy="176.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101743111: baseMean=920.9708, LFC=0.0403, padj=0.9985525407</title></circle>
+<circle cx="569.8" cy="194.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101743222: baseMean=1877.0576, LFC=-0.4253, padj=0.9592261316</title></circle>
+<circle cx="444.8" cy="180.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101743327: baseMean=294.9604, LFC=-0.0547, padj=0.9985525407</title></circle>
+<circle cx="300.8" cy="163.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101743429: baseMean=34.2077, LFC=0.383, padj=0.8977664546</title></circle>
+<circle cx="278.4" cy="142.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101743535: baseMean=24.2808, LFC=0.9259, padj=0.2972409048</title></circle>
+<circle cx="566.4" cy="183.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101743642: baseMean=1785.5453, LFC=-0.1336, padj=0.9757930341</title></circle>
+<circle cx="251.5" cy="169.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101743748: baseMean=15.9687, LFC=0.2123, padj=0.9669889985</title></circle>
+<circle cx="84.6" cy="121.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101743859: baseMean=0.439, LFC=1.4626, padj=None</title></circle>
+<circle cx="530.5" cy="177.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101743970: baseMean=1050.0845, LFC=0.0073, padj=0.9985525407</title></circle>
+<circle cx="106.6" cy="162.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101744083: baseMean=0.9928, LFC=0.4007, padj=None</title></circle>
+<circle cx="450.8" cy="171.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101744192: baseMean=322.3349, LFC=0.1673, padj=0.9592261316</title></circle>
+<circle cx="268.5" cy="60.6" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>101744252: baseMean=20.8256, LFC=3.0504, padj=0.00208721558</title></circle>
+<circle cx="512.2" cy="183.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101744304: baseMean=801.0865, LFC=-0.1311, padj=0.9985525407</title></circle>
+<circle cx="317.6" cy="178.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101744409: baseMean=44.1191, LFC=0.001, padj=0.9985525407</title></circle>
+<circle cx="204.8" cy="178.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101744522: baseMean=7.5139, LFC=-0.008, padj=0.9985525407</title></circle>
+<circle cx="422.7" cy="172.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101744622: baseMean=212.5391, LFC=0.1501, padj=0.985621349</title></circle>
+<circle cx="352.3" cy="177.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101744735: baseMean=74.4038, LFC=0.0099, padj=0.9985525407</title></circle>
+<circle cx="333.7" cy="168.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101744837: baseMean=56.2588, LFC=0.2558, padj=0.9985525407</title></circle>
+<circle cx="501.7" cy="168.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101744942: baseMean=685.7644, LFC=0.2438, padj=0.9985525407</title></circle>
+<circle cx="222.8" cy="162.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101745053: baseMean=10.1023, LFC=0.4107, padj=0.9985525407</title></circle>
+<circle cx="436.8" cy="183.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101745160: baseMean=261.9522, LFC=-0.1417, padj=0.991118333</title></circle>
+<circle cx="558.0" cy="179.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101745271: baseMean=1578.1931, LFC=-0.0326, padj=0.9985525407</title></circle>
+<circle cx="603.6" cy="180.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101745374: baseMean=3096.8285, LFC=-0.0663, padj=0.9985525407</title></circle>
+<circle cx="629.7" cy="175.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101745480: baseMean=4552.4233, LFC=0.0631, padj=0.9985525407</title></circle>
+<circle cx="265.8" cy="197.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101745591: baseMean=19.964, LFC=-0.5013, padj=0.9928069169</title></circle>
+<circle cx="646.0" cy="179.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101745692: baseMean=5797.9574, LFC=-0.0275, padj=0.9985525407</title></circle>
+<circle cx="267.9" cy="179.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101745799: baseMean=20.6352, LFC=-0.0387, padj=0.9985525407</title></circle>
+<circle cx="188.8" cy="161.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101745915: baseMean=5.7121, LFC=0.4355, padj=0.5879117065</title></circle>
+<circle cx="516.7" cy="185.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101746025: baseMean=856.4525, LFC=-0.1886, padj=0.8977664546</title></circle>
+<circle cx="145.6" cy="163.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101746134: baseMean=2.5471, LFC=0.3663, padj=None</title></circle>
+<circle cx="554.3" cy="177.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101746239: baseMean=1493.4204, LFC=0.0156, padj=0.9985525407</title></circle>
+<circle cx="502.7" cy="184.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101746347: baseMean=696.1313, LFC=-0.1622, padj=0.9985525407</title></circle>
+<circle cx="592.7" cy="177.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101746460: baseMean=2636.0328, LFC=0.0076, padj=0.9985525407</title></circle>
+<circle cx="551.9" cy="179.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101746567: baseMean=1441.9744, LFC=-0.0265, padj=0.9985525407</title></circle>
+<circle cx="517.8" cy="174.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101746677: baseMean=870.4291, LFC=0.0895, padj=0.9985525407</title></circle>
+<circle cx="559.5" cy="179.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101746784: baseMean=1612.5617, LFC=-0.0499, padj=0.9985525407</title></circle>
+<circle cx="576.5" cy="180.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101746890: baseMean=2073.0646, LFC=-0.0543, padj=0.9985525407</title></circle>
+<circle cx="222.5" cy="120.6" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>101746937: baseMean=10.0573, LFC=1.4912, padj=0.009397010428</title></circle>
+<circle cx="205.8" cy="154.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101746993: baseMean=7.6345, LFC=0.6241, padj=0.8869265463</title></circle>
+<circle cx="506.4" cy="188.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101747096: baseMean=734.9101, LFC=-0.2626, padj=0.9281818057</title></circle>
+<circle cx="430.7" cy="183.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>101747206: baseMean=239.1191, LFC=-0.1336, padj=0.9985525407</title></circle>
+<circle cx="60.0" cy="178.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>102464393: baseMean=0.0, LFC=0.0, padj=None</title></circle>
+<circle cx="121.6" cy="159.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>102464529: baseMean=1.4877, LFC=0.4814, padj=None</title></circle>
+<circle cx="214.6" cy="186.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>102465923: baseMean=8.836, LFC=-0.2251, padj=0.9772068038</title></circle>
+<circle cx="210.1" cy="196.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>102466391: baseMean=8.1974, LFC=-0.4745, padj=0.9985525407</title></circle>
+<circle cx="194.4" cy="188.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105841273: baseMean=6.2928, LFC=-0.2711, padj=0.9897432685</title></circle>
+<circle cx="70.1" cy="150.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105841424: baseMean=0.1604, LFC=0.715, padj=None</title></circle>
+<circle cx="166.1" cy="142.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105841554: baseMean=3.8004, LFC=0.9171, padj=None</title></circle>
+<circle cx="277.8" cy="182.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105841689: baseMean=24.0266, LFC=-0.1172, padj=0.9985525407</title></circle>
+<circle cx="78.8" cy="132.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105841826: baseMean=0.3208, LFC=1.191, padj=None</title></circle>
+<circle cx="246.6" cy="167.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105841964: baseMean=14.7958, LFC=0.2662, padj=0.9985525407</title></circle>
+<circle cx="200.6" cy="158.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105842094: baseMean=6.9956, LFC=0.498, padj=0.991118333</title></circle>
+<circle cx="60.0" cy="178.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105842236: baseMean=0.0, LFC=0.0, padj=None</title></circle>
+<circle cx="188.6" cy="143.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105842370: baseMean=5.6955, LFC=0.894, padj=0.9592261316</title></circle>
+<circle cx="60.0" cy="178.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105842504: baseMean=0.0, LFC=0.0, padj=None</title></circle>
+<circle cx="334.4" cy="183.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105842632: baseMean=56.7925, LFC=-0.1379, padj=0.9985525407</title></circle>
+<circle cx="139.7" cy="221.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105842763: baseMean=2.2516, LFC=-1.1263, padj=None</title></circle>
+<circle cx="450.0" cy="197.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105842883: baseMean=318.703, LFC=-0.5114, padj=0.4337357361</title></circle>
+<circle cx="205.5" cy="187.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>105843011: baseMean=7.5936, LFC=-0.2546, padj=0.9985525407</title></circle>
+<circle cx="337.8" cy="183.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110384783: baseMean=59.7983, LFC=-0.1539, padj=0.9985525407</title></circle>
+<circle cx="78.1" cy="133.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110384901: baseMean=0.3067, LFC=1.155, padj=None</title></circle>
+<circle cx="209.8" cy="175.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110385009: baseMean=8.1675, LFC=0.069, padj=0.9985525407</title></circle>
+<circle cx="370.8" cy="187.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110385111: baseMean=98.1083, LFC=-0.2359, padj=0.9665609833</title></circle>
+<circle cx="318.5" cy="182.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110385229: baseMean=44.7561, LFC=-0.1089, padj=0.9985525407</title></circle>
+<circle cx="77.4" cy="134.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110385337: baseMean=0.2937, LFC=1.1209, padj=None</title></circle>
+<circle cx="91.2" cy="110.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110385457: baseMean=0.5864, LFC=1.7422, padj=None</title></circle>
+<circle cx="165.5" cy="136.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110385552: baseMean=3.7611, LFC=1.0721, padj=None</title></circle>
+<circle cx="88.6" cy="200.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110385676: baseMean=0.5254, LFC=-0.5837, padj=None</title></circle>
+<circle cx="269.8" cy="183.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110385793: baseMean=21.2511, LFC=-0.1539, padj=0.9985525407</title></circle>
+<circle cx="69.9" cy="205.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110385898: baseMean=0.1577, LFC=-0.7057, padj=None</title></circle>
+<circle cx="393.2" cy="172.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110386014: baseMean=137.0171, LFC=0.1456, padj=0.9985525407</title></circle>
+<circle cx="78.0" cy="179.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110386133: baseMean=0.3041, LFC=-0.0409, padj=None</title></circle>
+<circle cx="174.0" cy="232.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110386238: baseMean=4.3957, LFC=-1.4204, padj=None</title></circle>
+<circle cx="69.3" cy="152.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110386368: baseMean=0.1468, LFC=0.6667, padj=None</title></circle>
+<circle cx="60.0" cy="178.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110386518: baseMean=0.0, LFC=0.0, padj=None</title></circle>
+<circle cx="93.1" cy="248.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110386638: baseMean=0.6309, LFC=-1.8171, padj=None</title></circle>
+<circle cx="60.0" cy="178.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110386749: baseMean=0.0, LFC=0.0, padj=None</title></circle>
+<circle cx="81.4" cy="228.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>110386861: baseMean=0.3723, LFC=-1.3156, padj=None</title></circle>
+<circle cx="567.9" cy="178.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>692386: baseMean=1825.7404, LFC=-0.0034, padj=0.9985525407</title></circle>
+<circle cx="635.8" cy="184.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>692487: baseMean=4985.0447, LFC=-0.1641, padj=0.9592261316</title></circle>
+<circle cx="426.3" cy="179.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>692585: baseMean=223.9722, LFC=-0.0409, padj=0.9985525407</title></circle>
+<circle cx="197.0" cy="130.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>692685: baseMean=6.5869, LFC=1.2373, padj=0.7581050529</title></circle>
+<circle cx="641.1" cy="177.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>692786: baseMean=5391.8075, LFC=0.01, padj=0.9985525407</title></circle>
+<circle cx="502.3" cy="178.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>692882: baseMean=691.6102, LFC=-0.0127, padj=0.9985525407</title></circle>
+<circle cx="643.4" cy="177.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>692976: baseMean=5580.7481, LFC=0.0117, padj=0.9985525407</title></circle>
+<circle cx="519.1" cy="180.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>693080: baseMean=887.3786, LFC=-0.0543, padj=0.9985525407</title></circle>
+<circle cx="544.1" cy="178.1" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>732910: baseMean=1283.7235, LFC=-0.002, padj=0.9985525407</title></circle>
+<circle cx="535.2" cy="174.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>733003: baseMean=1125.7195, LFC=0.086, padj=0.9985525407</title></circle>
+<circle cx="633.1" cy="179.9" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>733101: baseMean=4790.2099, LFC=-0.0499, padj=0.9985525407</title></circle>
+<circle cx="69.9" cy="205.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>778491: baseMean=0.1577, LFC=-0.7057, padj=None</title></circle>
+<circle cx="439.9" cy="169.2" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1035: baseMean=274.3125, LFC=0.2278, padj=0.9110923742</title></circle>
+<circle cx="303.2" cy="177.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1119: baseMean=35.4712, LFC=0.0075, padj=0.9985525407</title></circle>
+<circle cx="388.5" cy="185.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1202: baseMean=127.6442, LFC=-0.1817, padj=0.9897432685</title></circle>
+<circle cx="206.6" cy="189.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1287: baseMean=7.7334, LFC=-0.3004, padj=0.9985525407</title></circle>
+<circle cx="346.9" cy="179.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1370: baseMean=68.5629, LFC=-0.0347, padj=0.9985525407</title></circle>
+<circle cx="224.7" cy="166.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1454: baseMean=10.4253, LFC=0.2923, padj=0.9630667206</title></circle>
+<circle cx="204.6" cy="167.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1538: baseMean=7.4827, LFC=0.2685, padj=0.9985525407</title></circle>
+<circle cx="210.9" cy="163.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1621: baseMean=8.3137, LFC=0.3702, padj=0.9985525407</title></circle>
+<circle cx="435.4" cy="199.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1705: baseMean=256.4551, LFC=-0.5523, padj=0.4546366787</title></circle>
+<circle cx="311.4" cy="190.8" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.179: baseMean=40.1746, LFC=-0.332, padj=0.8869265463</title></circle>
+<circle cx="324.4" cy="180.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1873: baseMean=48.9049, LFC=-0.0649, padj=0.9985525407</title></circle>
+<circle cx="251.1" cy="174.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.1957: baseMean=15.8721, LFC=0.0925, padj=0.9985525407</title></circle>
+<circle cx="299.7" cy="179.5" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.204: baseMean=33.6014, LFC=-0.0385, padj=0.9985525407</title></circle>
+<circle cx="188.8" cy="200.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.265: baseMean=5.7203, LFC=-0.5814, padj=0.9665609833</title></circle>
+<circle cx="223.5" cy="191.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.349: baseMean=10.2166, LFC=-0.3467, padj=0.9592261316</title></circle>
+<circle cx="248.7" cy="139.6" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.432: baseMean=15.2789, LFC=0.9969, padj=0.4546366787</title></circle>
+<circle cx="430.6" cy="178.4" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.516: baseMean=238.9901, LFC=-0.011, padj=0.9985525407</title></circle>
+<circle cx="188.2" cy="186.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.60: baseMean=5.6579, LFC=-0.2144, padj=0.9985525407</title></circle>
+<circle cx="221.9" cy="196.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.684: baseMean=9.9659, LFC=-0.4866, padj=0.8734049805</title></circle>
+<circle cx="323.4" cy="174.3" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.768: baseMean=48.1439, LFC=0.0953, padj=0.9985525407</title></circle>
+<circle cx="60.0" cy="178.0" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.851: baseMean=0.0, LFC=0.0, padj=None</title></circle>
+<circle cx="251.1" cy="163.7" r="2.2" fill="#94a3b8" fill-opacity="0.82"><title>novel.935: baseMean=15.8824, LFC=0.3708, padj=0.9077694787</title></circle>
+<circle cx="361.9" cy="102.3" r="3.4" fill="#b91c1c" fill-opacity="0.82"><title>rna26367: baseMean=85.8112, LFC=1.9653, padj=0.007139724776</title></circle>
+<text x="378.0" y="370" text-anchor="middle" font-size="13" fill="#172b40">log10(baseMean + 1)</text>
+<text x="16" y="178.0" transform="rotate(-90 16 178.0)" text-anchor="middle" font-size="13" fill="#172b40">log2FoldChange</text>
+</svg></section>
+<section><h2>Raw P-value Distribution (10 bins)</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" role="img" aria-label="P-value histogram">
+<rect x="54.0" y="52.3" width="56.0" height="129.7" fill="#376fa3"/>
+<text x="82.0" y="206" text-anchor="middle" font-size="11" fill="#172b40">0.0-0.1</text>
+<text x="82.0" y="48.3" text-anchor="middle" font-size="11" fill="#172b40">2275</text>
+<rect x="118.0" y="92.7" width="56.0" height="89.3" fill="#376fa3"/>
+<text x="146.0" y="206" text-anchor="middle" font-size="11" fill="#172b40">0.1-0.2</text>
+<text x="146.0" y="88.7" text-anchor="middle" font-size="11" fill="#172b40">1566</text>
+<rect x="182.0" y="56.4" width="56.0" height="125.6" fill="#376fa3"/>
+<text x="210.0" y="206" text-anchor="middle" font-size="11" fill="#172b40">0.2-0.3</text>
+<text x="210.0" y="52.4" text-anchor="middle" font-size="11" fill="#172b40">2203</text>
+<rect x="246.0" y="97.8" width="56.0" height="84.2" fill="#376fa3"/>
+<text x="274.0" y="206" text-anchor="middle" font-size="11" fill="#172b40">0.3-0.4</text>
+<text x="274.0" y="93.8" text-anchor="middle" font-size="11" fill="#172b40">1477</text>
+<rect x="310.0" y="97.3" width="56.0" height="84.7" fill="#376fa3"/>
+<text x="338.0" y="206" text-anchor="middle" font-size="11" fill="#172b40">0.4-0.5</text>
+<text x="338.0" y="93.3" text-anchor="middle" font-size="11" fill="#172b40">1485</text>
+<rect x="374.0" y="97.6" width="56.0" height="84.4" fill="#376fa3"/>
+<text x="402.0" y="206" text-anchor="middle" font-size="11" fill="#172b40">0.5-0.6</text>
+<text x="402.0" y="93.6" text-anchor="middle" font-size="11" fill="#172b40">1481</text>
+<rect x="438.0" y="95.1" width="56.0" height="86.9" fill="#376fa3"/>
+<text x="466.0" y="206" text-anchor="middle" font-size="11" fill="#172b40">0.6-0.7</text>
+<text x="466.0" y="91.1" text-anchor="middle" font-size="11" fill="#172b40">1524</text>
+<rect x="502.0" y="93.5" width="56.0" height="88.5" fill="#376fa3"/>
+<text x="530.0" y="206" text-anchor="middle" font-size="11" fill="#172b40">0.7-0.8</text>
+<text x="530.0" y="89.5" text-anchor="middle" font-size="11" fill="#172b40">1553</text>
+<rect x="566.0" y="90.3" width="56.0" height="91.7" fill="#376fa3"/>
+<text x="594.0" y="206" text-anchor="middle" font-size="11" fill="#172b40">0.8-0.9</text>
+<text x="594.0" y="86.3" text-anchor="middle" font-size="11" fill="#172b40">1609</text>
+<rect x="630.0" y="18.0" width="56.0" height="164.0" fill="#376fa3"/>
+<text x="658.0" y="206" text-anchor="middle" font-size="11" fill="#172b40">0.9-1.0</text>
+<text x="658.0" y="14.0" text-anchor="middle" font-size="11" fill="#172b40">2877</text>
+</svg></section>
+<section><h2>Top Significant Genes</h2>
+<table><thead><tr><th>Gene ID</th><th>Direction</th><th>log2FoldChange</th><th>padj</th><th>-log10(padj)</th></tr></thead><tbody>
+<tr><td>100124425</td><td>UP</td><td>3.6527</td><td>1.680e-03</td><td>2.7746</td></tr>
+<tr><td>101744252</td><td>UP</td><td>3.0504</td><td>2.087e-03</td><td>2.6804</td></tr>
+<tr><td>rna26367</td><td>UP</td><td>1.9653</td><td>7.140e-03</td><td>2.1463</td></tr>
+<tr><td>101746937</td><td>UP</td><td>1.4912</td><td>9.397e-03</td><td>2.027</td></tr>
+<tr><td>101742927</td><td>UP</td><td>1.3307</td><td>4.038e-02</td><td>1.3938</td></tr>
+<tr><td>101740228</td><td>UP</td><td>1.5782</td><td>4.803e-02</td><td>1.3185</td></tr>
+</tbody></table>
+</section></main></body></html>

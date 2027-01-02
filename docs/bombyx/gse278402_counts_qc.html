@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drylab Count Matrix QC Report</title><style>
+body{font:16px system-ui,sans-serif;margin:2rem;color:#172b40;background:#f4f7fa}
+section{background:white;padding:1rem;margin:1rem 0;border:1px solid #ccd6e0}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccd6e0;padding:.45rem;text-align:left}
+.badge{font-weight:bold;padding:.2rem .4rem;border:2px solid currentColor}
+.PASS{color:#176536}.WARN{color:#805500}.FAIL{color:#ad2020}
+svg{width:100%;max-width:860px;height:auto;display:block}
+</style></head><body><header><h1>Count Matrix QC Audit</h1>
+<section><h2>Cohort: GSE278402</h2>
+<p>Status: <span class="badge PASS">PASS</span> | Genes: 18050</p>
+<p>Reason codes: none</p>
+</section></header><main>
+<section><h2>Library Size (counts)</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 256" role="img" aria-label="Library size">
+<line x1="256.2" x2="256.2" y1="10" y2="246" stroke="#976600" stroke-dasharray="4 3"/>
+<line x1="256.0" x2="256.0" y1="10" y2="246" stroke="#ad2020" stroke-dasharray="4 3"/>
+<text x="8" y="28" font-size="13" fill="#172b40"><title>GSM8545907 (transfected with EGFP-expressing plamisd pSL1180-EGFP)</title>GSM8545907 (transfected with EG…</text><rect x="256" y="14" width="330.5" height="18" fill="#376fa3"/><text x="710" y="28" font-size="13" fill="#172b40">14863370</text>
+<text x="8" y="64" font-size="13" fill="#172b40"><title>GSM8545908 (transfected with EGFP-expressing plamisd pSL1180-EGFP)</title>GSM8545908 (transfected with EG…</text><rect x="256" y="50" width="422.5" height="18" fill="#376fa3"/><text x="710" y="64" font-size="13" fill="#172b40">19001395</text>
+<text x="8" y="100" font-size="13" fill="#172b40"><title>GSM8545909 (transfected with EGFP-expressing plamisd pSL1180-EGFP)</title>GSM8545909 (transfected with EG…</text><rect x="256" y="86" width="348.6" height="18" fill="#376fa3"/><text x="710" y="100" font-size="13" fill="#172b40">15678115</text>
+<text x="8" y="136" font-size="13" fill="#172b40"><title>GSM8545910 (transfected with BmRelishact-expressing plamisd pSL1183-Relishact)</title>GSM8545910 (transfected with Bm…</text><rect x="256" y="122" width="418.8" height="18" fill="#376fa3"/><text x="710" y="136" font-size="13" fill="#172b40">18835073</text>
+<text x="8" y="172" font-size="13" fill="#172b40"><title>GSM8545911 (transfected with BmRelishact-expressing plamisd pSL1183-Relishact)</title>GSM8545911 (transfected with Bm…</text><rect x="256" y="158" width="444.0" height="18" fill="#376fa3"/><text x="710" y="172" font-size="13" fill="#172b40">19967777</text>
+<text x="8" y="208" font-size="13" fill="#172b40"><title>GSM8545912 (transfected with BmRelishact-expressing plamisd pSL1183-Relishact)</title>GSM8545912 (transfected with Bm…</text><rect x="256" y="194" width="429.8" height="18" fill="#376fa3"/><text x="710" y="208" font-size="13" fill="#172b40">19330934</text>
+</svg></section>
+<section><h2>Within-Condition log2(CPM+1) Correlation</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 256" role="img" aria-label="Within-condition correlation">
+<line x1="628.0" x2="628.0" y1="10" y2="246" stroke="#976600" stroke-dasharray="4 3"/>
+<line x1="532.0" x2="532.0" y1="10" y2="246" stroke="#ad2020" stroke-dasharray="4 3"/>
+<text x="8" y="28" font-size="13" fill="#172b40">GSM8545907</text><rect x="220" y="14" width="477.9" height="18" fill="#2f7d4d"/><text x="710" y="28" font-size="13" fill="#172b40">0.9956</text>
+<text x="8" y="64" font-size="13" fill="#172b40">GSM8545908</text><rect x="220" y="50" width="478.5" height="18" fill="#2f7d4d"/><text x="710" y="64" font-size="13" fill="#172b40">0.9969</text>
+<text x="8" y="100" font-size="13" fill="#172b40">GSM8545909</text><rect x="220" y="86" width="478.2" height="18" fill="#2f7d4d"/><text x="710" y="100" font-size="13" fill="#172b40">0.9963</text>
+<text x="8" y="136" font-size="13" fill="#172b40">GSM8545910</text><rect x="220" y="122" width="477.7" height="18" fill="#2f7d4d"/><text x="710" y="136" font-size="13" fill="#172b40">0.9953</text>
+<text x="8" y="172" font-size="13" fill="#172b40">GSM8545911</text><rect x="220" y="158" width="478.4" height="18" fill="#2f7d4d"/><text x="710" y="172" font-size="13" fill="#172b40">0.9967</text>
+<text x="8" y="208" font-size="13" fill="#172b40">GSM8545912</text><rect x="220" y="194" width="478.2" height="18" fill="#2f7d4d"/><text x="710" y="208" font-size="13" fill="#172b40">0.9962</text>
+</svg></section>
+<section><h2>Sample PCA (top-500 variable genes, log2(CPM+1))</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" role="img" aria-label="Sample PCA plot">
+<rect x="72" y="28" width="608" height="320" fill="#fbfcfe" stroke="#ccd6e0"/>
+<line x1="350.0" x2="350.0" y1="28" y2="348" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+<line x1="72" x2="680" y1="202.8" y2="202.8" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+<circle cx="606.3" cy="179.6" r="5.5" fill="#b45309" stroke="#ffffff" stroke-width="1.2"><title>GSM8545907 (transfected with EGFP-expressing plamisd pSL1180-EGFP): PC1=13.94, PC2=1.2862</title></circle>
+<circle cx="339.0" cy="77.4" r="5.5" fill="#b45309" stroke="#ffffff" stroke-width="1.2"><title>GSM8545908 (transfected with EGFP-expressing plamisd pSL1180-EGFP): PC1=-0.5963, PC2=6.9434</title></circle>
+<circle cx="245.3" cy="66.8" r="5.5" fill="#b45309" stroke="#ffffff" stroke-width="1.2"><title>GSM8545909 (transfected with EGFP-expressing plamisd pSL1180-EGFP): PC1=-5.6953, PC2=7.5332</title></circle>
+<circle cx="545.5" cy="304.8" r="5.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"><title>GSM8545910 (transfected with BmRelishact-expressing plamisd pSL1183-Relishact): PC1=10.632, PC2=-5.6477</title></circle>
+<circle cx="218.2" cy="309.2" r="5.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"><title>GSM8545911 (transfected with BmRelishact-expressing plamisd pSL1183-Relishact): PC1=-7.1683, PC2=-5.892</title></circle>
+<circle cx="145.7" cy="279.1" r="5.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"><title>GSM8545912 (transfected with BmRelishact-expressing plamisd pSL1183-Relishact): PC1=-11.1121, PC2=-4.223</title></circle>
+<text x="605.0" y="169.6" text-anchor="start" font-size="10.5" fill="#172b40">GSM8545907</text>
+<text x="347.0" y="67.4" text-anchor="start" font-size="10.5" fill="#172b40">GSM8545908</text>
+<text x="253.3" y="56.8" text-anchor="start" font-size="10.5" fill="#172b40">GSM8545909</text>
+<text x="553.5" y="294.8" text-anchor="start" font-size="10.5" fill="#172b40">GSM8545910</text>
+<text x="226.2" y="299.2" text-anchor="start" font-size="10.5" fill="#172b40">GSM8545911</text>
+<text x="153.7" y="269.1" text-anchor="start" font-size="10.5" fill="#172b40">GSM8545912</text>
+<text x="698" y="42" font-size="12" font-weight="bold" fill="#172b40">Condition</text>
+<circle cx="704" cy="58" r="5" fill="#0f766e"/><text x="716" y="62" font-size="12" fill="#172b40"><title>transfected with BmRelishact-expressing plamisd pSL1183-Relishact</title>transfected with …</text>
+<circle cx="704" cy="80" r="5" fill="#b45309"/><text x="716" y="84" font-size="12" fill="#172b40"><title>transfected with EGFP-expressing plamisd pSL1180-EGFP</title>transfected with …</text>
+<text x="376.0" y="388" text-anchor="middle" font-size="13" fill="#172b40">PC1 (63.09% variance)</text>
+<text x="20" y="188.0" transform="rotate(-90 20 188.0)" text-anchor="middle" font-size="13" fill="#172b40">PC2 (23.41% variance)</text>
+</svg></section>
+<section><h2>Sample Correlation Heatmap (log2(CPM+1) Pearson r)</h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 476 374" role="img" aria-label="Sample correlation heatmap">
+<text x="142.0" y="76" transform="rotate(-35 142.0 76)" text-anchor="start" font-size="11" fill="#172b40"><title>GSM8545907</title>GSM8545907</text>
+<text x="112" y="112.0" text-anchor="end" font-size="11" fill="#172b40"><title>GSM8545907</title>GSM8545907</text>
+<rect x="120" y="86" width="44" height="44" fill="#0f766e" stroke="#ffffff" stroke-width="1"><title>GSM8545907 vs GSM8545907: r=1.0000</title></rect>
+<text x="142.0" y="112.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="164" y="86" width="44" height="44" fill="#11776f" stroke="#ffffff" stroke-width="1"><title>GSM8545907 vs GSM8545908: r=0.9962</title></rect>
+<text x="186.0" y="112.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="208" y="86" width="44" height="44" fill="#11776f" stroke="#ffffff" stroke-width="1"><title>GSM8545907 vs GSM8545909: r=0.9950</title></rect>
+<text x="230.0" y="112.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.99</text>
+<rect x="252" y="86" width="44" height="44" fill="#10776f" stroke="#ffffff" stroke-width="1"><title>GSM8545907 vs GSM8545910: r=0.9976</title></rect>
+<text x="274.0" y="112.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="296" y="86" width="44" height="44" fill="#11776f" stroke="#ffffff" stroke-width="1"><title>GSM8545907 vs GSM8545911: r=0.9948</title></rect>
+<text x="318.0" y="112.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.99</text>
+<rect x="340" y="86" width="44" height="44" fill="#127870" stroke="#ffffff" stroke-width="1"><title>GSM8545907 vs GSM8545912: r=0.9939</title></rect>
+<text x="362.0" y="112.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.99</text>
+<text x="186.0" y="76" transform="rotate(-35 186.0 76)" text-anchor="start" font-size="11" fill="#172b40"><title>GSM8545908</title>GSM8545908</text>
+<text x="112" y="156.0" text-anchor="end" font-size="11" fill="#172b40"><title>GSM8545908</title>GSM8545908</text>
+<rect x="120" y="130" width="44" height="44" fill="#11776f" stroke="#ffffff" stroke-width="1"><title>GSM8545908 vs GSM8545907: r=0.9962</title></rect>
+<text x="142.0" y="156.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="164" y="130" width="44" height="44" fill="#0f766e" stroke="#ffffff" stroke-width="1"><title>GSM8545908 vs GSM8545908: r=1.0000</title></rect>
+<text x="186.0" y="156.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="208" y="130" width="44" height="44" fill="#10776f" stroke="#ffffff" stroke-width="1"><title>GSM8545908 vs GSM8545909: r=0.9976</title></rect>
+<text x="230.0" y="156.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="252" y="130" width="44" height="44" fill="#11776f" stroke="#ffffff" stroke-width="1"><title>GSM8545908 vs GSM8545910: r=0.9959</title></rect>
+<text x="274.0" y="156.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="296" y="130" width="44" height="44" fill="#10776f" stroke="#ffffff" stroke-width="1"><title>GSM8545908 vs GSM8545911: r=0.9971</title></rect>
+<text x="318.0" y="156.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="340" y="130" width="44" height="44" fill="#10776f" stroke="#ffffff" stroke-width="1"><title>GSM8545908 vs GSM8545912: r=0.9967</title></rect>
+<text x="362.0" y="156.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<text x="230.0" y="76" transform="rotate(-35 230.0 76)" text-anchor="start" font-size="11" fill="#172b40"><title>GSM8545909</title>GSM8545909</text>
+<text x="112" y="200.0" text-anchor="end" font-size="11" fill="#172b40"><title>GSM8545909</title>GSM8545909</text>
+<rect x="120" y="174" width="44" height="44" fill="#11776f" stroke="#ffffff" stroke-width="1"><title>GSM8545909 vs GSM8545907: r=0.9950</title></rect>
+<text x="142.0" y="200.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.99</text>
+<rect x="164" y="174" width="44" height="44" fill="#10776f" stroke="#ffffff" stroke-width="1"><title>GSM8545909 vs GSM8545908: r=0.9976</title></rect>
+<text x="186.0" y="200.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="208" y="174" width="44" height="44" fill="#0f766e" stroke="#ffffff" stroke-width="1"><title>GSM8545909 vs GSM8545909: r=1.0000</title></rect>
+<text x="230.0" y="200.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="252" y="174" width="44" height="44" fill="#11776f" stroke="#ffffff" stroke-width="1"><title>GSM8545909 vs GSM8545910: r=0.9948</title></rect>
+<text x="274.0" y="200.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.99</text>
+<rect x="296" y="174" width="44" height="44" fill="#11776f" stroke="#ffffff" stroke-width="1"><title>GSM8545909 vs GSM8545911: r=0.9966</title></rect>
+<text x="318.0" y="200.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="340" y="174" width="44" height="44" fill="#10776f" stroke="#ffffff" stroke-width="1"><title>GSM8545909 vs GSM8545912: r=0.9971</title></rect>
+<text x="362.0" y="200.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<text x="274.0" y="76" transform="rotate(-35 274.0 76)" text-anchor="start" font-size="11" fill="#172b40"><title>GSM8545910</title>GSM8545910</text>
+<text x="112" y="244.0" text-anchor="end" font-size="11" fill="#172b40"><title>GSM8545910</title>GSM8545910</text>
+<rect x="120" y="218" width="44" height="44" fill="#10776f" stroke="#ffffff" stroke-width="1"><title>GSM8545910 vs GSM8545907: r=0.9976</title></rect>
+<text x="142.0" y="244.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="164" y="218" width="44" height="44" fill="#11776f" stroke="#ffffff" stroke-width="1"><title>GSM8545910 vs GSM8545908: r=0.9959</title></rect>
+<text x="186.0" y="244.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="208" y="218" width="44" height="44" fill="#11776f" stroke="#ffffff" stroke-width="1"><title>GSM8545910 vs GSM8545909: r=0.9948</title></rect>
+<text x="230.0" y="244.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.99</text>
+<rect x="252" y="218" width="44" height="44" fill="#0f766e" stroke="#ffffff" stroke-width="1"><title>GSM8545910 vs GSM8545910: r=1.0000</title></rect>
+<text x="274.0" y="244.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="296" y="218" width="44" height="44" fill="#11776f" stroke="#ffffff" stroke-width="1"><title>GSM8545910 vs GSM8545911: r=0.9958</title></rect>
+<text x="318.0" y="244.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="340" y="218" width="44" height="44" fill="#11776f" stroke="#ffffff" stroke-width="1"><title>GSM8545910 vs GSM8545912: r=0.9948</title></rect>
+<text x="362.0" y="244.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.99</text>
+<text x="318.0" y="76" transform="rotate(-35 318.0 76)" text-anchor="start" font-size="11" fill="#172b40"><title>GSM8545911</title>GSM8545911</text>
+<text x="112" y="288.0" text-anchor="end" font-size="11" fill="#172b40"><title>GSM8545911</title>GSM8545911</text>
+<rect x="120" y="262" width="44" height="44" fill="#11776f" stroke="#ffffff" stroke-width="1"><title>GSM8545911 vs GSM8545907: r=0.9948</title></rect>
+<text x="142.0" y="288.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.99</text>
+<rect x="164" y="262" width="44" height="44" fill="#10776f" stroke="#ffffff" stroke-width="1"><title>GSM8545911 vs GSM8545908: r=0.9971</title></rect>
+<text x="186.0" y="288.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="208" y="262" width="44" height="44" fill="#11776f" stroke="#ffffff" stroke-width="1"><title>GSM8545911 vs GSM8545909: r=0.9966</title></rect>
+<text x="230.0" y="288.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="252" y="262" width="44" height="44" fill="#11776f" stroke="#ffffff" stroke-width="1"><title>GSM8545911 vs GSM8545910: r=0.9958</title></rect>
+<text x="274.0" y="288.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="296" y="262" width="44" height="44" fill="#0f766e" stroke="#ffffff" stroke-width="1"><title>GSM8545911 vs GSM8545911: r=1.0000</title></rect>
+<text x="318.0" y="288.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="340" y="262" width="44" height="44" fill="#10776f" stroke="#ffffff" stroke-width="1"><title>GSM8545911 vs GSM8545912: r=0.9977</title></rect>
+<text x="362.0" y="288.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<text x="362.0" y="76" transform="rotate(-35 362.0 76)" text-anchor="start" font-size="11" fill="#172b40"><title>GSM8545912</title>GSM8545912</text>
+<text x="112" y="332.0" text-anchor="end" font-size="11" fill="#172b40"><title>GSM8545912</title>GSM8545912</text>
+<rect x="120" y="306" width="44" height="44" fill="#127870" stroke="#ffffff" stroke-width="1"><title>GSM8545912 vs GSM8545907: r=0.9939</title></rect>
+<text x="142.0" y="332.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.99</text>
+<rect x="164" y="306" width="44" height="44" fill="#10776f" stroke="#ffffff" stroke-width="1"><title>GSM8545912 vs GSM8545908: r=0.9967</title></rect>
+<text x="186.0" y="332.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="208" y="306" width="44" height="44" fill="#10776f" stroke="#ffffff" stroke-width="1"><title>GSM8545912 vs GSM8545909: r=0.9971</title></rect>
+<text x="230.0" y="332.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="252" y="306" width="44" height="44" fill="#11776f" stroke="#ffffff" stroke-width="1"><title>GSM8545912 vs GSM8545910: r=0.9948</title></rect>
+<text x="274.0" y="332.0" text-anchor="middle" font-size="9.5" fill="#ffffff">0.99</text>
+<rect x="296" y="306" width="44" height="44" fill="#10776f" stroke="#ffffff" stroke-width="1"><title>GSM8545912 vs GSM8545911: r=0.9977</title></rect>
+<text x="318.0" y="332.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+<rect x="340" y="306" width="44" height="44" fill="#0f766e" stroke="#ffffff" stroke-width="1"><title>GSM8545912 vs GSM8545912: r=1.0000</title></rect>
+<text x="362.0" y="332.0" text-anchor="middle" font-size="9.5" fill="#ffffff">1.00</text>
+</svg></section>
+<section><h2>Per-Sample Metrics</h2><table><thead><tr><th>Sample</th><th>Condition</th><th>Library Size</th><th>Detected</th><th>Expressed (&ge;10)</th><th>Zero Inflation (%)</th><th>Top-10 (%)</th><th>Within-Cond Corr</th></tr></thead><tbody>
+<tr><td>GSM8545907</td><td>transfected with EGFP-expressing plamisd pSL1180-EGFP</td><td>14863370.0</td><td>14734</td><td>11274</td><td>18.3712</td><td>4.8414</td><td>0.9956</td></tr>
+<tr><td>GSM8545908</td><td>transfected with EGFP-expressing plamisd pSL1180-EGFP</td><td>19001395.0</td><td>14963</td><td>11575</td><td>17.1025</td><td>4.8447</td><td>0.9969</td></tr>
+<tr><td>GSM8545909</td><td>transfected with EGFP-expressing plamisd pSL1180-EGFP</td><td>15678115.0</td><td>14957</td><td>11495</td><td>17.1357</td><td>4.6329</td><td>0.9963</td></tr>
+<tr><td>GSM8545910</td><td>transfected with BmRelishact-expressing plamisd pSL1183-Relishact</td><td>18835073.0</td><td>15098</td><td>11675</td><td>16.3546</td><td>4.9265</td><td>0.9953</td></tr>
+<tr><td>GSM8545911</td><td>transfected with BmRelishact-expressing plamisd pSL1183-Relishact</td><td>19967777.0</td><td>15017</td><td>11763</td><td>16.8033</td><td>4.6513</td><td>0.9967</td></tr>
+<tr><td>GSM8545912</td><td>transfected with BmRelishact-expressing plamisd pSL1183-Relishact</td><td>19330934.0</td><td>15236</td><td>11929</td><td>15.59</td><td>4.5671</td><td>0.9962</td></tr>
+</tbody></table></section></main></body></html>

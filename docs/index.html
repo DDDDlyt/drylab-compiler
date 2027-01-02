@@ -124,10 +124,35 @@
   </div>
 
   <section class="panel">
-    <h2>Real Public Non-Human Validation (Summary)</h2>
+    <h2>Real Public Non-Human GEO Reports (<em>Bombyx mori</em> · NCBI TaxID 7091)</h2>
+    <p style="margin:.2rem 0 .9rem;color:var(--muted);font-size:.93rem">
+      Zero human/PII data. Generated offline directly by <code>drylab-compiler</code> with zero JavaScript.
+    </p>
+    <div class="grid" style="margin:.25rem 0 1rem">
+      <article class="card">
+        <div>
+          <h2>GSE278402 · Counts PCA &amp; Heatmap</h2>
+          <p><code>18,050 × 6</code> BmE cells (<code>Relact</code> vs <code>EGFP</code>). Within-group correlation <code>0.9953–0.9969</code>; <code>PC2</code> separates groups cleanly.</p>
+        </div>
+        <a class="btn" href="bombyx/gse278402_counts_qc.html">Open Report &rarr;</a>
+      </article>
+      <article class="card">
+        <div>
+          <h2>GSE278402 · Full DE Volcano &amp; MA</h2>
+          <p>Genome-wide reanalysis (<code>12,607</code> tested at <code>baseMean &gt;= 5</code>, <code>r = 0.9904</code> vs published table) confirming true unidirectional activation.</p>
+        </div>
+        <a class="btn" href="bombyx/gse278402_de_full.html">Open Report &rarr;</a>
+      </article>
+      <article class="card">
+        <div>
+          <h2>GSE317076 · Multi-Batch PCA &amp; Heatmap</h2>
+          <p><code>17,583 × 12</code> samples (2 batches). Design is balanced (<code>χ² = 0.0</code>, Fisher <code>p = 1.0</code>), yet <code>PC1 = 60.92%</code> splits Batch 1 vs Batch 2.</p>
+        </div>
+        <a class="btn" href="bombyx/gse317076_counts_qc.html">Open Report &rarr;</a>
+      </article>
+    </div>
     <ul>
-      <li><strong><code>GSE278402</code> (<em>Bombyx mori</em>, 18,050 genes × 6 samples):</strong> <code>run-de</code> reproduces genome-wide differential testing with <code>12,607</code> genes passing independent filtering (<code>baseMean &gt;= 5</code>), <code>6</code> up / <code>0</code> down significant genes, and <code>log2FoldChange</code> Pearson <code>r = 0.9904</code> across the 527 shared rows of the published table.</li>
-      <li><strong><code>GSE317076</code> (<em>Bombyx mori</em>, 17,583 genes × 12 samples, 2 batches):</strong> Balanced design (<code>χ² = 0.0</code>, Fisher <code>p = 1.0</code>), yet PCA <code>PC1</code> (<code>60.92%</code> variance) cleanly separates Batch 1 from Batch 2—demonstrating why design balance alone never replaces PCA auditing.</li>
+      <li><strong>GSE317076 Cohort Precheck Bundle:</strong> <a href="bombyx/gse317076_precheck.html" style="color:#0f766e">bombyx/gse317076_precheck.html</a> (exact Fisher 2×2 &amp; evidence table).</li>
       <li><strong><code>GSE239380</code> (negative control):</strong> Blocked at ingress with exit code <code>2</code> (<code>NON_INTEGER_COUNTS</code>) on float expression value <code>'0.22'</code>.</li>
     </ul>
   </section>
