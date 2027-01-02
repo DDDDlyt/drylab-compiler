@@ -1,18 +1,25 @@
 # drylab-compiler
 
+[![CI](https://github.com/DDDDlyt/drylab-compiler/actions/workflows/ci.yml/badge.svg)](https://github.com/DDDDlyt/drylab-compiler/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
+![Dependencies](https://img.shields.io/badge/dependencies-zero%20(stdlib%20only)-brightgreen)
+![Release](https://img.shields.io/badge/release-v0.6.0-orange)
+
 Deterministic, zero-dependency Python 3 standard-library compiler for synthetic and public non-human GEO RNA-seq cohort prechecks, design-confounding audits, and evidence-contract triage bundles.
 
 > **Safety & Privacy First**: Synthetic manifests require `"synthetic": true`. Public non-human GEO imports must use `"synthetic": false` with `"governance": "public_non_human_geo"`, a valid `GSE` accession, and an organism from the fixed non-human model-organism allowlist. A dedicated privacy linter blocks patient/PII fields and human/clinical markers, and all bundled examples are 100% synthetic.
 
 ## Pipeline Architecture
 
-```text
-InputManifest / nf-core + MultiQC tables / GEO public non-human imports
-  └─▶ schema & privacy_lint   (synthetic / public_non_human_geo & PII/human gate)
-  └─▶ precheck                (QC thresholds, replicate balance, batch × condition chi-square)
-  └─▶ triage                  (Fact/Inference/Risk/Recommendation contract + optional HTTP KB)
-  └─▶ compiler                (deterministic dist bundle + SHA-256 manifest + optional HTML/SVG)
+```mermaid
+flowchart LR
+  A["Inputs (Manifest / MultiQC / STAR / Public Non-Human GEO)"] --> B["schema & privacy_lint"]
+  B --> C["precheck (QC, Balance, Batch x Condition)"]
+  C --> D["triage (Fact / Inference / Risk / Recommendation)"]
+  D --> E["compiler (JSON / MD / SHA-256 / Offline HTML+SVG)"]
 ```
+
+Auxiliary matrix and differential-expression auditors (`audit-counts`, `audit-de`) share the same privacy gate and emit deterministic JSON, Markdown, or zero-JS inline SVG HTML reports.
 
 ## Quick Start
 
@@ -65,6 +72,14 @@ drylab-compiler --help
 - **Offline HTML/SVG report (`--html`)**: Single self-contained HTML5 report with inline SVG QC bars, batch × condition contingency table, and 4-column evidence table — zero scripts or external network calls.
 - **Read-only HTTP KB interface**: `KBClient` defaults to `http://127.0.0.1:8781` (`GET /search`) and degrades gracefully when offline or `--no-kb` is passed.
 - **v0.6.0 QC & governance upgrades**: exact two-sided Fisher p-value & `small_expected_warning` metadata for 2×2 batch-confounding checks, human genome build (`hg19`/`hg38`/`GRCh37`/`GRCh38`) privacy screening propagated into matrix/DE audits, `between_condition_corr` / `MATRIX_POSSIBLE_SAMPLE_SWAP` detection, and DESeq2 `NA` `pvalue`/`log2FoldChange` + `DE_PVALUE_RIGHT_SKEW` diagnostics.
+
+## Real Public GEO Validation Case (`GSE278402`, *Bombyx mori*)
+
+Validated end-to-end against public NCBI GEO dataset **`GSE278402`** (*Bombyx mori* `BmE` cell line, `Relact` vs `EGFP`, 3 vs 3 biological replicates; `18,050` genes × `6` samples) using the `public_non_human_geo` governance track:
+
+- **Pipeline exercised**: `import-geo` → `run --no-kb --html` → `audit-counts` → `audit-de`
+- **What the audit caught**: Direct ingestion of the authors' published 527-row DE table emptied the `[0.1, 1.0]` p-value histogram bins because all 527 rows satisfy raw `pvalue < 0.05` (including 221 negative-LFC rows; max `pvalue = 0.0499972`) — a pre-filter artifact rather than a missing-downregulation error.
+- **Genome-wide cross-check**: Full reanalysis over all `18,050` genes (`12,607` tested at `baseMean >= 5`; `5,443` independent-filtered `padj = NA`, `30.16%`) agreed closely on effect sizes across all 527 shared genes (`log2FoldChange` Pearson **`r = 0.9904`**) and confirmed **`0` significantly down-regulated genes** (`|LFC| >= 1, padj < 0.05`), separating true unidirectional activation from pre-filter histogram distortion.
 
 ## Verification
 
